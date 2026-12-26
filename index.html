@@ -271,6 +271,39 @@
     @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 540px) { .gallery-grid { grid-template-columns: 1fr 1fr; } .lightbox { padding: 1rem; } .lightbox-inner { padding: 3.5rem 1.25rem 1.5rem; max-height: 94vh; overflow-y: auto; } .lightbox-inner .btn { display: block; margin: 0 0 0.6rem !important; } }
   
+    /* Videos: cover windows and the pop-up player */
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 0 3.5rem; align-items: center; width: 100%; }
+    .hero-grid .hero-title { font-size: clamp(3rem, 6.4vw, 5.1rem); } .hero-grid .hero-stats { grid-column: 1 / -1; margin-top: 3.5rem; padding-top: 2.5rem; }
+    .film { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #171512; color: #f8f6f1; font: inherit; text-align: left; cursor: pointer; }
+    .film--hero { aspect-ratio: 4 / 5; }
+    .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .film--hero img { object-position: 50% 30%; }
+    .film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,16,13,0.95) 0%, rgba(18,16,13,0.8) 38%, rgba(18,16,13,0.08) 78%); }
+    .film-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.5rem; display: grid; gap: 0.6rem; justify-items: start; }
+    .film-hook { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.08; text-wrap: balance; }
+    .film-name { font-size: 0.95rem; color: #e3bd6c; }
+    .film-cta { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; padding: 0.4rem 1.2rem 0.4rem 0.4rem; border-radius: 99px; background: #cfa655; color: #171512; font-size: 1rem; font-weight: 600; transition: background 0.2s; }
+    .film-play { width: 38px; height: 38px; border-radius: 50%; background: #171512; display: grid; place-items: center; } .film-play svg { width: 20px; height: 20px; fill: #e8c97a; }
+    .film:hover img { transform: scale(1.04); } .film:hover .film-cta { background: #e8c97a; }
+    .film:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .film-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+    .vmc .vsee { display: block; min-height: 3rem; margin: 0.5rem 0 0; padding: 0; background: none; border: 0; color: var(--ink); font: 700 1.0625rem/1.2 "DM Sans", system-ui, sans-serif; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; cursor: pointer; }
+    .player { margin: auto; padding: 0; border: 0; border-radius: 8px; width: min(94vw, 1120px, calc((100dvh - 9.5rem) * 16 / 9)); max-width: none; max-height: none; background: #1f1c18; color: #f8f6f1; overflow: hidden; }
+    .player.tall { width: min(94vw, calc((100dvh - 9.5rem) * 9 / 16)); }
+    .player::backdrop { background: rgba(12,11,9,0.88); }
+    .player-top, .player-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.75rem 0.6rem 1.25rem; }
+    .player-top h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; line-height: 1.15; }
+    .player-close { flex: none; min-height: 44px; padding: 0 1rem; border: 1px solid #6b6252; border-radius: 4px; background: none; color: inherit; font: 500 1rem var(--font-sans); cursor: pointer; } .player-close:hover { border-color: #cfa655; }
+    .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; } .player.tall video { aspect-ratio: 9 / 16; }
+    .player-end { justify-content: flex-start; } .player-end a { display: inline-flex; align-items: center; min-height: 44px; color: #e3bd6c; font-size: 1rem; font-weight: 600; text-underline-offset: 4px; }
+    .player :focus-visible { outline: 3px solid #e8c97a; outline-offset: 2px; }
+    .film-row .film { aspect-ratio: auto; display: flex; flex-direction: column; } .film-row .film::after { display: none; }
+    .film-row .film img { position: static; height: auto; aspect-ratio: 16 / 9; } .film-row .film-text { position: static; flex: 1; align-content: start; background: #302c26; position: relative; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .film--hero { margin-top: 2.5rem; aspect-ratio: 16 / 10; } .film--hero img { object-position: 50% 32%; } }
+    @media (max-width: 760px) { .film-row { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .film--hero { aspect-ratio: 1 / 1; } .film-text { padding: 1.25rem; } }
+    @media (prefers-reduced-motion: reduce) { .film img { transition: none; } .film:hover img { transform: none; } }
+
     /* Logos: gold on dark, deepened automatically in light mode */
     .logo-img { display: block; height: auto; max-width: 100%; }
     body.light .logo-img { filter: brightness(0.62) saturate(1.15); }
@@ -415,7 +448,8 @@
 </div>
 
 <section id="hero" class="section">
-  <div class="container">
+  <div class="container hero-grid">
+    <div class="hero-copy">
     <p class="hero-eyebrow" data-reveal="fade-up">Vision:MB Ecosystem — Minneapolis, MN</p>
     <h1 class="hero-title" data-reveal="fade-up">Where Vision<br /><em>Becomes Legacy.</em></h1>
     <p class="hero-sub" data-reveal="fade-up">Brand strategy, creative systems, and photography for wellness, lifestyle, and community-rooted businesses. Start with a Phase 1 Architecture Audit, or explore the studio below.</p>
@@ -423,6 +457,11 @@
       <a href="/evaluation/?track=stewardship&amp;source=homepage" class="btn btn-primary">Start with an Audit</a>
       <a href="#ecosystem" class="btn btn-outline">Explore the Ecosystem</a>
     </div>
+    </div>
+    <button type="button" class="film film--hero" data-film="visionmb" aria-haspopup="dialog">
+      <img src="/images/montyb/montyb-possibilities.jpg" alt="" width="874" height="1090" />
+      <span class="film-text"><span class="film-hook">What will you leave behind?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>Watch me to learn more</span></span>
+    </button>
     <div class="hero-stats" data-stagger>
       <div><div class="stat-num">3</div><div class="stat-label">Distinct Brands</div></div>
       <div><div class="stat-num">15+</div><div class="stat-label">Years of Mastery</div></div>
@@ -505,7 +544,17 @@ body.light .vmc{--soft:#55554f;--line:#a9a9a2}
 <h2 id="vmc-h">See how it all connects</h2>
 <p class="vlead">Each app works on its own. Start with the one you need. If you want more, tap any name to see what goes with it.</p>
 <div class="vgrid"><div class="vmap" role="group" aria-label="Apps and businesses around Vision:MB"><svg class="vl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="vb" data-l="hw" x1="50" y1="50" x2="50" y2="9"/><line class="vb" data-l="cq" x1="50" y1="50" x2="75" y2="21"/><line class="vb" data-l="dk" x1="50" y1="50" x2="91" y2="51"/><line class="vb" data-l="bo" x1="50" y1="50" x2="75" y2="80"/><line class="vb" data-l="ec" x1="50" y1="50" x2="50" y2="92"/><line class="vb" data-l="st" x1="50" y1="50" x2="25" y2="80"/><line class="vb" data-l="ij" x1="50" y1="50" x2="9" y2="51"/><line class="vb" data-l="hc" x1="50" y1="50" x2="25" y2="21"/><line class="vp" data-p="bo cq" x1="75" y1="80" x2="75" y2="21"/><line class="vp" data-p="bo dk" x1="75" y1="80" x2="91" y2="51"/><line class="vp" data-p="cq dk" x1="75" y1="21" x2="91" y2="51"/><line class="vp" data-p="cq hw" x1="75" y1="21" x2="50" y2="9"/><line class="vp" data-p="ec st" x1="50" y1="92" x2="25" y2="80"/><line class="vp" data-p="hc ij" x1="25" y1="21" x2="9" y2="51"/><line class="vp" data-p="ij st" x1="9" y1="51" x2="25" y2="80"/></svg><div class="vhub" role="img" aria-label="Vision:MB"><svg class="hub-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg></div><button type="button" class="vn" data-id="hw" aria-pressed="false" style="left:50%;top:9%">HomeWise</button><button type="button" class="vn" data-id="cq" aria-pressed="false" style="left:75%;top:21%">Chef Quest</button><button type="button" class="vn" data-id="dk" aria-pressed="false" style="left:91%;top:51%">D.R.O.P Kitchen</button><button type="button" class="vn" data-id="bo" aria-pressed="false" style="left:75%;top:80%">Botanica</button><button type="button" class="vn" data-id="ec" aria-pressed="false" style="left:50%;top:92%">el camino</button><button type="button" class="vn" data-id="st" aria-pressed="false" style="left:25%;top:80%">The Student &amp; The Teacher</button><button type="button" class="vn" data-id="ij" aria-pressed="false" style="left:9%;top:51%">Inner Journey</button><button type="button" class="vn" data-id="hc" aria-pressed="false" style="left:25%;top:21%">Healing Companion</button></div>
-<div class="vpanel" aria-live="polite"><article id="vc-hw" hidden><h3>HomeWise</h3><p>Keeps track of food, bills, SNAP and supplies at home.</p><a class="vgo" href="https://homewise-twincities.vercel.app">Open HomeWise</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>HomeWise shows what’s in the house. Chef Quest turns it into dinner.</span></li></ul></article><article id="vc-cq" hidden><h3>Chef Quest</h3><p>High-class meals on a real budget, with the cost per plate.</p><a class="vgo" href="https://chef-quest-seven.vercel.app">Open Chef Quest</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hw">HomeWise</button><span>Cook with what you have, then see how it fits your month.</span></li><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>Love a dish? The kitchen behind it can cook for you.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Look up an herb, then cook with it.</span></li></ul></article><article id="vc-dk" hidden><h3>D.R.O.P Kitchen</h3><p>Diverse recipes, outstanding palate. Sauces, seasonings and private dining.</p><a class="vgo" href="https://drop-kitchen-storefront.vercel.app">Open D.R.O.P Kitchen</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>Learn to make a meal like this at home.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Good seasoning starts with knowing the plant.</span></li></ul></article><article id="vc-bo" hidden><h3>Botanica</h3><p>What herbs are, and where to find them.</p><a class="vgo" href="https://botanica-apothecary-studio.vercel.app">Open Botanica</a><h4>Goes well with</h4><ul><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>See how herbs and spices end up on the plate.</span></li><li><button type="button" data-id="cq">Chef Quest</button><span>Take what you learned into your own kitchen.</span></li></ul></article><article id="vc-ec" hidden><h3>el camino</h3><p>Everyday Spanish, a little at a time.</p><a class="vgo" href="https://el-camino-zeta.vercel.app">Open el camino</a><h4>Goes well with</h4><ul><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Keep learning on paper, with other people.</span></li></ul></article><article id="vc-st" hidden><h3>The Student &amp; The Teacher</h3><p>Workbooks, card decks and classes. Everybody has something to teach.</p><a class="vgo" href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/">Open The Student &amp; The Teacher</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ec">el camino</button><span>Practice between classes.</span></li><li><button type="button" data-id="ij">Inner Journey</button><span>Do the workbook, then write about it.</span></li></ul></article><article id="vc-ij" hidden><h3>Inner Journey</h3><p>A daily journal with mood check-ins and breathing.</p><a class="vgo" href="https://stoic-journal-rho.vercel.app">Open Inner Journey</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hc">Healing Companion</button><span>Bring what you noticed to your next session.</span></li><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Go deeper with a workbook.</span></li></ul></article><article id="vc-hc" hidden><h3>Healing Companion</h3><p>Check in, calm down and get ready for your next session.</p><a class="vgo" href="https://healing-companion-sigma.vercel.app">Open Healing Companion</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ij">Inner Journey</button><span>Keep a daily page between sessions.</span></li></ul></article></div></div>
+<div class="vpanel" aria-live="polite"><article id="vc-hw" hidden><h3>HomeWise</h3><p>Keeps track of food, bills, SNAP and supplies at home.</p><a class="vgo" href="https://homewise-twincities.vercel.app">Open HomeWise</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>HomeWise shows what’s in the house. Chef Quest turns it into dinner.</span></li></ul></article><article id="vc-cq" hidden><h3>Chef Quest</h3><p>High-class meals on a real budget, with the cost per plate.</p><a class="vgo" href="https://chef-quest-seven.vercel.app">Open Chef Quest</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hw">HomeWise</button><span>Cook with what you have, then see how it fits your month.</span></li><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>Love a dish? The kitchen behind it can cook for you.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Look up an herb, then cook with it.</span></li></ul></article><article id="vc-dk" hidden><h3>D.R.O.P Kitchen</h3><p>Diverse recipes, outstanding palate. Sauces, seasonings and private dining.</p><a class="vgo" href="https://drop-kitchen-storefront.vercel.app">Open D.R.O.P Kitchen</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>Learn to make a meal like this at home.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Good seasoning starts with knowing the plant.</span></li></ul></article><article id="vc-bo" hidden><h3>Botanica</h3><p>What herbs are, and where to find them.</p><a class="vgo" href="https://botanica-apothecary-studio.vercel.app">Open Botanica</a><h4>Goes well with</h4><ul><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>See how herbs and spices end up on the plate.</span></li><li><button type="button" data-id="cq">Chef Quest</button><span>Take what you learned into your own kitchen.</span></li></ul></article><article id="vc-ec" hidden><h3>el camino</h3><p>Everyday Spanish, a little at a time.</p><a class="vgo" href="https://el-camino-zeta.vercel.app">Open el camino</a><h4>Goes well with</h4><ul><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Keep learning on paper, with other people.</span></li></ul></article><article id="vc-st" hidden><h3>The Student &amp; The Teacher</h3><p>Workbooks, card decks and classes. Everybody has something to teach.</p><a class="vgo" href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/">Open The Student &amp; The Teacher</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ec">el camino</button><span>Practice between classes.</span></li><li><button type="button" data-id="ij">Inner Journey</button><span>Do the workbook, then write about it.</span></li></ul></article><article id="vc-ij" hidden><h3>Inner Journey</h3><p>A daily journal with mood check-ins and breathing.</p><a class="vgo" href="https://stoic-journal-rho.vercel.app">Open Inner Journey</a><button type="button" class="vsee" data-film="inner-journey" aria-haspopup="dialog">See what’s inside</button><h4>Goes well with</h4><ul><li><button type="button" data-id="hc">Healing Companion</button><span>Bring what you noticed to your next session.</span></li><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Go deeper with a workbook.</span></li></ul></article><article id="vc-hc" hidden><h3>Healing Companion</h3><p>Check in, calm down and get ready for your next session.</p><a class="vgo" href="https://healing-companion-sigma.vercel.app">Open Healing Companion</a><button type="button" class="vsee" data-film="healing-companion" aria-haspopup="dialog">See what’s inside</button><h4>Goes well with</h4><ul><li><button type="button" data-id="ij">Inner Journey</button><span>Keep a daily page between sessions.</span></li></ul></article></div></div>
+<div class="film-row">
+  <button type="button" class="film" data-film="healing-companion" aria-haspopup="dialog">
+    <img src="/images/video/healing-companion-cover.jpg" alt="" width="960" height="540" loading="lazy" />
+    <span class="film-text"><span class="film-name">Healing Companion · 2 min 31 sec</span><span class="film-hook">What happens between sessions?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>See what’s inside</span></span>
+  </button>
+  <button type="button" class="film" data-film="inner-journey" aria-haspopup="dialog">
+    <img src="/images/video/inner-journey-cover.jpg" alt="" width="960" height="540" loading="lazy" />
+    <span class="film-text"><span class="film-name">Inner Journey · 1 min 41 sec</span><span class="film-hook">What could three calm minutes change?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>See what’s inside</span></span>
+  </button>
+</div>
 <div class="vhow"><h3>Keep one on your phone</h3><div><b>iPhone</b><p>Open the app in Safari. Tap Share, then Add to Home Screen.</p></div><div><b>Android</b><p>Open the app in Chrome. Tap the three dots, then Add to Home screen.</p></div><div><b>Your information stays put</b><p>These apps don’t share what you write with each other.</p></div></div>
 <p class="vend">All united, we can’t be divided.</p>
 </div>
@@ -1568,6 +1617,36 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         form.hidden = true; form.style.display = 'none'; status.textContent = 'You’re on the list. Thank you.';
       } catch (err) { status.textContent = ''; note.hidden = false; button.disabled = false; }
     });
+  })();
+</script>
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-top"><h2 id="playerTitle"></h2><button type="button" class="player-close" id="playerClose">Close</button></div>
+  <video id="playerVideo" controls playsinline preload="none"></video>
+  <div class="player-end"><a id="playerLink" href="#"></a></div>
+</dialog>
+<script>
+  // Video pop-ups. A video only downloads when someone presses play.
+  (() => {
+    const FILMS = {
+      'visionmb': { title: 'Where Vision Becomes Legacy', src: 'visionmb-film', phone: 'visionmb-film-phone', link: ['Start with an audit', '/evaluation/?track=stewardship&source=film'] },
+      'healing-companion': { title: 'Inside Healing Companion', src: 'healing-companion', link: ['Open Healing Companion', 'https://healing-companion-sigma.vercel.app'] },
+      'inner-journey': { title: 'Inside Inner Journey', src: 'inner-journey', link: ['Open Inner Journey', 'https://stoic-journal-rho.vercel.app'] }
+    };
+    const $ = (id) => document.getElementById(id), box = $('player'), video = $('playerVideo');
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-film]');
+      if (!b) return;
+      const f = FILMS[b.dataset.film], tall = !!f.phone && innerWidth < 700 && innerHeight > innerWidth;
+      $('playerTitle').textContent = f.title;
+      $('playerLink').textContent = f.link[0]; $('playerLink').href = f.link[1];
+      box.classList.toggle('tall', tall);
+      video.src = '/videos/' + (tall ? f.phone : f.src) + '.mp4';
+      box.showModal(); document.documentElement.style.overflow = 'hidden';
+      video.play().catch(() => {});
+    });
+    box.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); document.documentElement.style.overflow = ''; });
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    $('playerClose').addEventListener('click', () => box.close());
   })();
 </script>
 </body>
