@@ -175,7 +175,7 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
       <p class="kick">With Vision:MB</p><h3>Commercial Brand Narrative</h3><p>A complete visual library aligned with your digital presence, website architecture, and launch strategy.</p>
       <ul><li>Half-day documentary and brand storytelling shoot</li><li>Founder portraits, workspace process, and client interaction</li><li>Cohesive web, editorial, and social aspect ratios</li><li>Optional Vision:MB brand positioning alignment</li></ul>
       <p class="price"><strong>Quoted per project</strong>Day and half-day rates.</p><a class="btn solid" href="#inquire" data-pick="Commercial Brand Narrative">Ask about brand work</a></div></article>
-    <article class="tier"><img src="img/drop-bucatini.jpg" alt="Two bowls of bucatini with lamb coconut curry" loading="lazy" style="object-position:50% 78%"><div>
+    <article class="tier"><img src="img/drop-ciabatta.jpg" alt="Open breakfast sandwich on toasted ciabatta" loading="lazy" style="object-position:50% 72%"><div>
       <p class="kick">Culinary &amp; product</p><h3>D.R.O.P + MontyB. Hospitality Sprint</h3><p>Tactile food styling and commercial product photography for artisanal makers, restaurants, and packaged food brands.</p>
       <ul><li>Editorial food styling and small-batch packaging shots</li><li>Natural window-light aesthetic and stoneware staging</li><li>Tethered live composition review</li><li>Storefront, menu, and campaign-ready assets</li></ul>
       <p class="price"><strong>Quoted per project</strong>Styling and photography together.</p><a class="btn" href="#inquire" data-pick="D.R.O.P + MontyB. Hospitality Sprint">Ask about food work</a></div></article>
@@ -234,8 +234,9 @@ const SETS=[
   ['montyb-cathedral','Storm Over the Dome','Stone, symmetry, and heavy clouds.','Black and white photo of a domed stone cathedral under heavy clouds']]],
  ['Branding & Identity','Visual storytelling for founders, practitioners, educators, and culinary artisans, translating personal mission into cohesive brand imagery.','Founders, culinary, leadership',[
   ['drop-bucatini','Lamb Coconut Curry Bucatini','Plated and photographed for The D.R.O.P Kitchen.','Two bowls of bucatini with lamb coconut curry'],
-  ['drop-cider','Apple Cider','Two glasses with fresh apple, on a terracotta tablecloth.','Two glasses of apple cider garnished with apple slices'],
-  ['drop-lasagna','Lasagna','Browned cheese and fresh parsley, for The D.R.O.P Kitchen.','Lasagna topped with browned cheese and parsley']]],
+  ['drop-shrimp','Caribbean Shrimp & Sausage','Spiced shrimp and smoked turkey sausage, by The D.R.O.P Kitchen.','Bowl of spiced shrimp and charred turkey sausage on a wooden table'],
+  ['drop-ciabatta','Chorizo Breakfast Ciabatta','Eggs, red onion and avocado-lime sauce, by The D.R.O.P Kitchen.','Open breakfast sandwich on toasted ciabatta beside a bowl of strawberries'],
+  ['drop-etouffee','Shrimp Étouffée','Rice, scallions and a slow-cooked sauce, by The D.R.O.P Kitchen.','White bowl of shrimp étouffée around a mound of rice']]],
  ['Signature Projects','Sustained visual archives, including Minneapolis Stories, The Student & The Teacher visual narratives, and The Creative Journey. These frames are from around the city.','Exhibitions, books, archives',[
   ['montyb-diner','Town Talk Diner','Marquee letters on a brick storefront.','Town Talk Diner marquee letters on a brick storefront'],
   ['montyb-cityhall','Green Roof, Gray Sky','Clock tower and copper-green roofs downtown.','Stone building with a clock tower and green roofs under a cloudy sky'],
@@ -243,7 +244,7 @@ const SETS=[
   ['montyb-dock','Morning Pier','Worn boards leading out to still water.','Wooden pier leading out over a calm lake']]]];
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;');
 $('tabs').innerHTML=['All sections',...SETS.map(s=>s[0])].map((n,i)=>`<button aria-pressed="${!i}">${esc(n)}</button>`).join('');
-$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics">${s[3].map((p,j)=>`<button data-p="${i},${j}"><span><img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"></span><b>${p[1]}</b></button>`).join('')}</div></section>`).join('');
+$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics">${s[3].map((p,j)=>`<button data-p="${i},${j}"><span><img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"></span><b>${esc(p[1])}</b></button>`).join('')}</div></section>`).join('');
 $('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;const all=[...$('tabs').children],n=all.indexOf(t);all.forEach(b=>b.setAttribute('aria-pressed',b===t));[...$('sets').children].forEach((s,i)=>s.hidden=n>0&&i!==n-1)};
 $('sets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[i,j]=b.dataset.p.split(','),p=SETS[i][3][j];$('vi').src=`img/${p[0]}.jpg`;$('vi').alt=p[3];$('vt').textContent=p[1];$('vd').textContent=p[2];$('view').showModal()};
 $('shut').onclick=()=>$('view').close();$('view').onclick=e=>{if(e.target===$('view'))$('view').close()};
