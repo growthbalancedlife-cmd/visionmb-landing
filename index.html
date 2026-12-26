@@ -345,6 +345,9 @@
     .cw-media { aspect-ratio: 16 / 10; margin-bottom: 1.25rem; display: flex; gap: 6px; } .cw-media img { height: 100%; min-width: 0; object-fit: cover; }
     .cw-item > p:last-child { margin-top: 0.6rem; }
     @media (max-width: 860px) { .cw-lead, .cw-text, .cw-grid { grid-template-columns: 1fr; } }
+    .services-grid--four { grid-template-columns: repeat(4, 1fr); } .svc-media--tall { aspect-ratio: 1 / 1; }
+    @media (max-width: 1000px) { .services-grid--four { grid-template-columns: 1fr 1fr; } } @media (max-width: 600px) { .services-grid--four { grid-template-columns: 1fr; } }
+    #coming-soon { scroll-margin-top: 110px; } .svc-chip::before { flex: none; }
   </style>
 <style>.nav-cta{white-space:nowrap;flex:none}.nav-links a{display:block;padding:.6rem 0}.footer-links a{display:inline-block;padding:.2rem 0}.brand-card .service-cta{padding:.4rem 0;font-size:.8rem}.nav-inner .nav-links{gap:1rem}.nav-inner .nav-links a{letter-spacing:.06em}.nav-links li:last-child{display:none}@media(max-width:980px){.nav-links{display:none !important}.hamburger{display:flex}}</style>
 </head>
@@ -553,6 +556,50 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
           <p class="service-desc">All three ENFJ Voice tools together, with 100+ AI prompts, a companion guide and a Notion workspace template.</p>
           <div class="service-price">$57 for all three · $101 separately</div>
           <div class="svc-links"><a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="service-cta">Buy on Gumroad →</a><a href="https://growthbalancedlife-cmd.github.io/enfj-voice/" target="_blank" rel="noopener" class="service-cta">See inside →</a></div>
+        </div>
+      </div>
+    </div>
+    <h3 class="svc-group" id="coming-soon">Coming soon</h3>
+    <p class="svc-group-note">Four new titles on the way. Join the list and you’ll hear first.</p>
+    <div class="services-grid services-grid--four" data-stagger>
+      <div class="service-card">
+        <div class="svc-media svc-media--cover svc-media--tall"><img src="/images/services/polymaths-master-cover.jpg" alt="Cover of Polymaths Who Refused to Become Smaller, with a great tree growing books, stars and instruments" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">Book · Master Edition</span>
+          <div class="service-name">Polymaths Who Refused to Become Smaller</div>
+          <p class="service-desc">117 profiles of people who brought science, art, spirit and public service together, from five regions of the world. Includes a guide for walking your own path.</p>
+          <div class="service-price">Coming soon</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta" data-wait="Polymaths Who Refused to Become Smaller">Notify me →</a></div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-media svc-media--cover svc-media--tall"><img src="/images/services/michelin-madison-cover.jpg" alt="Navy and gold cover of The Michelin and Madison Avenue Collection, 100 Prompts" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">AI prompts · Food photography</span>
+          <div class="service-name">The Michelin &amp; Madison Avenue Collection</div>
+          <p class="service-desc">100 ready-to-paste prompts and 50 fill-in templates for commercial food photography, from fine plating to street food, cocktails and packaging.</p>
+          <div class="service-price">Coming soon</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta" data-wait="The Michelin &amp; Madison Avenue Collection">Notify me →</a></div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-media svc-media--cover svc-media--tall"><img src="/images/services/dunning-kruger-effect-cover.jpg" alt="Cover of The Dunning-Kruger Effect curriculum, with two people talking over work at a shared table" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">Curriculum · Workbook and teacher manual</span>
+          <div class="service-name">The Dunning–Kruger Effect</div>
+          <p class="service-desc">Compare how sure you feel with what the evidence shows, then choose your next step. A learner workbook and teacher manual made for creatives.</p>
+          <div class="service-price">Coming soon</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta" data-wait="The Dunning–Kruger Effect">Notify me →</a></div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-media svc-media--cover svc-media--tall"><img src="/images/services/artful-prompt-companion-cover.jpg" alt="Navy and gold cover of The Artful Prompt Companion with a compass of art styles" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">AI prompts · Art styles</span>
+          <div class="service-name">The Artful Prompt Companion</div>
+          <p class="service-desc">More than 150 AI art styles, from claymation and origami to comics and fine art, each with a sample prompt, plus master formulas and fixes for common errors.</p>
+          <div class="service-price">Coming soon</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta" data-wait="The Artful Prompt Companion">Notify me →</a></div>
         </div>
       </div>
     </div>
@@ -1482,13 +1529,18 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
   (() => {
     const ENDPOINT = "https://script.google.com/macros/s/AKfycbyVr5v1uKe5t7wWM5eaLVILheZVSmKpP1mxJlmsbVXmZX0E-k1N2tL8RXlL23OT9RXJOg/exec";
     const form = document.getElementById('dispatchForm'), status = document.getElementById('dispatchStatus'), note = document.getElementById('dispatchNote');
+    let waitFor = '';
+    document.querySelectorAll('[data-wait]').forEach((a) => a.addEventListener('click', () => {
+      waitFor = a.dataset.wait;
+      document.getElementById('dispatchStatus').textContent = 'You’re joining the list for ' + waitFor + '. Add your email above.';
+    }));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const button = form.querySelector('button'), email = form.querySelector('input').value.trim();
       button.disabled = true; note.hidden = true; status.textContent = 'Sending…';
       try {
         const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ track: 'waitlist', brand_tag: 'Vision:MB', service: 'Waitlist (The Dispatch)', lead_type: 'Waitlist', full_name: 'Waitlist signup', email, success: 'Add to waitlist', url_source: 'homepage-waitlist', website_url: '' }) });
+          body: JSON.stringify({ track: 'waitlist', brand_tag: 'Vision:MB', service: 'Waitlist (The Dispatch)', lead_type: 'Waitlist', full_name: 'Waitlist signup', email, success: 'Add to waitlist' + (waitFor ? ' Interested in: ' + waitFor : ''), url_source: 'homepage-waitlist', website_url: '' }) });
         if ((await res.json()).ok !== true) throw new Error('not saved');
         form.hidden = true; form.style.display = 'none'; status.textContent = 'You’re on the list. Thank you.';
       } catch (err) { status.textContent = ''; note.hidden = false; button.disabled = false; }
