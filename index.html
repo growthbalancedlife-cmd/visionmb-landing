@@ -10,26 +10,30 @@
   <meta property="og:url" content="https://visionmb612.com" />
   <meta property="og:site_name" content="Vision:MB" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://visionmb612.com/images/brand/visionmb-ecosystem.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
   <title>Vision:MB — Where Vision Becomes Legacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --black: #0a0a0a;
-      --dark: #111111;
-      --mid: #1a1a1a;
-      --surface: #222222;
-      --border: #2e2e2e;
-      --gold: #c9a84c;
+      --black: #171512;
+      --dark: #1f1c18;
+      --mid: #27241f;
+      --surface: #302c26;
+      --border: #453f35;
+      --gold: #cfa655;
       --gold-light: #e8c97a;
-      --white: #f5f5f0;
-      --muted: #888888;
+      --white: #f8f6f1;
+      --muted: #b8b1a4;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
     }
 
     html { scroll-behavior: smooth; }
@@ -38,7 +42,7 @@
       background: var(--black);
       color: var(--white);
       font-family: var(--font-sans);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.7;
       overflow-x: hidden;
     }
@@ -62,7 +66,7 @@
     .btn-ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); font-size: 0.7rem; }
     .btn-ghost:hover { background: var(--gold); color: var(--black); }
 
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1.2rem 0; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(23,21,18,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1.2rem 0; }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; }
     .nav-logo { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; color: var(--white); text-decoration: none; letter-spacing: 0.05em; }
     .nav-logo span { color: var(--gold); }
@@ -176,8 +180,8 @@
     @media (max-width: 900px) { .brand-cards { grid-template-columns: 1fr; } .testimonials-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .hero-stats { gap: 2rem; flex-wrap: wrap; } }
     @media (max-width: 640px) { .nav-links { display: none; } .form-grid { grid-template-columns: 1fr; } .b2b-box { padding: 2.5rem 1.5rem; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; } .hero-actions { flex-direction: column; } .dispatch-form { flex-direction: column; } .dispatch-form input { border-right: 1px solid var(--border); border-bottom: none; } }
 
-    body.light { --black: #f5f5f0; --dark: #ebebea; --mid: #e0e0dc; --surface: #d5d5d0; --border: #c8c8c2; --gold: #9a7a2e; --gold-light: #b8962e; --white: #111111; --muted: #555555; }
-    body.light nav { background: rgba(245,245,240,0.94); }
+    body.light { --black: #f8f6f1; --dark: #f0ede6; --mid: #e9e4da; --surface: #e3ddd1; --border: #cfc7ba; --gold: #80591a; --gold-light: #966a22; --white: #24231f; --muted: #5f5b53; }
+    body.light nav { background: rgba(248,246,241,0.95); }
     body.light .ticker-wrap { background: var(--gold); }
     body.light .ticker-inner span { color: #f5f5f0; }
     body.light input, body.light select, body.light textarea { background: #ffffff; color: #111111; border-color: var(--border); }
@@ -262,14 +266,81 @@
     .gallery-cta-row { display: flex; gap: 1rem; justify-content: center; margin-top: 3.5rem; flex-wrap: wrap; }
     @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 540px) { .gallery-grid { grid-template-columns: 1fr 1fr; } .lightbox { padding: 1rem; } .lightbox-inner { padding: 3.5rem 1.25rem 1.5rem; max-height: 94vh; overflow-y: auto; } .lightbox-inner .btn { display: block; margin: 0 0 0.6rem !important; } }
+  
+    /* Logos: gold on dark, deepened automatically in light mode */
+    .logo-img { display: block; height: auto; max-width: 100%; }
+    body.light .logo-img { filter: brightness(0.62) saturate(1.15); }
+    .nav-logo { display: flex; align-items: center; gap: 0.7rem; flex: none; }
+    .nav-icon { width: 46px; height: 36px; color: var(--white); flex: none; }
+    .nav-logo .nav-wordmark { width: 128px; }
+    #hero { padding-top: 130px; padding-bottom: 3rem; }
+    nav .container { gap: 1.25rem; }
+    body.light .vmc .vn[aria-pressed=true], body.light .vmc .vgo { color: #fffdf8; }
+    @media (max-width: 1140px) { .nav-links { display: none !important; } .hamburger { display: flex; } }
+    .hub-icon { width: 78%; height: auto; margin: auto; aspect-ratio: 705 / 555; }
+    .brand-logo { height: 150px; display: flex; align-items: center; margin-bottom: 1.5rem; }
+    .brand-logo img { height: 100%; width: auto; }
+    .brand-header--logo { position: relative; }
+    .section-logo { position: absolute; right: 4%; top: 1rem; width: auto; height: 320px; }
+    #montyb .section-logo { height: 300px; }
+    .footer-logo { width: 220px; margin-bottom: 1.25rem; }
+    .logo-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 4.5rem; padding: 2.5rem 0; border-top: 1px solid var(--border); }
+    .logo-row img { height: 130px; width: auto; }
+    @media (max-width: 900px) { .section-logo { position: static; height: 200px; margin-bottom: 2rem; } #montyb .section-logo { height: 190px; } }
+    @media (max-width: 480px) { .nav-icon { width: 40px; height: 32px; } .nav-logo .nav-wordmark { width: 108px; } .logo-row { gap: 1.5rem 2rem; } .logo-row img { height: 100px; } }
+
+    /* Service cards: one accent per brand, shared across the ecosystem pages */
+    #student-teacher { --accent: var(--gold); }
+    #drop-kitchen { --accent: #e09a78; }
+    #montyb { --accent: #aebfa4; }
+    body.light #drop-kitchen { --accent: #97452a; }
+    body.light #montyb { --accent: #4a5e4e; }
+    .brand-section .label, .brand-section .service-price, .brand-section .service-cta, .brand-section .brand-philosophy { color: var(--accent); }
+    .brand-section .brand-philosophy { border-left-color: var(--accent); }
+    .brand-section .divider { background: var(--accent); }
+    .service-cta:hover { border-color: currentColor; }
+    .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; background: none; margin-top: 1.75rem; }
+    .service-card, .brand-section--mid .service-card { padding: 0; display: flex; flex-direction: column; background: var(--mid); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .service-card:hover { background: var(--mid); border-color: var(--accent); }
+    .svc-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); }
+    .svc-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .svc-media--cover { display: grid; place-items: center; padding: 1.25rem; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
+    .svc-media--cover img { width: auto; height: 100%; max-width: 100%; min-height: 0; object-fit: contain; border-radius: 2px; box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+    .svc-media--icon { display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+    .svc-media--icon svg { width: 88px; height: 88px; fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .services-grid--two .svc-media { aspect-ratio: 16 / 7; }
+    .svc-body { padding: 1.5rem 1.6rem 1.7rem; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+    .svc-body .service-name { font-size: 1.5rem; line-height: 1.2; }
+    .svc-body .service-desc { font-size: 0.95rem; }
+    .svc-body .service-price { margin-top: auto; font-size: 0.95rem; letter-spacing: 0; text-transform: none; font-weight: 600; line-height: 1.5; }
+    .svc-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+    .svc-links .service-cta { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; padding: 0.35rem 0; }
+    .svc-chip { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; }
+    .svc-chip::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--accent, var(--gold)); }
+    .svc-chip--now::before { background: var(--accent, var(--gold)); }
+    .svc-chip--book::before { background: linear-gradient(90deg, var(--accent, var(--gold)) 50%, transparent 50%); }
+    .svc-notice { font-size: 0.88rem; line-height: 1.5; color: var(--white); margin: -0.4rem 0 1.1rem; }
+    .svc-group { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 500; line-height: 1.2; margin-top: 2.5rem; }
+    .svc-group-note { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+    .svc-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 2.5rem; }
+    .svc-key .svc-chip { margin: 0; }
+    .enfj-banner { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .enfj-save { margin-top: 1.75rem; } .enfj-save a { color: var(--gold); font-weight: 600; }
+    .product-card { border-radius: 4px; } .product-card .service-price { font-size: 1.05rem; }
+    .brand-cards { gap: 1.5rem; background: none; }
+    .brand-card { padding: 0 2rem 2.25rem; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .brand-media { margin: 0 -2rem 1.75rem; aspect-ratio: 4 / 3; overflow: hidden; } .brand-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @media (max-width: 860px) { .brand-cards { grid-template-columns: 1fr; } }
   </style>
 <style>.nav-cta{white-space:nowrap;flex:none}.nav-links li:last-child{display:none}@media(max-width:980px){.nav-links{display:none !important}.hamburger{display:flex}}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="vmb-icon"><path fill="#d9a34f" fill-rule="evenodd" d="M491.0 716.5C441.6 709.2 398.8 677.8 376.0 632.1C358.1 596.2 354.7 550.9 367.2 512.5C380.2 472.3 409.4 438.1 445.0 421.3C464.7 412.0 464.3 412.1 487.0 406.9C495.3 404.9 527.3 405.2 538.0 407.3C570.2 413.6 596.4 427.8 619.2 451.2C674.3 508.0 678.9 600.7 629.5 660.0C593.3 703.4 542.6 724.1 491.0 716.5zM533.8 708.4C618.4 694.9 673.6 607.6 651.1 523.0C638.2 474.7 603.0 436.0 557.5 420.5C552.4 418.7 551.5 418.5 537.0 415.4C522.1 412.2 488.8 413.2 476.0 417.2C434.3 430.2 406.3 452.1 386.8 487.0C385.4 489.5 383.4 493.1 382.3 495.0C377.6 503.2 372.8 518.7 369.0 537.5C367.2 546.3 367.4 576.6 369.3 587.0C375.6 620.5 388.0 644.0 412.4 668.6C434.0 690.3 458.7 702.9 491.5 708.9C499.8 710.4 523.1 710.1 533.8 708.4zM216.0 652.5L216.0 646.0L261.2 646.2L306.5 646.5L306.8 652.8L307.1 659.0L261.5 659.0L216.0 659.0L216.0 652.5zM717.2 652.8L717.5 646.5L762.5 646.5L807.5 646.5L807.8 652.8L808.1 659.0L762.5 659.0L716.9 659.0L717.2 652.8zM405.0 349.0L405.0 336.0L415.2 336.0L425.5 336.0L437.2 318.2L449.0 300.4L449.0 290.2L449.0 280.0L512.0 280.0L575.0 280.0L575.0 290.4L575.0 300.9L587.2 319.4L599.5 338.0L609.7 338.0L620.0 338.0L620.0 350.0L620.0 362.0L512.5 362.0L405.0 362.0L405.0 349.0z"/><path fill="currentColor" fill-rule="evenodd" d="M206.0 769.4C191.3 765.4 179.2 752.6 176.0 737.3C175.3 734.1 175.0 673.8 175.2 556.0L175.5 379.5L177.9 373.7C180.9 366.1 187.0 358.6 194.0 354.0C202.7 348.2 207.2 346.8 219.8 346.2L231.0 345.7L231.0 338.3C231.0 329.5 233.1 324.5 238.7 320.3L242.3 317.5L272.9 317.2C307.7 316.8 308.9 317.0 314.8 323.4C319.3 328.3 321.0 333.0 321.0 340.8L321.0 346.0L350.5 346.0L379.9 346.0L380.9 342.2C381.4 340.2 382.2 336.9 382.5 335.0C383.8 328.9 388.3 321.3 409.7 289.5C429.8 259.6 430.7 258.5 435.9 255.8L441.2 253.0L510.7 253.0C586.8 253.0 585.5 252.9 592.0 258.9C596.7 263.4 635.6 322.5 638.7 330.0C639.9 333.0 641.5 337.9 642.1 340.7L643.3 346.0L663.0 346.0L682.7 346.0L683.2 335.2C683.7 322.4 685.8 317.5 692.8 312.5L697.2 309.5L740.6 309.2C788.9 308.9 786.8 308.6 794.3 315.8C799.1 320.4 801.0 326.7 801.0 337.5L801.0 345.7L808.6 346.3C827.2 347.7 843.8 363.1 848.0 382.6C848.7 385.9 849.0 443.6 848.8 562.5L848.5 737.5L846.2 743.1C841.5 754.3 832.1 763.7 821.0 768.3L815.5 770.5L513.5 770.7C250.0 770.9 210.8 770.7 206.0 769.4zM478.0 749.4C466.6 747.5 445.0 740.1 431.1 733.5L419.8 728.0L306.7 728.0L193.7 728.0L194.4 732.1C195.7 740.5 199.5 745.5 207.0 748.9C211.5 750.9 212.8 751.0 349.0 750.9C471.1 750.8 485.6 750.6 478.0 749.4zM816.0 748.9C823.9 745.3 828.5 739.3 829.1 731.6L829.5 727.8L716.0 727.9L602.6 728.0L594.0 732.4C576.9 741.2 555.6 748.2 540.9 749.9C536.5 750.4 589.2 750.8 672.5 750.8C810.4 751.0 811.5 750.9 816.0 748.9zM526.5 732.0C603.9 724.6 665.9 663.3 677.1 583.0C687.0 511.5 646.8 437.6 580.9 406.1C518.4 376.2 445.0 389.5 395.0 439.9C342.0 493.3 329.6 573.5 364.0 640.5C395.7 702.2 459.8 738.3 526.5 732.0zM383.9 699.3C330.1 648.0 311.6 565.8 337.6 494.0C341.4 483.4 350.8 464.7 356.2 456.8C357.2 455.4 358.0 453.9 358.0 453.6C358.0 453.3 321.3 453.1 276.6 453.2L195.1 453.5L194.8 580.2L194.4 707.0L293.0 707.2C347.2 707.4 391.6 707.4 391.8 707.3C392.0 707.2 388.5 703.6 383.9 699.3zM829.0 580.2L829.0 453.0L747.0 453.0C701.9 453.0 665.0 453.2 665.0 453.4C665.0 453.7 666.7 456.5 668.9 459.7C695.3 499.6 704.2 559.7 691.1 610.5C682.4 643.8 660.0 681.9 637.5 701.7C634.5 704.4 632.0 706.7 632.0 707.0C632.0 707.3 676.3 707.5 730.5 707.5L829.0 707.5L829.0 580.2zM500.0 699.3C469.3 696.0 442.7 683.7 420.3 662.3L411.0 653.5L413.6 644.5C421.2 617.7 435.7 585.0 448.7 565.4L454.5 556.7L455.1 562.6C458.3 594.0 482.4 642.9 514.5 683.0C520.4 690.4 525.4 697.0 525.7 697.6C526.3 699.4 510.5 700.4 500.0 699.3zM530.6 688.7C513.1 669.2 500.7 651.8 488.1 629.1C483.1 620.0 479.2 612.5 479.3 612.4C479.4 612.2 484.0 613.6 489.5 615.5C525.1 627.7 586.1 628.1 629.0 616.5C632.0 615.7 634.6 615.3 634.8 615.5C635.0 615.7 633.6 619.2 631.7 623.2C615.7 656.4 581.9 685.5 549.6 693.9C538.0 697.0 538.0 697.0 530.6 688.7zM497.2 681.2C482.6 662.5 460.5 623.1 452.5 601.2C450.4 595.6 448.4 591.0 448.0 591.0C446.0 591.0 436.2 614.0 429.4 634.5L425.1 647.5L430.8 653.3C444.4 667.2 468.6 679.8 488.7 683.4C500.8 685.6 500.6 685.6 497.2 681.2zM554.0 677.9C562.7 674.6 572.7 668.9 582.0 662.0C588.9 656.9 605.9 640.0 607.9 636.2C609.3 633.5 610.2 633.5 592.3 635.7C571.5 638.2 537.6 637.9 519.1 635.2C511.1 634.0 504.5 633.1 504.4 633.3C503.5 634.2 525.4 664.7 535.3 676.3C541.0 683.0 540.8 682.9 554.0 677.9zM400.4 638.7C378.2 605.4 371.1 558.9 382.8 523.6L384.5 518.5L393.0 516.2C417.1 509.9 461.1 504.8 478.3 506.4L486.0 507.2L480.9 511.8C453.5 536.4 424.0 585.0 409.6 629.2L404.5 644.9L400.4 638.7zM298.3 628.3L290.0 627.9L289.8 595.8L289.5 563.7L282.8 573.4C279.0 578.7 273.0 587.3 269.3 592.5C265.7 597.7 262.2 602.0 261.6 602.0C260.6 602.0 243.9 578.8 236.9 567.8C235.6 565.7 234.2 564.0 233.8 564.0C233.3 564.0 233.0 578.4 233.0 596.0L233.0 628.0L224.5 628.0L216.0 628.0L216.0 580.0L216.0 532.0L224.2 532.0L232.5 532.0L247.0 554.0C254.9 566.1 261.7 575.6 262.1 575.2C262.5 574.8 269.1 564.9 276.9 553.2L291.0 532.0L299.0 532.0L307.0 532.0L307.0 580.5C307.0 607.2 306.9 628.9 306.8 628.8C306.6 628.7 302.8 628.4 298.3 628.3zM746.8 628.2L717.0 628.0L717.0 579.9L717.0 531.8L749.8 532.2C786.2 532.7 788.1 533.0 795.8 539.6C806.7 548.9 807.0 566.1 796.5 574.7L793.0 577.6L798.7 581.6C815.7 593.3 811.6 618.5 791.5 625.9C784.8 628.4 781.2 628.5 746.8 628.2zM541.8 616.3C539.7 616.1 538.0 615.7 538.0 615.5C538.0 615.3 541.2 612.1 545.1 608.3C575.0 579.7 603.2 531.9 615.4 489.3L618.7 477.9L622.8 484.2C644.6 517.7 651.1 556.1 641.8 595.8L639.6 605.1L634.5 606.5C609.7 613.7 561.3 618.8 541.8 616.3zM407.0 601.6C419.7 571.4 438.1 540.3 453.0 523.7L457.4 518.7L447.0 519.4C425.4 521.0 396.8 526.7 395.1 529.8C390.9 537.7 389.9 573.2 393.5 588.0C395.8 597.9 401.3 613.2 402.1 612.3C402.5 611.8 404.7 607.1 407.0 601.6zM784.0 611.0C793.0 606.4 793.4 594.0 784.7 589.3C782.0 587.7 778.2 587.5 757.8 587.2L734.0 586.9L734.0 599.9L734.0 613.0L757.0 613.0C778.1 613.0 780.4 612.8 784.0 611.0zM595.0 601.4C608.9 599.7 621.4 597.2 625.6 595.5C628.5 594.3 628.7 593.8 630.5 583.9C634.1 563.8 632.7 542.6 626.4 522.3C622.3 509.2 622.1 509.2 617.0 521.2C605.9 547.6 585.3 582.0 570.9 598.4C568.7 600.8 567.0 603.1 567.0 603.5C567.0 604.4 578.7 603.5 595.0 601.4zM779.4 570.6C786.3 567.7 788.9 560.5 785.4 553.9C782.6 548.5 778.9 547.6 755.2 547.2L734.0 546.8L734.0 559.4L734.0 572.0L755.0 572.0C770.6 572.0 776.9 571.6 779.4 570.6zM567.6 555.9C561.2 520.4 536.2 471.6 506.1 435.7C501.1 429.8 497.0 424.8 497.0 424.6C497.0 423.3 511.7 422.9 522.2 423.9C542.8 425.7 562.0 432.0 579.6 442.5C588.8 448.0 603.9 460.5 609.2 467.0L612.0 470.6L608.6 483.0C601.2 510.1 583.6 547.9 571.7 562.4L569.3 565.3L567.6 555.9zM581.3 521.2C588.6 506.1 592.2 496.7 595.5 484.4L598.2 474.6L592.0 468.6C581.0 458.4 566.3 449.6 550.8 444.2C542.2 441.1 525.3 437.4 524.4 438.3C524.1 438.6 527.5 443.8 531.9 449.9C548.2 472.6 560.1 494.7 569.6 519.9C572.3 527.1 574.8 533.0 575.1 533.0C575.4 533.0 578.2 527.7 581.3 521.2zM528.0 506.0C488.3 494.9 449.6 494.7 399.5 505.4C393.4 506.7 388.4 507.7 388.3 507.6C388.1 507.4 389.9 503.6 392.1 498.9C408.9 464.2 439.8 438.3 476.5 428.4L485.4 426.0L488.8 429.3C493.4 433.6 508.2 451.7 515.7 462.1C523.3 472.6 543.0 506.8 543.0 509.5C543.0 510.2 542.9 510.2 528.0 506.0zM426.5 488.1C450.5 484.9 482.9 485.0 507.5 488.5C513.4 489.3 518.5 489.8 518.7 489.6C520.1 488.2 492.8 450.7 485.2 443.7L482.2 440.8L476.6 442.4C456.5 448.3 430.1 466.9 417.4 484.1C413.4 489.6 413.2 490.4 416.2 489.7C417.5 489.4 422.1 488.6 426.5 488.1zM359.9 421.2C366.8 396.2 374.0 368.8 374.0 367.4C374.0 366.2 362.9 366.0 295.2 366.0C205.1 366.0 208.9 365.7 200.9 373.9C194.4 380.7 193.8 383.8 194.1 410.8L194.4 433.0L275.5 433.0L356.7 433.0L359.9 421.2zM829.0 408.8C829.0 387.5 828.7 384.0 827.1 380.5C825.2 376.2 818.6 369.7 814.2 367.7C810.1 365.9 648.6 365.4 649.3 367.2C649.5 367.9 653.0 381.3 656.9 397.0C660.9 412.7 664.6 427.2 665.1 429.2L666.1 433.0L747.5 433.0L829.0 433.0L829.0 408.8zM401.0 408.4C471.2 353.7 571.2 359.1 637.4 421.0C641.0 424.5 644.2 427.1 644.5 426.9C644.7 426.7 644.0 423.3 642.9 419.5C641.8 415.6 636.6 395.6 631.4 375.0L621.9 337.5L611.5 321.5C605.8 312.7 596.2 298.3 590.3 289.5L579.4 273.5L511.8 273.2L444.1 273.0L423.4 303.7C406.4 329.0 402.3 335.7 400.8 341.0C398.0 350.8 380.1 420.0 379.3 424.0L378.7 427.5L385.9 421.0C389.9 417.4 396.7 411.7 401.0 408.4zM710.9 417.5C706.7 415.2 705.8 411.5 706.2 398.0L706.5 385.8L709.8 382.9L713.0 380.0L742.9 380.0L772.8 380.0L775.9 382.6L779.0 385.2L779.0 399.5C779.0 412.1 778.8 414.1 777.1 416.1L775.2 418.5L744.3 418.7C719.0 418.9 713.0 418.7 710.9 417.5zM415.2 356.7C412.5 353.8 412.1 343.6 414.6 338.9C417.5 333.1 448.1 287.5 450.2 285.8C452.8 283.5 570.3 283.0 573.2 285.2C575.4 286.9 607.8 336.4 609.7 340.9C611.7 345.5 611.0 354.2 608.5 357.0C606.7 359.0 605.7 359.0 512.0 359.0L417.3 359.0L415.2 356.7zM603.0 347.2C603.0 344.0 600.5 339.7 586.9 319.0C578.1 305.5 570.1 293.7 569.3 292.8C567.8 291.1 564.5 291.0 524.6 291.1C500.9 291.2 475.4 291.5 467.9 291.9L454.3 292.5L437.6 317.5C422.7 340.0 421.0 342.9 421.0 346.8L421.0 351.0L512.0 351.0L603.0 351.0L603.0 347.2zM302.0 341.6C302.0 339.2 301.6 337.0 301.0 336.8C300.5 336.6 288.8 336.6 275.0 336.8L250.0 337.1L250.0 341.5L250.0 346.0L276.0 346.0L302.0 346.0L302.0 341.6zM782.0 338.7C782.0 334.4 781.5 330.9 780.8 330.2C779.9 329.3 769.8 329.0 741.4 329.0C697.9 329.0 702.0 327.9 702.0 339.1L702.0 346.0L742.0 346.0L782.0 346.0L782.0 338.7zM498.2 322.8C493.1 311.6 489.0 302.2 489.0 301.7C489.0 301.3 491.2 301.0 493.9 301.0L498.7 301.0L505.1 316.0C508.6 324.2 511.7 331.0 512.0 331.0C512.3 331.0 515.5 324.2 519.0 316.0L525.5 301.0L530.2 301.0L534.9 301.0L531.7 308.6C529.9 312.8 525.8 322.2 522.5 329.4L516.5 342.5L511.9 342.8L507.4 343.1L498.2 322.8z"/></g></defs></svg>
+
 
 <nav>
   <div class="container nav-inner">
-    <a href="#hero" class="nav-logo">Vision<span>:MB</span></a>
+    <a href="#hero" class="nav-logo" aria-label="Vision:MB home"><svg class="nav-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg><img class="logo-img nav-wordmark" src="/images/brand/visionmb-wordmark.webp" alt="Vision:MB" width="613" height="126" /></a>
     <ul class="nav-links">
       <li><a href="#ecosystem">Ecosystem</a></li>
       <li><a href="#connections">Apps</a></li>
@@ -294,7 +365,7 @@
 <div class="mobile-overlay" id="mobileOverlay"></div>
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
   <div class="drawer-header">
-    <span class="nav-logo">Vision<span class="gold">:MB</span></span>
+    <span class="nav-logo"><svg class="nav-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg><img class="logo-img nav-wordmark" src="/images/brand/visionmb-wordmark.webp" alt="Vision:MB" width="613" height="126" /></span>
     <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
   </div>
   <div class="drawer-theme-row">
@@ -338,8 +409,8 @@
 
 <div class="ticker-wrap" aria-hidden="true">
   <div class="ticker-inner">
-    <span>Vision:MB Agency</span><span>·</span><span>D.R.O.P Kitchen</span><span>·</span><span>MontyB Photography</span><span>·</span><span>The Student &amp; The Teacher</span><span>·</span><span>AI Prompt Systems</span><span>·</span><span>Brand Strategy</span><span>·</span><span>Culinary Excellence</span><span>·</span><span>Visual Storytelling</span><span>·</span><span>Notion Architecture</span><span>·</span><span>Behavioral Design</span><span>·</span><span>Vision Makes Believers</span><span>·</span>
-    <span>Vision:MB Agency</span><span>·</span><span>D.R.O.P Kitchen</span><span>·</span><span>MontyB Photography</span><span>·</span><span>The Student &amp; The Teacher</span><span>·</span><span>AI Prompt Systems</span><span>·</span><span>Brand Strategy</span><span>·</span><span>Culinary Excellence</span><span>·</span><span>Visual Storytelling</span><span>·</span><span>Notion Architecture</span><span>·</span><span>Behavioral Design</span><span>·</span><span>Vision Makes Believers</span><span>·</span>
+    <span>Vision:MB Agency</span><span>·</span><span>D.R.O.P Kitchen</span><span>·</span><span>MontyB Photography</span><span>·</span><span>The Student &amp; The Teacher</span><span>·</span><span>AI Prompt Systems</span><span>·</span><span>Brand Strategy</span><span>·</span><span>Culinary Excellence</span><span>·</span><span>Visual Storytelling</span><span>·</span><span>Guided Workbooks</span><span>·</span><span>Behavioral Design</span><span>·</span><span>Vision Makes Believers</span><span>·</span>
+    <span>Vision:MB Agency</span><span>·</span><span>D.R.O.P Kitchen</span><span>·</span><span>MontyB Photography</span><span>·</span><span>The Student &amp; The Teacher</span><span>·</span><span>AI Prompt Systems</span><span>·</span><span>Brand Strategy</span><span>·</span><span>Culinary Excellence</span><span>·</span><span>Visual Storytelling</span><span>·</span><span>Guided Workbooks</span><span>·</span><span>Behavioral Design</span><span>·</span><span>Vision Makes Believers</span><span>·</span>
   </div>
 </div>
 
@@ -352,47 +423,51 @@
     </div>
     <div class="brand-cards" data-stagger>
       <div class="brand-card">
-        <div class="brand-num">01</div>
+        <div class="brand-media"><img src="/images/services/learning-table.jpg" alt="People sharing food and conversation around a table with journals" loading="lazy" style="object-position:50% 50%" /></div>
+        <div class="brand-logo"><img class="logo-img " src="/images/brand/student-teacher-logo.webp" alt="The Student &amp; The Teacher logo" width="500" height="638" loading="lazy" /></div>
         <div class="brand-category">Education &amp; Strategy</div>
         <div class="brand-name">The Student &amp; The Teacher</div>
-        <p class="brand-desc">The intellectual engine. AI systems, Notion architecture, brand strategy toolkits, and behavioral science frameworks that teach professionals to think and build at the highest level.</p>
+        <p class="brand-desc">The intellectual engine. Guided workbooks, AI prompt systems, and behavioral science frameworks that teach professionals to think and build at the highest level.</p>
         <br /><a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" target="_blank" rel="noopener" class="service-cta">Explore →</a>
       </div>
       <div class="brand-card">
-        <div class="brand-num">02</div>
+        <div class="brand-media"><img src="/images/services/private-dining.jpg" alt="Family-style spread of roasted chicken, rice and vegetables" loading="lazy" style="object-position:50% 50%" /></div>
+        <div class="brand-logo"><img class="logo-img " src="/images/brand/drop-kitchen-logo.webp" alt="D.R.O.P Kitchen logo" width="375" height="618" loading="lazy" /></div>
         <div class="brand-category">Culinary Arts</div>
         <div class="brand-name">D.R.O.P Kitchen</div>
         <p class="brand-desc">Diverse Recipes Outstanding Palate. A premium culinary brand offering private chef services, signature sauces, seasonings, and immersive food experiences rooted in global tradition.</p>
-        <br /><a href="https://growthbalancedlife-cmd.github.io/drop-kitchen-landing/" target="_blank" rel="noopener" class="service-cta">Explore →</a>
+        <br /><a href="https://drop-kitchen-storefront.vercel.app/" target="_blank" rel="noopener" class="service-cta">Explore →</a>
       </div>
       <div class="brand-card">
-        <div class="brand-num">03</div>
+        <div class="brand-media"><img src="/images/montyb/montyb-camera.jpg" alt="A portrait shown on the back screen of a camera" loading="lazy" style="object-position:50% 60%" /></div>
+        <div class="brand-logo"><img class="logo-img " src="/images/brand/montyb-logo.webp" alt="MontyB. Photography logo, Priceless moments can stand still" width="575" height="577" loading="lazy" /></div>
         <div class="brand-category">Visual Storytelling</div>
         <div class="brand-name">MontyB Photography</div>
         <p class="brand-desc">Street. Portrait. Food. Lifestyle. Journalism. A documentary eye that captures the soul of a moment — providing brands, individuals, and publications with imagery that commands attention.</p>
         <br /><a href="#montyb" class="service-cta">Explore →</a>
       </div>
     </div>
+    <div class="svc-key" aria-label="Key"><span class="svc-chip svc-chip--now">Available now</span><span class="svc-chip svc-chip--book">By booking or quote</span><span class="svc-chip">Coming soon</span></div>
   </div>
 </section>
 
 <!-- Vision:MB: how the apps connect. Paste this whole block where you want it on the page. -->
 <section class="vmc" id="connections" aria-labelledby="vmc-h">
 <style>
-.vmc{--bg:var(--dark);--panel:var(--mid);--ink:var(--white);--soft:#a9a9a4;--line:#4a4a45;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Inter",system-ui,sans-serif;padding:clamp(2.5rem,7vw,5.5rem) clamp(1.1rem,5vw,4rem)}
+.vmc{--bg:var(--dark);--panel:var(--mid);--ink:var(--white);--soft:#a9a9a4;--line:#4a4a45;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "DM Sans",system-ui,sans-serif;padding:clamp(2.5rem,7vw,5.5rem) clamp(1.1rem,5vw,4rem)}
 .vmc *{box-sizing:border-box}.vmc .vin{max-width:74rem;margin:auto}
 .vmc h2,.vmc h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.02;margin:0;letter-spacing:-.01em}
 .vmc h2{font-size:clamp(2.5rem,7vw,4.4rem);max-width:13ch}.vmc .vlead{margin:1rem 0 0;max-width:38rem;color:var(--soft);font-size:1.125rem}
 .vmc .vgrid{display:grid;gap:2rem;margin-top:2rem;align-items:center}
 .vmc .vmap{position:relative;width:100%;max-width:38rem;aspect-ratio:1/1.06;margin:auto}.vmc svg.vl{position:absolute;inset:0;width:100%;height:100%}
 .vmc line{stroke:var(--line);stroke-width:.35;transition:stroke .25s,stroke-width .25s}.vmc line.on{stroke:var(--gold);stroke-width:.9}
-.vmc .vn,.vmc .vhub{position:absolute;transform:translate(-50%,-50%);font:600 clamp(.8rem,2.9vw,1rem)/1.15 "Inter",system-ui,sans-serif;text-align:center}
+.vmc .vn,.vmc .vhub{position:absolute;transform:translate(-50%,-50%);font:600 clamp(.8rem,2.9vw,1rem)/1.15 "DM Sans",system-ui,sans-serif;text-align:center}
 .vmc .vn{min-height:3rem;width:clamp(5.1rem,23%,9rem);padding:.45rem .4rem;border-radius:1rem;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .vmc .vn:hover,.vmc .vn.near{border-color:var(--gold)}.vmc .vn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17130a}
 .vmc .vhub{left:50%;top:50%;width:clamp(6.4rem,28%,10rem);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--black);display:grid;place-content:center;font:700 clamp(1.25rem,4.6vw,1.9rem)/1 "Cormorant Garamond",Georgia,serif}
 .vmc .vpanel{background:var(--panel);border-radius:1.4rem;padding:clamp(1.3rem,4vw,2.2rem)}.vmc .vpanel h3{font-size:clamp(2rem,5vw,2.7rem)}.vmc .vpanel p{margin:.7rem 0 0}
 .vmc h4{margin:1.5rem 0 0;font-size:1rem;color:var(--gold)}.vmc ul{list-style:none;margin:.3rem 0 0;padding:0}.vmc li{padding:.7rem 0;border-top:1px solid var(--line);display:grid;gap:.1rem}.vmc li:first-child{border:0}
-.vmc li button{justify-self:start;min-height:2.75rem;padding:0;background:none;border:0;color:var(--ink);font:700 1.0625rem/1.2 "Inter",system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em;cursor:pointer}
+.vmc li button{justify-self:start;min-height:2.75rem;padding:0;background:none;border:0;color:var(--ink);font:700 1.0625rem/1.2 "DM Sans",system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em;cursor:pointer}
 .vmc .vgo{display:inline-flex;align-items:center;min-height:3rem;margin-top:1.1rem;padding:0 1.3rem;border-radius:99px;background:var(--gold);color:#17130a;font-weight:700;text-decoration:none}.vmc .vsoon{font-weight:700;color:var(--gold)}
 .vmc .vhow{margin-top:clamp(2.5rem,6vw,4.5rem);display:grid;gap:1.6rem}.vmc .vhow h3{font-size:clamp(1.9rem,5vw,2.6rem)}.vmc .vhow b{display:block;font-size:1.125rem}.vmc .vhow p{margin:.3rem 0 0;color:var(--soft)}
 .vmc .vend{margin:2.4rem 0 0;font:700 clamp(1.7rem,5vw,2.4rem)/1.1 "Cormorant Garamond",Georgia,serif}
@@ -405,8 +480,8 @@ body.light .vmc{--soft:#55554f;--line:#a9a9a2}
 <div class="vin">
 <h2 id="vmc-h">See how it all connects</h2>
 <p class="vlead">Each app works on its own. Start with the one you need. If you want more, tap any name to see what goes with it.</p>
-<div class="vgrid"><div class="vmap" role="group" aria-label="Apps and businesses around Vision:MB"><svg class="vl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="vb" data-l="hw" x1="50" y1="50" x2="50" y2="9"/><line class="vb" data-l="cq" x1="50" y1="50" x2="75" y2="21"/><line class="vb" data-l="dk" x1="50" y1="50" x2="91" y2="51"/><line class="vb" data-l="bo" x1="50" y1="50" x2="75" y2="80"/><line class="vb" data-l="ec" x1="50" y1="50" x2="50" y2="92"/><line class="vb" data-l="st" x1="50" y1="50" x2="25" y2="80"/><line class="vb" data-l="ij" x1="50" y1="50" x2="9" y2="51"/><line class="vb" data-l="hc" x1="50" y1="50" x2="25" y2="21"/><line class="vp" data-p="bo cq" x1="75" y1="80" x2="75" y2="21"/><line class="vp" data-p="bo dk" x1="75" y1="80" x2="91" y2="51"/><line class="vp" data-p="cq dk" x1="75" y1="21" x2="91" y2="51"/><line class="vp" data-p="cq hw" x1="75" y1="21" x2="50" y2="9"/><line class="vp" data-p="ec st" x1="50" y1="92" x2="25" y2="80"/><line class="vp" data-p="hc ij" x1="25" y1="21" x2="9" y2="51"/><line class="vp" data-p="ij st" x1="9" y1="51" x2="25" y2="80"/></svg><div class="vhub">Vision:MB</div><button type="button" class="vn" data-id="hw" aria-pressed="false" style="left:50%;top:9%">HomeWise</button><button type="button" class="vn" data-id="cq" aria-pressed="false" style="left:75%;top:21%">Chef Quest</button><button type="button" class="vn" data-id="dk" aria-pressed="false" style="left:91%;top:51%">D.R.O.P Kitchen</button><button type="button" class="vn" data-id="bo" aria-pressed="false" style="left:75%;top:80%">Botanica</button><button type="button" class="vn" data-id="ec" aria-pressed="false" style="left:50%;top:92%">el camino</button><button type="button" class="vn" data-id="st" aria-pressed="false" style="left:25%;top:80%">The Student &amp; The Teacher</button><button type="button" class="vn" data-id="ij" aria-pressed="false" style="left:9%;top:51%">Inner Journey</button><button type="button" class="vn" data-id="hc" aria-pressed="false" style="left:25%;top:21%">Healing Companion</button></div>
-<div class="vpanel" aria-live="polite"><article id="vc-hw" hidden><h3>HomeWise</h3><p>Keeps track of food, bills, SNAP and supplies at home.</p><a class="vgo" href="https://homewise-twincities.vercel.app">Open HomeWise</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>HomeWise shows what’s in the house. Chef Quest turns it into dinner.</span></li></ul></article><article id="vc-cq" hidden><h3>Chef Quest</h3><p>High-class meals on a real budget, with the cost per plate.</p><p class="vsoon">Coming soon</p><h4>Goes well with</h4><ul><li><button type="button" data-id="hw">HomeWise</button><span>Cook with what you have, then see how it fits your month.</span></li><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>Love a dish? The kitchen behind it can cook for you.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Look up an herb, then cook with it.</span></li></ul></article><article id="vc-dk" hidden><h3>D.R.O.P Kitchen</h3><p>Diverse recipes, outstanding palate. Sauces, seasonings and private dining.</p><a class="vgo" href="https://drop-kitchen-storefront.vercel.app">Open D.R.O.P Kitchen</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>Learn to make a meal like this at home.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Good seasoning starts with knowing the plant.</span></li></ul></article><article id="vc-bo" hidden><h3>Botanica</h3><p>What herbs are, and where to find them.</p><a class="vgo" href="https://botanica-apothecary-studio.vercel.app">Open Botanica</a><h4>Goes well with</h4><ul><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>See how herbs and spices end up on the plate.</span></li><li><button type="button" data-id="cq">Chef Quest</button><span>Take what you learned into your own kitchen.</span></li></ul></article><article id="vc-ec" hidden><h3>el camino</h3><p>Everyday Spanish, a little at a time.</p><a class="vgo" href="https://el-camino-zeta.vercel.app">Open el camino</a><h4>Goes well with</h4><ul><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Keep learning on paper, with other people.</span></li></ul></article><article id="vc-st" hidden><h3>The Student &amp; The Teacher</h3><p>Workbooks, card decks and classes. Everybody has something to teach.</p><a class="vgo" href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/">Open The Student &amp; The Teacher</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ec">el camino</button><span>Practice between classes.</span></li><li><button type="button" data-id="ij">Inner Journey</button><span>Do the workbook, then write about it.</span></li></ul></article><article id="vc-ij" hidden><h3>Inner Journey</h3><p>A daily journal with mood check-ins and breathing.</p><a class="vgo" href="https://stoic-journal-rho.vercel.app">Open Inner Journey</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hc">Healing Companion</button><span>Bring what you noticed to your next session.</span></li><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Go deeper with a workbook.</span></li></ul></article><article id="vc-hc" hidden><h3>Healing Companion</h3><p>Check in, calm down and get ready for your next session.</p><a class="vgo" href="https://healing-companion-sigma.vercel.app">Open Healing Companion</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ij">Inner Journey</button><span>Keep a daily page between sessions.</span></li></ul></article></div></div>
+<div class="vgrid"><div class="vmap" role="group" aria-label="Apps and businesses around Vision:MB"><svg class="vl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="vb" data-l="hw" x1="50" y1="50" x2="50" y2="9"/><line class="vb" data-l="cq" x1="50" y1="50" x2="75" y2="21"/><line class="vb" data-l="dk" x1="50" y1="50" x2="91" y2="51"/><line class="vb" data-l="bo" x1="50" y1="50" x2="75" y2="80"/><line class="vb" data-l="ec" x1="50" y1="50" x2="50" y2="92"/><line class="vb" data-l="st" x1="50" y1="50" x2="25" y2="80"/><line class="vb" data-l="ij" x1="50" y1="50" x2="9" y2="51"/><line class="vb" data-l="hc" x1="50" y1="50" x2="25" y2="21"/><line class="vp" data-p="bo cq" x1="75" y1="80" x2="75" y2="21"/><line class="vp" data-p="bo dk" x1="75" y1="80" x2="91" y2="51"/><line class="vp" data-p="cq dk" x1="75" y1="21" x2="91" y2="51"/><line class="vp" data-p="cq hw" x1="75" y1="21" x2="50" y2="9"/><line class="vp" data-p="ec st" x1="50" y1="92" x2="25" y2="80"/><line class="vp" data-p="hc ij" x1="25" y1="21" x2="9" y2="51"/><line class="vp" data-p="ij st" x1="9" y1="51" x2="25" y2="80"/></svg><div class="vhub" role="img" aria-label="Vision:MB"><svg class="hub-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg></div><button type="button" class="vn" data-id="hw" aria-pressed="false" style="left:50%;top:9%">HomeWise</button><button type="button" class="vn" data-id="cq" aria-pressed="false" style="left:75%;top:21%">Chef Quest</button><button type="button" class="vn" data-id="dk" aria-pressed="false" style="left:91%;top:51%">D.R.O.P Kitchen</button><button type="button" class="vn" data-id="bo" aria-pressed="false" style="left:75%;top:80%">Botanica</button><button type="button" class="vn" data-id="ec" aria-pressed="false" style="left:50%;top:92%">el camino</button><button type="button" class="vn" data-id="st" aria-pressed="false" style="left:25%;top:80%">The Student &amp; The Teacher</button><button type="button" class="vn" data-id="ij" aria-pressed="false" style="left:9%;top:51%">Inner Journey</button><button type="button" class="vn" data-id="hc" aria-pressed="false" style="left:25%;top:21%">Healing Companion</button></div>
+<div class="vpanel" aria-live="polite"><article id="vc-hw" hidden><h3>HomeWise</h3><p>Keeps track of food, bills, SNAP and supplies at home.</p><a class="vgo" href="https://homewise-twincities.vercel.app">Open HomeWise</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>HomeWise shows what’s in the house. Chef Quest turns it into dinner.</span></li></ul></article><article id="vc-cq" hidden><h3>Chef Quest</h3><p>High-class meals on a real budget, with the cost per plate.</p><a class="vgo" href="https://chef-quest-seven.vercel.app">Open Chef Quest</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hw">HomeWise</button><span>Cook with what you have, then see how it fits your month.</span></li><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>Love a dish? The kitchen behind it can cook for you.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Look up an herb, then cook with it.</span></li></ul></article><article id="vc-dk" hidden><h3>D.R.O.P Kitchen</h3><p>Diverse recipes, outstanding palate. Sauces, seasonings and private dining.</p><a class="vgo" href="https://drop-kitchen-storefront.vercel.app">Open D.R.O.P Kitchen</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>Learn to make a meal like this at home.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Good seasoning starts with knowing the plant.</span></li></ul></article><article id="vc-bo" hidden><h3>Botanica</h3><p>What herbs are, and where to find them.</p><a class="vgo" href="https://botanica-apothecary-studio.vercel.app">Open Botanica</a><h4>Goes well with</h4><ul><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>See how herbs and spices end up on the plate.</span></li><li><button type="button" data-id="cq">Chef Quest</button><span>Take what you learned into your own kitchen.</span></li></ul></article><article id="vc-ec" hidden><h3>el camino</h3><p>Everyday Spanish, a little at a time.</p><a class="vgo" href="https://el-camino-zeta.vercel.app">Open el camino</a><h4>Goes well with</h4><ul><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Keep learning on paper, with other people.</span></li></ul></article><article id="vc-st" hidden><h3>The Student &amp; The Teacher</h3><p>Workbooks, card decks and classes. Everybody has something to teach.</p><a class="vgo" href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/">Open The Student &amp; The Teacher</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ec">el camino</button><span>Practice between classes.</span></li><li><button type="button" data-id="ij">Inner Journey</button><span>Do the workbook, then write about it.</span></li></ul></article><article id="vc-ij" hidden><h3>Inner Journey</h3><p>A daily journal with mood check-ins and breathing.</p><a class="vgo" href="https://stoic-journal-rho.vercel.app">Open Inner Journey</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hc">Healing Companion</button><span>Bring what you noticed to your next session.</span></li><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Go deeper with a workbook.</span></li></ul></article><article id="vc-hc" hidden><h3>Healing Companion</h3><p>Check in, calm down and get ready for your next session.</p><a class="vgo" href="https://healing-companion-sigma.vercel.app">Open Healing Companion</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ij">Inner Journey</button><span>Keep a daily page between sessions.</span></li></ul></article></div></div>
 <div class="vhow"><h3>Keep one on your phone</h3><div><b>iPhone</b><p>Open the app in Safari. Tap Share, then Add to Home Screen.</p></div><div><b>Android</b><p>Open the app in Chrome. Tap the three dots, then Add to Home screen.</p></div><div><b>Your information stays put</b><p>These apps don’t share what you write with each other.</p></div></div>
 <p class="vend">All united, we can’t be divided.</p>
 </div>
@@ -418,11 +493,12 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
 
 <section id="student-teacher" class="brand-section">
   <div class="container">
-    <div class="brand-header">
+    <div class="brand-header brand-header--logo">
+      <img class="logo-img section-logo" src="/images/brand/student-teacher-logo.webp" alt="The Student &amp; The Teacher logo" width="500" height="638" loading="lazy" />
       <p class="brand-eyebrow">Vision:MB — Brand 01</p>
       <h2 class="brand-headline" data-reveal="fade-up">The Student<br />&amp; The Teacher</h2>
       <div class="divider"></div>
-      <p class="section-subtitle" data-reveal="fade-up">The philosophical core of the Vision:MB ecosystem. Built on a timeless truth: the best teachers never stop being students. Knowledge is packaged into systems — AI prompt libraries, brand strategy kits, Notion workspaces, and behavioral science frameworks — all engineered to help creators, entrepreneurs, and brands operate at an elite level.</p>
+      <p class="section-subtitle" data-reveal="fade-up">The philosophical core of the Vision:MB ecosystem. Built on a timeless truth: the best teachers never stop being students. Knowledge is packaged into systems — AI prompt libraries, guided workbooks, and behavioral science frameworks — all built to help creators, entrepreneurs, and brands operate at an elite level.</p>
       <blockquote class="brand-philosophy" data-reveal="fade-left">"Every master was once a student who refused to stop learning."</blockquote>
       <div class="brand-tags" data-reveal="fade-up">
         <span class="tag">Education</span><span class="tag">Strategy</span><span class="tag">Systems</span><span class="tag">Digital Products</span><span class="tag">Consulting</span>
@@ -430,44 +506,62 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" target="_blank" rel="noopener" class="btn btn-outline" style="margin-bottom:1rem;">Visit Brand Page →</a>
     </div>
     <span class="label" data-reveal="fade-up">Services Offered</span>
+    <h3 class="svc-group">Workbooks &amp; digital tools</h3>
+    <p class="svc-group-note">Buy once and download right away.</p>
     <div class="services-grid" data-stagger>
       <div class="service-card">
-        <div class="service-name">AI Prompt Engineering Systems</div>
-        <p class="service-desc">Curated, behavior-informed prompt libraries and frameworks for entrepreneurs, creatives, and businesses. Built for repeatability and depth — not surface-level outputs.</p>
-        <div class="service-price">Starting at $27 — Digital Download</div>
-        <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="service-cta">Shop on Gumroad →</a>
+        <div class="svc-media svc-media--cover"><img src="/images/services/boundary-blueprint-cover.jpg" alt="Cover of The Boundary Blueprint workbook" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--now">Workbook · PDF</span>
+          <div class="service-name">The Boundary Blueprint</div>
+          <p class="service-desc">A 58-page workbook for setting limits without guilt. Scripts, diagrams and body-based practices for family, work, friendship and digital life.</p>
+          <div class="service-price">$27</div>
+          <div class="svc-links"><a href="https://learnerguide.gumroad.com/l/boundaryblueprint" target="_blank" rel="noopener" class="service-cta">Buy on Gumroad →</a><a href="https://growthbalancedlife-cmd.github.io/boundary-blueprint-landing/" target="_blank" rel="noopener" class="service-cta">See inside →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Notion Architecture &amp; Templates</div>
-        <p class="service-desc">Full business operating systems, content pipelines, client management dashboards, and brand strategy hubs built inside Notion. Ready to install, customize, and scale.</p>
-        <div class="service-price">Starting at $47 — Instant Access</div>
-        <a href="https://learnerguide.gumroad.com/l/boundaryblueprint" target="_blank" rel="noopener" class="service-cta">Shop on Gumroad →</a>
-        <a href="https://growthbalancedlife-cmd.github.io/boundary-blueprint-landing/" target="_blank" rel="noopener" class="service-cta">View Landing Page →</a>
+        <div class="svc-media svc-media--cover"><img src="/images/services/traumatic-intelligence-cover.jpg" alt="Cover of The Student and The Teacher Traumatic Intelligence workbook" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--now">Workbook suite · PDF</span>
+          <div class="service-name">Traumatic Intelligence Workbook Suite</div>
+          <p class="service-desc">A 10-chapter workbook for reading your own history as information. Larger editions add tools for coaches and group facilitators. Not a substitute for licensed care.</p>
+          <div class="service-price">Workbook $58 · Practitioner $128 · Facilitator $228</div>
+          <div class="svc-links"><a href="https://learnerguide.gumroad.com/l/traumatic-intelligence" target="_blank" rel="noopener" class="service-cta">Choose an edition on Gumroad →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Brand Strategy Client Kits</div>
-        <p class="service-desc">Deep-dive brand positioning, voice and identity systems, competitive analysis frameworks, and go-to-market strategy tools grounded in behavioral psychology.</p>
-        <div class="service-price">Starting at $97 — Full Kit</div>
-        <a href="https://learnerguide.gumroad.com/l/traumatic-intelligence" target="_blank" rel="noopener" class="service-cta">Shop on Gumroad →</a>
-        <a href="https://growthbalancedlife-cmd.github.io/traumatic-intelligence-series/" target="_blank" rel="noopener" class="service-cta">View Landing Page →</a>
+        <div class="svc-media svc-media--cover"><img src="/images/services/enfj-cover.jpg" alt="ENFJ Inspirational Leader pack cover with a navy notebook and gold pen" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--now">AI prompts · Digital</span>
+          <div class="service-name">ENFJ Leadership Bundle</div>
+          <p class="service-desc">All three ENFJ Voice tools together, with 100+ AI prompts, a companion guide and a Notion workspace template.</p>
+          <div class="service-price">$57 for all three · $101 separately</div>
+          <div class="svc-links"><a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="service-cta">Buy on Gumroad →</a><a href="https://growthbalancedlife-cmd.github.io/enfj-voice/" target="_blank" rel="noopener" class="service-cta">See inside →</a></div>
+        </div>
+      </div>
+    </div>
+    <h3 class="svc-group">Work with me</h3>
+    <p class="svc-group-note">Start with a three-minute evaluation.</p>
+    <div class="services-grid services-grid--two" data-stagger>
+      <div class="service-card">
+        <div class="svc-media svc-media--icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 14h32v22H24l-9 8v-8h-5z"/><path d="M48 24h6v20h-5v7l-8-7H29"/></svg></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Consulting · By the session</span>
+          <div class="service-name">Behavioral Design Consulting</div>
+          <p class="service-desc">1-on-1 and group sessions applying neuroscience and behavioral economics to brand decisions, content strategy, UX copy and audience psychology.</p>
+          <div class="service-price">Starting at $250 — Per Session</div>
+          <div class="svc-links"><a href="/evaluation/?track=stewardship&amp;source=homepage" class="service-cta">Book a session →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Behavioral Design Consulting</div>
-        <p class="service-desc">1-on-1 and group consulting sessions applying neuroscience and behavioral economics to brand decisions, content strategy, UX copy, and audience psychology.</p>
-        <div class="service-price">Starting at $250 — Per Session</div>
-        <a href="/evaluation/?track=stewardship&amp;source=homepage" class="service-cta">Book a Session →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-name">Creator Handbooks &amp; Guides</div>
-        <p class="service-desc">Premium PDF guides on building digital products, designing brand systems, and monetizing expertise — written from lived experience and backed by science.</p>
-        <div class="service-price">Starting at $17 — PDF Download</div>
-        <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="service-cta">Shop on Gumroad →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-name">B2B Brand Consulting Retainer</div>
-        <p class="service-desc">Monthly retainer for businesses needing ongoing strategic support — content systems, brand identity maintenance, AI integration, and growth architecture.</p>
-        <div class="service-price">Starting from $500 – $795/mo — Based on your needs</div>
-        <a href="mailto:thestudent.theteacher@gmail.com" class="service-cta">Contact for Quote →</a>
+        <div class="svc-media svc-media--icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M50 32a18 18 0 1 1-5.5-13"/><path d="M46 9v11H35"/><path d="M24 33l6 6 11-13"/></svg></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Ongoing · Monthly</span>
+          <div class="service-name">Brand Stewardship Retainer</div>
+          <p class="service-desc">Ongoing monthly support for your brand: content systems, identity upkeep, AI integration and growth planning.</p>
+          <div class="service-price">Starting from $500 – $795/mo — Based on your needs</div>
+          <div class="svc-links"><a href="/evaluation/?track=stewardship&amp;source=homepage" class="service-cta">Start your evaluation →</a></div>
+        </div>
       </div>
     </div>
 
@@ -476,41 +570,44 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <div class="featured-banner" data-reveal="fade-up"><div class="dot"></div><span>Featured Collection — Now Live on Gumroad</span></div>
       <div class="brand-header">
         <h3 class="brand-headline" style="font-size:clamp(1.8rem,3.5vw,2.8rem);" data-reveal="fade-up">The ENFJ Voice System</h3>
-        <p class="section-subtitle" data-reveal="fade-up">Three precision-engineered tools built exclusively for the ENFJ communicator — the visionary who leads with empathy, inspires through language, and builds movements with words.</p>
+        <p class="section-subtitle" data-reveal="fade-up">Three tools for the ENFJ communicator, the visionary who leads with empathy and inspires through language. Buy one, or save with the bundle.</p>
       </div>
+      <img class="enfj-banner" src="/images/services/enfj-banner.jpg" alt="ENFJ Inspirational Leader AI prompt pack, compatible with Claude, ChatGPT and Gemini" loading="lazy" />
       <div class="products-grid" data-stagger>
         <div class="product-card">
           <div class="product-num">01</div>
-          <span class="product-badge badge-hot">🔥 Hot Release</span>
-          <div class="product-name">ENFJ Prompt Pack</div>
-          <p class="product-desc">The core AI prompt library — behavior-informed prompts mapped to ENFJ voice patterns for content, coaching copy, and brand communication. ChatGPT &amp; Claude compatible.</p>
-          <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="btn btn-ghost">Get on Gumroad</a>
-          <a href="https://growthbalancedlife-cmd.github.io/enfj-voice/" target="_blank" rel="noopener" class="service-cta" style="margin-top:0.5rem;display:inline-block;">View Landing Page →</a>
+          <span class="svc-chip svc-chip--now">Core prompt system</span>
+          <div class="product-name">ENFJ Inspirational Leader AI Prompt Pack</div>
+          <p class="product-desc">A master voice prompt for your AI’s custom instructions, plus 10 quick-start templates for emails, posts and essays.</p>
+          <div class="service-price" style="margin-bottom:1.25rem;">$37</div>
+          <a href="https://learnerguide.gumroad.com/l/enfj-prompt-pack" target="_blank" rel="noopener" class="btn btn-ghost">Buy on Gumroad</a>
         </div>
         <div class="product-card">
           <div class="product-num">02</div>
-          <span class="product-badge badge-hot">🔥 Hot Release</span>
-          <div class="product-name">ENFJ Companion</div>
-          <p class="product-desc">Your strategic companion system — frameworks and reference tools designed to deepen and extend ENFJ voice across all platforms, formats, and communication contexts.</p>
-          <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="btn btn-ghost">Get on Gumroad</a>
-          <a href="https://growthbalancedlife-cmd.github.io/enfj-voice/" target="_blank" rel="noopener" class="service-cta" style="margin-top:0.5rem;display:inline-block;">View Landing Page →</a>
+          <span class="svc-chip svc-chip--now">PDF manual</span>
+          <div class="product-name">The ENFJ AI Companion Manual</div>
+          <p class="product-desc">How to set up the voice in your AI tool, the five pillars behind its tone, and copy-paste prompts for everyday use.</p>
+          <div class="service-price" style="margin-bottom:1.25rem;">$27</div>
+          <a href="https://learnerguide.gumroad.com/l/enfj-companion" target="_blank" rel="noopener" class="btn btn-ghost">Buy on Gumroad</a>
         </div>
         <div class="product-card">
           <div class="product-num">03</div>
-          <span class="product-badge badge-hot">🔥 Hot Release</span>
-          <div class="product-name">ENFJ Assistant</div>
-          <p class="product-desc">The operational layer — an AI assistant configuration built to think, respond, and create in authentic ENFJ voice with zero re-prompting needed. Install once, deploy everywhere.</p>
-          <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener" class="btn btn-ghost">Get on Gumroad</a>
-          <a href="https://growthbalancedlife-cmd.github.io/enfj-voice/" target="_blank" rel="noopener" class="service-cta" style="margin-top:0.5rem;display:inline-block;">View Landing Page →</a>
+          <span class="svc-chip svc-chip--now">50 prompts</span>
+          <div class="product-name">ENFJ Personal Assistant Prompt Pack</div>
+          <p class="product-desc">Fifty prompts for vision and purpose, life systems, coaching mindset, and creative content and sales.</p>
+          <div class="service-price" style="margin-bottom:1.25rem;">$37</div>
+          <a href="https://learnerguide.gumroad.com/l/enfj-assistant" target="_blank" rel="noopener" class="btn btn-ghost">Buy on Gumroad</a>
         </div>
       </div>
+      <p class="enfj-save">Want all three? <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener">Get the ENFJ Leadership Bundle for $57</a> and save $44.</p>
     </div>
   </div>
 </section>
 
 <section id="drop-kitchen" class="brand-section section--dark">
   <div class="container">
-    <div class="brand-header">
+    <div class="brand-header brand-header--logo">
+      <img class="logo-img section-logo" src="/images/brand/drop-kitchen-logo.webp" alt="D.R.O.P Kitchen logo" width="375" height="618" loading="lazy" />
       <p class="brand-eyebrow">Vision:MB — Brand 02</p>
       <h2 class="brand-headline" data-reveal="fade-up">D.R.O.P<br />Kitchen</h2>
       <div class="divider"></div>
@@ -518,47 +615,71 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <p class="section-subtitle" data-reveal="fade-up">D.R.O.P Kitchen is the culinary arm of the Vision:MB ecosystem — bringing the same philosophy of mastery and intentionality to the table. From intimate dinner events to signature sauces inspired by global cuisines, every dish tells a story and every flavor is crafted with intention.</p>
       <blockquote class="brand-philosophy" data-reveal="fade-left">"Every culture carries its story in its food. We serve both."</blockquote>
       <div class="brand-tags" data-reveal="fade-up">
-        <span class="tag">Private Chef</span><span class="tag">Food Products</span><span class="tag">Minneapolis</span><span class="tag">Nationwide</span>
+        <span class="tag">Private Chef</span><span class="tag">Food Products</span><span class="tag">Minneapolis</span><span class="tag">Pop-Ups</span>
       </div>
       <a href="https://drop-kitchen-storefront.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline" style="margin-bottom:1rem;">Visit Brand Page →</a>
     </div>
     <span class="label" data-reveal="fade-up">Services &amp; Offerings</span>
     <div class="services-grid" data-stagger>
       <div class="service-card">
-        <div class="service-name">Private Chef Experience</div>
-        <p class="service-desc">Exclusive in-home and event dining experiences. Menu designed around your preferences, dietary needs, and occasion — from intimate couples dinners to executive gatherings.</p>
-        <div class="service-price">Starting from $300 – $650 — Based on your needs, location, number of people, date &amp; time</div>
-        <a href="/evaluation/?track=dining&amp;source=homepage" class="service-cta">Book an Experience →</a>
+        <div class="svc-media"><img src="/images/services/private-dining.jpg" alt="Family-style spread of roasted chicken, rice, vegetables, salad and dessert" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Private dining</span>
+          <div class="service-name">Private Chef Experience</div>
+          <p class="service-desc">In-home and event dining with a menu built around your tastes, dietary needs and occasion, from a couple’s dinner to an executive gathering.</p>
+          <div class="service-price">Starting from $300 – $650, and up to $1,050 for two or $1,550 for four, based on your needs, location, number of people, date &amp; time</div>
+          <div class="svc-links"><a href="/evaluation/?track=dining&amp;source=homepage" class="service-cta">Book an experience →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Signature Sauces &amp; Seasonings</div>
-        <p class="service-desc">Small-batch artisan sauces and spice blends inspired by world cuisines. Online and local availability.</p>
-        <div class="service-price">Shop Online — Coming Soon Q3 2026</div>
-        <a href="#dispatch" class="service-cta">Join the Waitlist →</a>
+        <div class="svc-media"><img src="/images/services/seasonings.jpg" alt="House Standard seasoning jar from D.R.O.P Kitchen" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">Pantry</span>
+          <div class="service-name">Signature Sauces &amp; Seasonings</div>
+          <p class="service-desc">Small-batch sauces and spice blends inspired by world cuisines. For pickup or hand delivery in Minnesota.</p><p class="svc-notice">These products are homemade and not subject to state inspection.</p>
+          <div class="service-price">Coming soon</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta">Join the waitlist →</a><a href="https://drop-kitchen-storefront.vercel.app/shop" target="_blank" rel="noopener" class="service-cta">See the lineup →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Pop-Up Dining Events</div>
-        <p class="service-desc">Curated, themed dining pop-ups in the Minneapolis area. Each event is a full sensory experience — food, ambiance, and storytelling woven together into an unforgettable evening.</p>
-        <div class="service-price">Seasonal — Join the Waitlist</div>
-        <a href="#dispatch" class="service-cta">Get Priority Alerts →</a>
+        <div class="svc-media"><img src="/images/montyb/drop-cider.jpg" alt="Two glasses of apple cider garnished with apple slices" loading="lazy" style="object-position:50% 22%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">Events</span>
+          <div class="service-name">Pop-Up Dining Events</div>
+          <p class="service-desc">Themed pop-up dinners in the Minneapolis area, bringing food, ambiance and storytelling together for one evening.</p>
+          <div class="service-price">Seasonal</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta">Get priority alerts →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Food Styling &amp; Photography</div>
-        <p class="service-desc">In direct partnership with MontyB Photography — offering premium food styling and professional photography for brands, restaurants, and cookbooks.</p>
-        <div class="service-price">Bundle Available with MontyB</div>
-        <a href="/evaluation/?track=culinary&amp;source=homepage" class="service-cta">Inquire About Bundle →</a>
+        <div class="svc-media"><img src="/images/montyb/drop-lasagna.jpg" alt="Lasagna topped with browned cheese and parsley" loading="lazy" style="object-position:50% 85%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Creative service</span>
+          <div class="service-name">Food Styling &amp; Photography</div>
+          <p class="service-desc">Food styling and professional photography with MontyB Photography, for brands, restaurants and cookbooks.</p>
+          <div class="service-price">Bundle available with MontyB</div>
+          <div class="svc-links"><a href="/evaluation/?track=culinary&amp;source=homepage" class="service-cta">Ask about the bundle →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Corporate Catering &amp; Partnerships</div>
-        <p class="service-desc">Brand partnerships, corporate catering, restaurant consulting, and culinary content creation for food brands seeking authentic storytelling and elevated presentation.</p>
-        <div class="service-price">B2B Pricing Available</div>
-        <a href="mailto:thedropkitchen@outlook.com" class="service-cta">Contact for Quote →</a>
+        <div class="svc-media svc-media--icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 46h48M12 42a20 20 0 0 1 40 0z"/><circle cx="32" cy="18" r="3"/><path d="M20 38a13 13 0 0 1 8-9"/></svg></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">For business</span>
+          <div class="service-name">Corporate Catering &amp; Partnerships</div>
+          <p class="service-desc">Corporate catering, restaurant consulting and culinary content for food brands.</p>
+          <div class="service-price">Quoted per project</div>
+          <div class="svc-links"><a href="mailto:thedropkitchen@outlook.com" class="service-cta">Contact for a quote →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Digital Cookbooks &amp; Recipe Collections</div>
-        <p class="service-desc">Curated digital cookbooks featuring global recipes, chef notes, sourcing guides, and the cultural context behind every dish. Sold as premium digital downloads.</p>
-        <div class="service-price">Coming Q3 2026 — Pre-Register</div>
-        <a href="#dispatch" class="service-cta">Pre-Register Now →</a>
+        <div class="svc-media svc-media--cover"><img src="/images/services/community-table-cover.jpg" alt="Cover of The Community Table Recipes cookbook" loading="lazy" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--soon">Books</span>
+          <div class="service-name">Cookbooks &amp; Recipe Collections</div>
+          <p class="service-desc">The Community Table and Essential Recipes: budget-friendly cooking, leftover makeovers and culture-forward flavor.</p>
+          <div class="service-price">Coming soon</div>
+          <div class="svc-links"><a href="#dispatch" class="service-cta">Pre-register →</a><a href="https://drop-kitchen-storefront.vercel.app/shop?category=books-classes" target="_blank" rel="noopener" class="service-cta">See the books →</a></div>
+        </div>
       </div>
     </div>
   </div>
@@ -566,7 +687,8 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
 
 <section id="montyb" class="brand-section">
   <div class="container">
-    <div class="brand-header">
+    <div class="brand-header brand-header--logo">
+      <img class="logo-img section-logo" src="/images/brand/montyb-logo.webp" alt="MontyB. Photography logo, Priceless moments can stand still" width="575" height="577" loading="lazy" />
       <p class="brand-eyebrow">Vision:MB — Brand 03</p>
       <h2 class="brand-headline" data-reveal="fade-up">MontyB<br />Photography</h2>
       <div class="divider"></div>
@@ -679,39 +801,64 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     <span class="label" data-reveal="fade-up" style="margin-top: 5rem;">Photography Services</span>
     <div class="services-grid" data-stagger>
       <div class="service-card">
-        <div class="service-name">Brand Portraiture</div>
-        <p class="service-desc">Professional editorial-style portraits for founders, creatives, and executives. Designed to communicate authority, approachability, and authenticity.</p>
-        <div class="service-price">Starting from $450 – $650 — Based on your needs, location, number of people, date &amp; time</div>
-        <a href="/evaluation/?track=photography&amp;source=homepage" class="service-cta">Book a Session →</a>
+        <div class="svc-media"><img src="/images/montyb/montyb-hat.jpg" alt="Portrait of a woman in a dark hat, her eyes in shadow" loading="lazy" style="object-position:50% 62%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Portraits</span>
+          <div class="service-name">Brand Portraiture</div>
+          <p class="service-desc">Editorial-style portraits for founders, creatives and executives, made to show authority, approachability and authenticity.</p>
+          <div class="service-price">Starting from $450 – $650 — Based on your needs, location, number of people, date &amp; time</div>
+          <div class="svc-links"><a href="/evaluation/?track=photography&amp;source=homepage" class="service-cta">Book a session →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Food &amp; Culinary Styling</div>
-        <p class="service-desc">High-end food photography for restaurants, CPG brands, and cookbooks. Integrated closely with D.R.O.P Kitchen for optional styling and recipe development.</p>
-        <div class="service-price">Custom Quoted per Project</div>
-        <a href="/evaluation/?track=culinary&amp;source=homepage" class="service-cta">Inquire About Culinary →</a>
+        <div class="svc-media"><img src="/images/montyb/drop-bucatini.jpg" alt="Two bowls of bucatini with lamb coconut curry" loading="lazy" style="object-position:50% 75%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Food</span>
+          <div class="service-name">Food &amp; Culinary Styling</div>
+          <p class="service-desc">Food photography for restaurants, packaged food brands and cookbooks, with optional styling and recipe development from D.R.O.P Kitchen.</p>
+          <div class="service-price">Quoted per project</div>
+          <div class="svc-links"><a href="/evaluation/?track=culinary&amp;source=homepage" class="service-cta">Ask about culinary work →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Lifestyle &amp; Campaign</div>
-        <p class="service-desc">Full-scale lifestyle photography for apparel, product, and service brands. We architect the visual narrative to align with your overarching brand strategy.</p>
-        <div class="service-price">Day &amp; Half-Day Rates Available</div>
-        <a href="mailto:montyb.photography@gmail.com" class="service-cta">Request Rate Card →</a>
+        <div class="svc-media"><img src="/images/montyb/montyb-silhouette.jpg" alt="Two people wading in a lake against a pink sunset" loading="lazy" style="object-position:50% 62%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Campaigns</span>
+          <div class="service-name">Lifestyle &amp; Campaign</div>
+          <p class="service-desc">Full-scale lifestyle photography for apparel, product and service brands, aligned with your brand strategy.</p>
+          <div class="service-price">Day &amp; half-day rates</div>
+          <div class="svc-links"><a href="mailto:montyb.photography@gmail.com" class="service-cta">Request a rate card →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Street &amp; Documentary</div>
-        <p class="service-desc">Commissioned photojournalism and documentary coverage for editorial publications, neighborhood associations, or civic organizations.</p>
-        <div class="service-price">Project Based</div>
-        <a href="mailto:montyb.photography@gmail.com" class="service-cta">Pitch a Project →</a>
+        <div class="svc-media"><img src="/images/montyb/montyb-cyclist.jpg" alt="Black and white photo of a cyclist riding with saddlebags" loading="lazy" style="object-position:50% 45%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Documentary</span>
+          <div class="service-name">Street &amp; Documentary</div>
+          <p class="service-desc">Commissioned photojournalism and documentary coverage for publications, neighborhood associations and civic organizations.</p>
+          <div class="service-price">Project based</div>
+          <div class="svc-links"><a href="mailto:montyb.photography@gmail.com" class="service-cta">Pitch a project →</a></div>
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Retouching &amp; Post-Production</div>
-        <p class="service-desc">Expert color grading and subtle, natural retouching services that preserve texture and reality while elevating the final image.</p>
-        <div class="service-price">Included in all MontyB Sessions</div>
+        <div class="svc-media"><img src="/images/montyb/montyb-camera.jpg" alt="A portrait shown on the back screen of a camera" loading="lazy" style="object-position:50% 60%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--now">Included</span>
+          <div class="service-name">Retouching &amp; Post-Production</div>
+          <p class="service-desc">Color grading and natural retouching that keeps texture and reality while finishing the image.</p>
+          <div class="service-price">Included in every MontyB session</div>
+          
+        </div>
       </div>
       <div class="service-card">
-        <div class="service-name">Image Licensing</div>
-        <p class="service-desc">Commercial and editorial licensing of the MontyB Photography archive for publications, interior design, and digital platforms.</p>
-        <div class="service-price">Contact for Archive Access</div>
-        <a href="mailto:montyb.photography@gmail.com" class="service-cta">Inquire About Licensing →</a>
+        <div class="svc-media"><img src="/images/montyb/montyb-sailboats.jpg" alt="Sailboats at anchor on a foggy lake" loading="lazy" style="object-position:50% 62%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Archive</span>
+          <div class="service-name">Image Licensing</div>
+          <p class="service-desc">Commercial and editorial licensing from the MontyB archive for publications, interiors and digital platforms.</p>
+          <div class="service-price">Contact for archive access</div>
+          <div class="svc-links"><a href="mailto:montyb.photography@gmail.com" class="service-cta">Ask about licensing →</a></div>
+        </div>
       </div>
     </div>
   </div>
@@ -759,12 +906,13 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     <div id="dispatch" style="margin-top: 6rem; border-top: 1px solid var(--border); padding-top: 5rem;" data-reveal="fade-up">
       <span class="label">The Dispatch</span>
       <h3 class="section-title" style="font-size: 2rem;">Join the Waitlist.</h3>
-      <p class="section-subtitle">Get priority alerts for D.R.O.P Kitchen pop-ups, new Notion architecture drops, and exclusive photography print sales. No spam. Only value.</p>
-      <form class="dispatch-form" onsubmit="event.preventDefault(); const mail = this.querySelector('input').value; location.href = 'mailto:thestudent.theteacher@gmail.com?subject=' + encodeURIComponent('Add me to The Dispatch') + '&body=' + encodeURIComponent('Please add ' + mail + ' to your list.'); document.getElementById('dispatchNote').hidden = false;">
+      <p class="section-subtitle">Get priority alerts for D.R.O.P Kitchen pop-ups, new workbook releases, and exclusive photography print sales. No spam. Only value.</p>
+      <form class="dispatch-form" id="dispatchForm">
         <input type="email" placeholder="Enter your email address" required aria-label="Email address" />
         <button type="submit" class="btn btn-primary">Subscribe</button>
       </form>
-      <p id="dispatchNote" hidden style="margin-top:1rem;color:var(--gold);font-size:0.95rem;">Your email app should open. Press send and you’re on the list. If it didn’t open, write to <a href="mailto:thestudent.theteacher@gmail.com" style="color:inherit;">thestudent.theteacher@gmail.com</a>.</p>
+      <p id="dispatchStatus" role="status" style="margin-top:1rem;color:var(--gold);font-size:0.95rem;"></p>
+      <p id="dispatchNote" hidden style="margin-top:1rem;color:var(--gold);font-size:0.95rem;">That didn’t go through. Please write to <a href="mailto:thestudent.theteacher@gmail.com" style="color:inherit;">thestudent.theteacher@gmail.com</a>.</p>
     </div>
   </div>
 </section>
@@ -782,7 +930,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       </div>
       <div class="faq-item">
         <h4 class="faq-q">Are the digital products suitable for absolute beginners?</h4>
-        <p class="faq-a">Yes. The Student & The Teacher designs systems (like the ENFJ Prompt Pack or Notion templates) specifically to reduce the learning curve. They bridge the gap between complex behavioral science and practical, everyday application.</p>
+        <p class="faq-a">Yes. The Student & The Teacher designs systems (like the ENFJ prompt packs or The Boundary Blueprint) specifically to reduce the learning curve. They bridge the gap between complex behavioral science and practical, everyday application.</p>
       </div>
       <div class="faq-item">
         <h4 class="faq-q">Does MontyB Photography travel outside of Minneapolis?</h4>
@@ -800,7 +948,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">Vision<span class="gold">:MB</span></div>
+        <img class="logo-img footer-logo" src="/images/brand/visionmb-logo.webp" alt="Vision:MB, Vision Makes Believers" width="613" height="180" loading="lazy" />
         <p class="footer-tagline">Three brands. One architecture. Fusing brand strategy, culinary artistry, and visual storytelling into one unified force.</p>
       </div>
       <div>
@@ -825,10 +973,11 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         <ul class="footer-links">
           <li><a href="https://learnerguide.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a></li>
           <li><a href="https://growthbalancedlife-cmd.github.io/enfj-voice/" target="_blank" rel="noopener">ENFJ AI Systems</a></li>
-          <li><a href="https://growthbalancedlife-cmd.github.io/boundary-blueprint-landing/" target="_blank" rel="noopener">Notion Architecture</a></li>
+          <li><a href="https://growthbalancedlife-cmd.github.io/boundary-blueprint-landing/" target="_blank" rel="noopener">The Boundary Blueprint</a></li>
         </ul>
       </div>
     </div>
+    <div class="logo-row" aria-label="The Vision:MB ecosystem"><a href="#student-teacher"><img class="logo-img " src="/images/brand/student-teacher-logo.webp" alt="The Student &amp; The Teacher logo" width="500" height="638" loading="lazy" /></a><a href="#montyb"><img class="logo-img " src="/images/brand/montyb-logo.webp" alt="MontyB. Photography logo, Priceless moments can stand still" width="575" height="577" loading="lazy" /></a><a href="#drop-kitchen"><img class="logo-img " src="/images/brand/drop-kitchen-logo.webp" alt="D.R.O.P Kitchen logo" width="375" height="618" loading="lazy" /></a></div>
     <div class="footer-bottom">
       <div class="footer-legal">&copy; 2026 Vision:MB Ecosystem. Built in Minneapolis, MN.</div>
       <div class="footer-legal">All rights reserved. Photography &amp; concepts protected by copyright.</div>
@@ -1015,6 +1164,24 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       }
     });
   });
+</script>
+<script>
+  // Waitlist: saves to the same Google Sheet as the Client Evaluation.
+  (() => {
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbyVr5v1uKe5t7wWM5eaLVILheZVSmKpP1mxJlmsbVXmZX0E-k1N2tL8RXlL23OT9RXJOg/exec";
+    const form = document.getElementById('dispatchForm'), status = document.getElementById('dispatchStatus'), note = document.getElementById('dispatchNote');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button'), email = form.querySelector('input').value.trim();
+      button.disabled = true; note.hidden = true; status.textContent = 'Sending…';
+      try {
+        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ track: 'waitlist', brand_tag: 'Vision:MB', service: 'Waitlist (The Dispatch)', lead_type: 'Waitlist', full_name: 'Waitlist signup', email, success: 'Add to waitlist', url_source: 'homepage-waitlist', website_url: '' }) });
+        if ((await res.json()).ok !== true) throw new Error('not saved');
+        form.hidden = true; form.style.display = 'none'; status.textContent = 'You’re on the list. Thank you.';
+      } catch (err) { status.textContent = ''; note.hidden = false; button.disabled = false; }
+    });
+  })();
 </script>
 </body>
 </html>
