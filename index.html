@@ -244,6 +244,9 @@
     .filter-btn { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.5rem 1.1rem; background: none; border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all 0.2s; }
     .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
     .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .gallery-grid--short .gallery-item:nth-child(n+17) { display: none; }
+    .gallery-more { text-align: center; margin-top: 2rem; }
+    .gallery-more .btn { cursor: pointer; background: none; font: inherit; font-size: 0.75rem; }
     .gallery-item { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
     .gallery-item:hover img { transform: scale(1.04); }
@@ -544,7 +547,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     <p class="svc-group-note">Start with a three-minute evaluation.</p>
     <div class="services-grid services-grid--two" data-stagger>
       <div class="service-card">
-        <div class="svc-media svc-media--icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 14h32v22H24l-9 8v-8h-5z"/><path d="M48 24h6v20h-5v7l-8-7H29"/></svg></div>
+        <div class="svc-media"><img src="/images/montyb/montyb-truth.jpg" alt="Letter tiles spelling the word truth on a rack" loading="lazy" style="object-position:50% 90%" /></div>
         <div class="svc-body">
           <span class="svc-chip svc-chip--book">Consulting · By the session</span>
           <div class="service-name">Behavioral Design Consulting</div>
@@ -554,7 +557,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
       <div class="service-card">
-        <div class="svc-media svc-media--icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M50 32a18 18 0 1 1-5.5-13"/><path d="M46 9v11H35"/><path d="M24 33l6 6 11-13"/></svg></div>
+        <div class="svc-media"><img src="/images/montyb/montyb-skyline.jpg" alt="Black and white photo of the downtown Minneapolis skyline" loading="lazy" style="object-position:50% 60%" /></div>
         <div class="svc-body">
           <span class="svc-chip svc-chip--book">Ongoing · Monthly</span>
           <div class="service-name">Brand Stewardship Retainer</div>
@@ -662,7 +665,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
       <div class="service-card">
-        <div class="svc-media svc-media--icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 46h48M12 42a20 20 0 0 1 40 0z"/><circle cx="32" cy="18" r="3"/><path d="M20 38a13 13 0 0 1 8-9"/></svg></div>
+        <div class="svc-media"><img src="/images/montyb/drop-pasta.jpg" alt="Creamy pasta with basil and shaved cheese" loading="lazy" style="object-position:50% 60%" /></div>
         <div class="svc-body">
           <span class="svc-chip svc-chip--book">For business</span>
           <div class="service-name">Corporate Catering &amp; Partnerships</div>
@@ -714,14 +717,70 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
       <button class="filter-btn" data-filter="editorial">Editorial</button>
     </div>
-    <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-grid gallery-grid--short" id="galleryGrid">
       <button type="button" class="gallery-item" data-cat="portrait" data-title="Under the Brim" data-desc="Low-key portrait, with a hat brim casting the eyes into shadow.">
         <img src="/images/montyb/montyb-hat.jpg" alt="Portrait of a woman in a dark hat, her eyes hidden in shadow" loading="lazy" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><span class="gallery-title">Under the Brim</span></span></span>
       </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Golden Moments" data-desc="Two people, one bench, and the last light on the lake.">
+        <img src="/images/montyb/montyb-golden.jpg" alt="Two people on a bench watching the sun set over a lake" loading="lazy" style="object-position:20% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Golden Moments</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="food" data-title="Honey, Soy &amp; Ginger Ribs" data-desc="Glazed ribs with sesame, scallions and pickled ginger.">
+        <img src="/images/montyb/drop-ribs.jpg" alt="Glazed ribs with sesame seeds, scallions and pickled ginger" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Honey, Soy &amp; Ginger Ribs</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="portrait" data-title="Cool Vibes" data-desc="Direct, unposed, and sure of himself.">
+        <img src="/images/montyb/montyb-red-jacket.jpg" alt="Portrait of a man in a red jacket and a backwards white cap" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><span class="gallery-title">Cool Vibes</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="Black &amp; White Views" data-desc="Downtown towers under a moving sky.">
+        <img src="/images/montyb/montyb-skyline.jpg" alt="Black and white photo of the downtown Minneapolis skyline" loading="lazy" style="object-position:82% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Black &amp; White Views</span></span></span>
+      </button>
       <button type="button" class="gallery-item" data-cat="street" data-title="The Umbrella" data-desc="A quiet figure on a downtown sidewalk, in black and white.">
         <img src="/images/montyb/montyb-umbrella.jpg" alt="Black and white photo of a person holding a patterned umbrella on a sidewalk" loading="lazy" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">The Umbrella</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="food" data-title="Creamy Pasta" data-desc="Basil, shaved cheese and toasted bread. Treat yourself.">
+        <img src="/images/montyb/drop-pasta.jpg" alt="Creamy pasta with basil and shaved cheese beside toasted bread" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Creamy Pasta</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="In the Swing of Things" data-desc="A beach swing and hammock on Lake Superior.">
+        <img src="/images/montyb/montyb-swing.jpg" alt="Wooden swing on a sandy Lake Superior beach at sunset" loading="lazy" style="object-position:68% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">In the Swing of Things</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="Stone Arch Bridge" data-desc="The river, the arches, and the old power plant.">
+        <img src="/images/montyb/montyb-stone-arch.jpg" alt="Stone Arch Bridge over the Mississippi River in Minneapolis" loading="lazy" style="object-position:20% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Stone Arch Bridge</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="portrait" data-title="Upside Down" data-desc="A face, seen from the other side.">
+        <img src="/images/montyb/montyb-upside.jpg" alt="Black and white upside-down close-up of a face" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><span class="gallery-title">Upside Down</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="food" data-title="Pound Cake &amp; Raspberries" data-desc="Vanilla glaze, fresh raspberries and vanilla bean ice cream.">
+        <img src="/images/montyb/drop-pound-cake.jpg" alt="Glazed pound cake muffins with raspberries and vanilla ice cream" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Pound Cake &amp; Raspberries</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="Late Nights" data-desc="City life on the downtown blocks.">
+        <img src="/images/montyb/montyb-lowriders.jpg" alt="Orange and purple lowriders on a downtown street at night" loading="lazy" style="object-position:62% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Late Nights</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Sunset Wade" data-desc="Two silhouettes in the lake as the light goes pink.">
+        <img src="/images/montyb/montyb-silhouette.jpg" alt="Two people wading in a lake, silhouetted against a pink sunset" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Sunset Wade</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="editorial" data-title="Behind the Mask" data-desc="When the mask breaks, what is left to show?">
+        <img src="/images/montyb/montyb-mask.jpg" alt="Close-up of a torn white mask on a black background" loading="lazy" style="object-position:62% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Behind the Mask</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="editorial" data-title="Open to All" data-desc="Umbrellas overhead, indoors.">
+        <img src="/images/montyb/montyb-umbrellas.jpg" alt="Colorful umbrellas hanging from the ceiling of an indoor mall" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Open to All</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Rainy Days" data-desc="Raindrops on a fallen leaf.">
+        <img src="/images/montyb/montyb-leaf.jpg" alt="Pink maple leaf covered in raindrops on wet pebbles" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Rainy Days</span></span></span>
       </button>
       <button type="button" class="gallery-item" data-cat="food" data-title="Apple Cider" data-desc="Two glasses with fresh apple, on a terracotta tablecloth.">
         <img src="/images/montyb/drop-cider.jpg" alt="Two glasses of apple cider garnished with apple slices" loading="lazy" />
@@ -734,10 +793,6 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <button type="button" class="gallery-item" data-cat="editorial" data-title="Storm Over the Dome" data-desc="Stone, symmetry, and heavy clouds in black and white.">
         <img src="/images/montyb/montyb-cathedral.jpg" alt="Black and white photo of a domed stone cathedral under heavy clouds" loading="lazy" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Storm Over the Dome</span></span></span>
-      </button>
-      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Sunset Wade" data-desc="Two silhouettes in the lake as the light goes pink.">
-        <img src="/images/montyb/montyb-silhouette.jpg" alt="Two people wading in a lake, silhouetted against a pink sunset" loading="lazy" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Sunset Wade</span></span></span>
       </button>
       <button type="button" class="gallery-item" data-cat="street" data-title="Town Talk Diner" data-desc="Marquee letters on a brick storefront.">
         <img src="/images/montyb/montyb-diner.jpg" alt="Town Talk Diner marquee letters on a brick storefront" loading="lazy" />
@@ -779,45 +834,21 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         <img src="/images/montyb/montyb-cityhall.jpg" alt="Stone building with a clock tower and green roofs under a cloudy sky" loading="lazy" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Green Roof, Gray Sky</span></span></span>
       </button>
-      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Golden Moments" data-desc="Two people, one bench, and the last light on the lake.">
-        <img src="/images/montyb/montyb-golden.jpg" alt="Two people on a bench watching the sun set over a lake" loading="lazy" style="object-position:20% 50%" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Golden Moments</span></span></span>
-      </button>
-      <button type="button" class="gallery-item" data-cat="food" data-title="Honey, Soy &amp; Ginger Ribs" data-desc="Glazed ribs with sesame, scallions and pickled ginger.">
-        <img src="/images/montyb/drop-ribs.jpg" alt="Glazed ribs with sesame seeds, scallions and pickled ginger" loading="lazy" style="object-position:50% 50%" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Honey, Soy &amp; Ginger Ribs</span></span></span>
-      </button>
       <button type="button" class="gallery-item" data-cat="street" data-title="Searching for Different Views" data-desc="Looking up at downtown through a skylight, in black and white.">
         <img src="/images/montyb/montyb-skylight.jpg" alt="Black and white view of tall buildings through a skylight" loading="lazy" style="object-position:50% 50%" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Searching for Different Views</span></span></span>
-      </button>
-      <button type="button" class="gallery-item" data-cat="editorial" data-title="Behind the Mask" data-desc="When the mask breaks, what is left to show?">
-        <img src="/images/montyb/montyb-mask.jpg" alt="Close-up of a torn white mask on a black background" loading="lazy" style="object-position:62% 50%" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Behind the Mask</span></span></span>
       </button>
       <button type="button" class="gallery-item" data-cat="food" data-title="Garden Harvest" data-desc="Tomatoes and peppers, just picked and headed for the kitchen.">
         <img src="/images/montyb/drop-garden-tomatoes.jpg" alt="Red, orange and green tomatoes with three peppers on a white plate" loading="lazy" style="object-position:50% 50%" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Garden Harvest</span></span></span>
       </button>
-      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="In the Swing of Things" data-desc="A beach swing and hammock on Lake Superior.">
-        <img src="/images/montyb/montyb-swing.jpg" alt="Wooden swing on a sandy Lake Superior beach at sunset" loading="lazy" style="object-position:68% 50%" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">In the Swing of Things</span></span></span>
-      </button>
       <button type="button" class="gallery-item" data-cat="editorial" data-title="Aisles of Knowledge" data-desc="A long row between the library shelves.">
         <img src="/images/montyb/montyb-library.jpg" alt="Long aisle between full library bookshelves" loading="lazy" style="object-position:50% 50%" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Aisles of Knowledge</span></span></span>
       </button>
-      <button type="button" class="gallery-item" data-cat="food" data-title="Pound Cake &amp; Raspberries" data-desc="Vanilla glaze, fresh raspberries and vanilla bean ice cream.">
-        <img src="/images/montyb/drop-pound-cake.jpg" alt="Glazed pound cake muffins with raspberries and vanilla ice cream" loading="lazy" style="object-position:50% 50%" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Pound Cake &amp; Raspberries</span></span></span>
-      </button>
       <button type="button" class="gallery-item" data-cat="food" data-title="BBQ Chicken Plate" data-desc="BBQ chicken sandwich, southern sweet corn and a loaded baked potato.">
         <img src="/images/montyb/drop-bbq-chicken.jpg" alt="BBQ chicken sandwich with sweet corn and a loaded baked potato" loading="lazy" style="object-position:72% 50%" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">BBQ Chicken Plate</span></span></span>
-      </button>
-      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Rainy Days" data-desc="Raindrops on a fallen leaf.">
-        <img src="/images/montyb/montyb-leaf.jpg" alt="Pink maple leaf covered in raindrops on wet pebbles" loading="lazy" style="object-position:50% 50%" />
-        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Rainy Days</span></span></span>
       </button>
       <button type="button" class="gallery-item" data-cat="street" data-title="City Views" data-desc="A Minneapolis bridge in full fall color.">
         <img src="/images/montyb/montyb-bridge.jpg" alt="Arched bridge over blue water with fall trees behind it" loading="lazy" style="object-position:45% 50%" />
@@ -827,7 +858,12 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         <img src="/images/montyb/montyb-early.jpg" alt="Bare tree beside a path on a foggy lakeshore" loading="lazy" style="object-position:32% 50%" />
         <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Early Mornings</span></span></span>
       </button>
+      <button type="button" class="gallery-item" data-cat="portrait" data-title="Living in Moments" data-desc="Two characters, downtown Minneapolis.">
+        <img src="/images/montyb/montyb-moments.jpg" alt="Woman beside a man in a top hat, skull mask and blue patterned jacket" loading="lazy" style="object-position:50% 50%" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><span class="gallery-title">Living in Moments</span></span></span>
+      </button>
     </div>
+    <div class="gallery-more"><button type="button" class="btn btn-outline" id="galleryMore">Show all 36 photos</button></div>
     </div><!-- /portfolio -->
     
     <div class="gallery-cta-row" data-reveal="fade-up">
@@ -1130,9 +1166,13 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     // --- Gallery Filtering ---
     const filterBtns = document.querySelectorAll('.filter-btn');
     const galleryItems = document.querySelectorAll('.gallery-item');
+    const galleryMore = document.getElementById('galleryMore');
+    const showAllPhotos = () => { document.getElementById('galleryGrid').classList.remove('gallery-grid--short'); galleryMore.parentElement.remove(); };
+    galleryMore.addEventListener('click', () => { showAllPhotos(); galleryItems[16].focus(); });
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
+        if (galleryMore.isConnected) showAllPhotos();
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
