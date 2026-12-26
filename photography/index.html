@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Landing page for MontyB. Photography in Minneapolis. Visitors look through a five-section photo portfolio, read about Minneapolis Stories, compare three commission types with starting prices, and send an inquiry. Warm cream pages with charcoal, umber and gold, serif headlines and large photographs.">
 <meta name="description" content="Portraits, documentary work and brand photography in Minneapolis by Monty Blaylark. Priceless moments. Timeless stories.">
 <link rel="canonical" href="https://visionmb612.com/photography/">
-<meta property="og:image" content="https://visionmb612.com/photography/img/montyb-hat.jpg">
+<meta property="og:image" content="https://visionmb612.com/photography/img/montyb-possibilities.jpg">
 <meta property="og:title" content="MontyB. Photography">
 <meta property="og:description" content="Priceless moments. Timeless stories. Portraits, documentary work and brand photography in Minneapolis.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
@@ -51,6 +51,7 @@ nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;font-siz
 
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
 .two p+p{margin-top:18px}
+.freeze{margin-top:28px;max-width:360px}.freeze img{width:100%;display:block}.freeze figcaption{margin-top:12px;font:500 1.2rem/1.35 var(--serif)}
 .std{margin-top:30px;padding:26px 28px;background:var(--paper);border:1px solid var(--clay)}
 .std h3{margin-bottom:8px}
 
@@ -65,6 +66,7 @@ nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;font-siz
 .pics span{display:block;overflow:hidden;background:var(--clay)}
 .pics img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}.pics button:hover img{transform:scale(1.03)}
 .credit{grid-column:1/-1;margin-top:6px;color:var(--stone)}
+.pics .wide2{grid-column:span 2}.pics .wide2 img{aspect-ratio:1.56}
 .pics b{display:block;margin-top:9px;font:500 1.15rem/1.2 var(--serif)}
 dialog{margin:auto;border:0;padding:0;background:var(--ink);color:var(--paper);max-width:min(94vw,560px);max-height:94vh}
 dialog::backdrop{background:rgba(15,12,10,.86)}
@@ -103,6 +105,7 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 
 @media(max-width:1000px){.four,.eco{grid-template-columns:1fr 1fr}.tiers{grid-template-columns:1fr}.tier{display:grid;grid-template-columns:minmax(0,.7fr) 1fr}.tier>img{height:100%;aspect-ratio:auto}
  #menu{display:inline-flex;min-height:44px;padding:8px 18px}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--clay);padding:10px max(5vw,18px) 22px;flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a:not(.btn){padding:12px 0;border-bottom:1px solid var(--clay)}nav .btn{margin-top:16px}}
+@media(min-width:1000px){.pics.five{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero>div{padding:44px 18px 40px}.hero figure{height:118vw;max-height:620px}.two,.story,.set{grid-template-columns:1fr}.pics{grid-template-columns:1fr 1fr;gap:14px}form{grid-template-columns:1fr}.top>span{display:none}}
 @media(max-width:600px){.tier{display:flex}.tier>img{height:auto;aspect-ratio:4/3}.brand{font-size:1.25rem}.brand img{width:48px;height:48px}}
 @media(max-width:480px){.four{grid-template-columns:1fr;gap:22px}.eco{gap:16px}.eco span{height:150px}.eco img{max-height:115px}.eco p{font-size:.95rem}.hero .btn{width:100%}}
@@ -126,11 +129,12 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
     <p class="lead soft">Photography is the medium; human transformation is the work. Rooted in 15+ years of documentary storytelling, portraiture, and community memory across the Twin Cities.</p>
     <div class="btns"><a class="btn solid" href="#portfolio">See the portfolio</a><a class="btn" href="#inquire">Start an inquiry</a></div>
   </div>
-  <figure><img src="img/montyb-hat.jpg" alt="Portrait of a woman in a dark hat, her eyes hidden in shadow"><figcaption>Under the Brim, by Monty Blaylark</figcaption></figure>
+  <figure><img src="img/montyb-possibilities.jpg" alt="Black and white self-portrait of Monty in a striped beanie, his camera beside him, looking out over the city" style="object-position:62% 50%"><figcaption>Always looking for unseen possibilities. Self-portrait, Monty Blaylark</figcaption></figure>
 </section>
 
 <section class="band cream" id="philosophy"><div class="wrap two">
-  <h2>People and stories before subjects and gear.</h2>
+  <div><h2>People and stories before subjects and gear.</h2>
+    <figure class="freeze"><img src="img/montyb-freeze-time.jpg" alt="A hand holding up a camera, with the words: I’m not a superhero but I can freeze time" loading="lazy"><figcaption>“The photographer has always been a historian of the human experience.” Monty Blaylark</figcaption></figure></div>
   <div>
     <p>Whether documenting an executive transition, a family milestone, a community gathering around the table, or an entrepreneur building a legacy, every session is designed around presence and emotional truth.</p>
     <p>By keeping technical friction intentionally minimal, the focus stays entirely on the person in front of the lens, allowing authentic character and story to surface naturally.</p>
@@ -228,7 +232,7 @@ const SETS=[
   ['montyb-silhouette','Sunset Wade','Two silhouettes in the lake as the light goes pink.','Two people wading in a lake, silhouetted against a pink sunset'],
   ['montyb-golden','Golden Moments','Two people, one bench, and the last light on the lake.','Two people on a bench watching the sun set over a lake','20%'],
   ['montyb-skylight','Searching for Different Views','Looking up at downtown through a skylight.','Black and white view of tall buildings through a skylight'],
-  ['montyb-mask','Behind the Mask','When the mask breaks, what is left to show?','Close-up of a torn white mask on a black background','62%'],
+  ['montyb-atrium','Downtown Gold','Glass, steel, and late light.','Tall glass atrium downtown glowing gold and blue'],
   ['montyb-swing','In the Swing of Things','A beach swing and hammock on Lake Superior.','Wooden swing on a sandy Lake Superior beach at sunset','68%'],
   ['montyb-reeds','Moments Between','Stillness between the commotion of life.','Sunset over a lake seen through tall reeds','55%'],
   ['montyb-leaf','Rainy Days','Raindrops on a fallen leaf.','Pink maple leaf covered in raindrops on wet pebbles'],
@@ -243,6 +247,10 @@ const SETS=[
   ['montyb-hydrangea','Beauty in the Darkness','From a series on light and shadow.','Green hydrangea on a black background'],
   ['montyb-dock','Morning Pier','Worn boards leading out to still water.','Wooden pier leading out over a calm lake']]],
  ['Portraits','Intimate, sculptural portraiture using directional light and negative fill to honor character, vulnerability, and pivotal life transitions.','Character, emotion, connection',[
+  ['montyb-life','Life in Moments','A pause at the foot of the escalator.','Black and white portrait of a woman in glasses, a scarf and a leather coat beside an escalator'],
+  ['montyb-my-reason','My Reason','Pure joy, hands up.','Black and white portrait of a boy with a huge smile, hands framing his face'],
+  ['montyb-family','A Parent’s Love','It goes beyond words.','A father in white with three daughters in yellow in front of a deep blue building','50%',1],
+  ['montyb-possibilities','Unseen Possibilities','Self-portrait, camera close by.','Black and white self-portrait of Monty with his camera, looking out over the city'],
   ['montyb-splash','Soak Up Every Moment','Carefree in the summer spray.','Little girl in a red top standing in fountain spray'],
   ['montyb-red-jacket','Cool Vibes','Direct, unposed, and sure of himself.','Portrait of a man in a red jacket and a backwards white cap'],
   ['montyb-upside','Upside Down','A face, seen from the other side.','Black and white upside-down close-up of a face'],
@@ -250,11 +258,14 @@ const SETS=[
   ['montyb-hat','Under the Brim','A hat brim casts the eyes into shadow.','Portrait of a woman in a dark hat, her eyes hidden in shadow'],
   ['montyb-moments','Living in Moments','Two characters, downtown Minneapolis.','Woman beside a man in a top hat, skull mask and blue patterned jacket'],
   ['montyb-road','Middle of the Road','Standing still where everything else moves.','Man in a white cap and shirt standing in an empty road'],
-  ['montyb-camera','On the Back Screen','A face, framed twice.','A close-up portrait shown on the back screen of a camera']]],
+  ['montyb-looking','Looking at the World','From a different view.','Woman in glasses and a red scarf in profile against a blue window','86%'],
+  ['montyb-focus','Focus Your Mind','Self-portrait: the longest relationship is the one with yourself.','Black and white close-up of a man with his eyes closed and fingers at his temples'],
+  ['montyb-parka','Minnesota Living','Self-portrait in the snow.','Black and white portrait of a man in a snowy fur-lined hood'],
+  ['montyb-mask','Behind the Mask','When the mask breaks, what is left to show?','Close-up of a torn white mask on a black background','62%']]],
  ['Documentary','Unscripted street photography, community gatherings, and cultural moments capturing the lived humanity of the Twin Cities.','Photojournalism, street, community',[
   ['montyb-cyclist','Loaded Down','A cyclist and full saddlebags.','Black and white photo of a cyclist riding with loaded saddlebags'],
   ['montyb-light-rail','Night Platform','A train waiting at an almost empty station.','Train platform at night beside a waiting light rail train'],
-  ['montyb-cathedral','Storm Over the Dome','Stone, symmetry, and heavy clouds.','Black and white photo of a domed stone cathedral under heavy clouds'],
+  ['montyb-cathedral','Storm Over the Dome','A place of refuge in the midst of the storm. Cathedral of St. Paul.','Domed stone cathedral on a green hill under heavy storm clouds'],
   ['montyb-fist','Define Your Truth','The raised fist at 38th Street, Minneapolis, August 2020.','Raised fist sculpture surrounded by flowers at East 38th Street in Minneapolis'],
   ['montyb-airman','We All Carry a Past','Tuskegee Airmen installation at Franconia Sculpture Park, 2020.','Black and white photo of a seated airman sculpture on the grass'],
   ['montyb-library','Aisles of Knowledge','A long row between the library shelves.','Long aisle between full library bookshelves'],
@@ -264,7 +275,10 @@ const SETS=[
   ['montyb-lowriders','Late Nights','City life on the downtown blocks.','Orange and purple lowriders on a downtown street at night','62%'],
   ['montyb-umbrellas','Open to All','Umbrellas overhead, indoors.','Colorful umbrellas hanging from the ceiling of an indoor mall'],
   ['montyb-wet-paint','Wet Paint','Waiting on the platform, one summer day.','Wet paint tape running down a train platform'],
-  ['montyb-laundry','Laundry Day','The dryer broke, so he brought a camera.','Row of open washing machine doors in a laundromat','80%']]],
+  ['montyb-laundry','Laundry Day','The dryer broke, so he brought a camera.','Row of open washing machine doors in a laundromat','80%'],
+  ['montyb-snow-walk','Footprints','City life in the snow.','Person with a backpack walking down a snowy train platform'],
+  ['montyb-platform','Six Minutes Out','City life on the Blue Line.','Light rail platform with a yellow edge and a train sign'],
+  ['montyb-blue-room','Blue Room','It felt like an old jazz spot. He had to take the shot.','Silhouette of a person at a round table in deep blue light']]],
  ['Branding & Identity','Visual storytelling for founders, practitioners, educators, and culinary artisans, translating personal mission into cohesive brand imagery.','Founders, culinary, leadership',[
   ['drop-bucatini','Lamb Coconut Curry Bucatini','Plated and photographed for The D.R.O.P Kitchen.','Two bowls of bucatini with lamb coconut curry'],
   ['drop-shrimp','Caribbean Shrimp & Sausage','Spiced shrimp and smoked turkey sausage, by The D.R.O.P Kitchen.','Bowl of spiced shrimp and charred turkey sausage on a wooden table'],
@@ -291,10 +305,12 @@ const SETS=[
   ['montyb-stone-arch','Stone Arch Bridge','The river, the arches, and the old power plant.','Stone Arch Bridge over the Mississippi River in Minneapolis','20%'],
   ['montyb-skyline','Black & White Views','Downtown towers under a moving sky.','Black and white photo of the downtown Minneapolis skyline','82%'],
   ['montyb-piano','Mpls Sound','A painted piano honoring Minneapolis musicians.','Black and white photo of an upright piano painted with the names of musicians'],
-  ['montyb-bridge','City Views','A Minneapolis bridge in full fall color.','Arched bridge over blue water with fall trees behind it','45%']]]];
+  ['montyb-bridge','City Views','A Minneapolis bridge in full fall color.','Arched bridge over blue water with fall trees behind it','45%'],
+  ['montyb-stadium','City Reflections','Downtown, mirrored in U.S. Bank Stadium.','Cyclist riding past U.S. Bank Stadium with the skyline reflected in its glass','26%'],
+  ['montyb-edina','A Different View','Winter from a rooftop in Edina.','Winter view over rooftops, a helipad and a tall apartment building']]]];
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;');
 $('tabs').innerHTML=['All sections',...SETS.map(s=>s[0])].map((n,i)=>`<button aria-pressed="${!i}">${esc(n)}</button>`).join('');
-$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics">${s[3].map((p,j)=>`<button data-p="${i},${j}"><span><img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"${p[4]?` style="object-position:${p[4]} 50%"`:''}></span><b>${esc(p[1])}</b></button>`).join('')}${s[4]?`<p class="credit">${s[4]}</p>`:''}</div></section>`).join('');
+$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics${s[3].length===10?' five':''}">${s[3].map((p,j)=>`<button data-p="${i},${j}"${p[5]?' class="wide2"':''}><span><img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"${p[4]?` style="object-position:${p[4]} 50%"`:''}></span><b>${esc(p[1])}</b></button>`).join('')}${s[4]?`<p class="credit">${s[4]}</p>`:''}</div></section>`).join('');
 $('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;const all=[...$('tabs').children],n=all.indexOf(t);all.forEach(b=>b.setAttribute('aria-pressed',b===t));[...$('sets').children].forEach((s,i)=>s.hidden=n>0&&i!==n-1)};
 $('sets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[i,j]=b.dataset.p.split(','),p=SETS[i][3][j];$('vi').src=`img/${p[0]}.jpg`;$('vi').alt=p[3];$('vt').textContent=p[1];$('vd').textContent=p[2];$('view').showModal()};
 $('shut').onclick=()=>$('view').close();$('view').onclick=e=>{if(e.target===$('view'))$('view').close()};
