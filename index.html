@@ -66,7 +66,7 @@
     .nav-inner { display: flex; align-items: center; justify-content: space-between; }
     .nav-logo { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; color: var(--white); text-decoration: none; letter-spacing: 0.05em; }
     .nav-logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links { display: flex; gap: clamp(1rem, 1.7vw, 2.5rem); white-space: nowrap; list-style: none; }
     .nav-links a { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--gold); }
     .nav-cta { font-size: 0.72rem; }
@@ -239,50 +239,31 @@
     .gallery-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2.5rem 0 3rem; }
     .filter-btn { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.5rem 1.1rem; background: none; border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all 0.2s; }
     .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 220px; gap: 4px; }
-    .gallery-item { position: relative; overflow: hidden; background: var(--surface); cursor: pointer; grid-column: span 4; grid-row: span 1; }
-    .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
-    .gallery-item:nth-child(2) { grid-column: span 4; grid-row: span 1; }
-    .gallery-item:nth-child(3) { grid-column: span 3; grid-row: span 1; }
-    .gallery-item:nth-child(4) { grid-column: span 4; grid-row: span 1; }
-    .gallery-item:nth-child(5) { grid-column: span 3; grid-row: span 2; }
-    .gallery-item:nth-child(6) { grid-column: span 4; grid-row: span 1; }
-    .gallery-item:nth-child(7) { grid-column: span 5; grid-row: span 1; }
-    .gallery-item:nth-child(8) { grid-column: span 4; grid-row: span 2; }
-    .gallery-item:nth-child(9) { grid-column: span 4; grid-row: span 1; }
-    .gallery-item:nth-child(10) { grid-column: span 4; grid-row: span 1; }
-    .gallery-item:nth-child(11) { grid-column: span 5; grid-row: span 1; }
-    .gallery-item:nth-child(12) { grid-column: span 3; grid-row: span 1; }
-    .gallery-placeholder { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 1rem; background-size: cover; background-position: center; transition: transform 0.5s ease; }
-    .gallery-item[data-cat="portrait"] .gallery-placeholder { background: linear-gradient(160deg, #1a1510 0%, #2d2218 50%, #3d2e1a 100%); }
-    .gallery-item[data-cat="street"] .gallery-placeholder { background: linear-gradient(160deg, #0d0d12 0%, #16161f 50%, #1e1e2a 100%); }
-    .gallery-item[data-cat="food"] .gallery-placeholder { background: linear-gradient(160deg, #0f1208 0%, #1a1f0e 50%, #252b10 100%); }
-    .gallery-item[data-cat="lifestyle"] .gallery-placeholder { background: linear-gradient(160deg, #100d14 0%, #1a1520 50%, #22182c 100%); }
-    .gallery-item[data-cat="editorial"] .gallery-placeholder { background: linear-gradient(160deg, #0e0e0e 0%, #181818 50%, #222222 100%); }
-    .gallery-item:hover .gallery-placeholder { transform: scale(1.04); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .gallery-item { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%); opacity: 0; transition: opacity 0.3s ease; display: flex; align-items: flex-end; padding: 1.25rem; }
-    .gallery-item:hover .gallery-overlay { opacity: 1; }
-    .gallery-meta { color: var(--white); }
-    .gallery-cat-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.3rem; }
-    .gallery-title { font-family: var(--font-serif); font-size: 1rem; font-weight: 500; line-height: 1.3; }
-    .gallery-label { position: absolute; top: 0.75rem; left: 0.75rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); pointer-events: none; }
-    .gallery-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; opacity: 0.12; pointer-events: none; transition: opacity 0.3s; }
-    .gallery-item:hover .gallery-icon { opacity: 0; }
-    .gallery-item.hidden { display: none; }
+    .gallery-item:hover .gallery-overlay, .gallery-item:focus-visible .gallery-overlay { opacity: 1; }
+    .gallery-meta { color: #fff; }
+    .gallery-cat-tag { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #d9bd6a; display: block; margin-bottom: 0.3rem; }
+    .gallery-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; line-height: 1.3; display: block; }
     .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 500; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; padding: 2rem; }
     .lightbox.open { display: flex; }
     .lightbox-inner { max-width: 700px; width: 100%; background: var(--surface); border: 1px solid var(--border); padding: 3rem 2.5rem; text-align: center; position: relative; }
     .lightbox-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
     .lightbox-title { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin-bottom: 1rem; color: var(--white); }
     .lightbox-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
-    .lightbox-placeholder { width: 100%; height: 260px; margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; opacity: 0.3; }
+    .lightbox-image { display: block; max-width: 100%; max-height: 52vh; margin: 0 auto 1.5rem; }
     .lightbox-close { position: absolute; top: 1rem; right: 1rem; background: none; border: 1px solid var(--border); color: var(--muted); width: 36px; height: 36px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
     .lightbox-close:hover { border-color: var(--gold); color: var(--gold); }
     .lightbox-note { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-align: center; }
     .gallery-cta-row { display: flex; gap: 1rem; justify-content: center; margin-top: 3.5rem; flex-wrap: wrap; }
-    @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 180px; } .gallery-item, .gallery-item:nth-child(n) { grid-column: span 3; grid-row: span 1; } .gallery-item:nth-child(1), .gallery-item:nth-child(8) { grid-column: span 6; grid-row: span 1; } }
-    @media (max-width: 540px) { .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; } .gallery-item, .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; } .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 2; } }
+    @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 540px) { .gallery-grid { grid-template-columns: 1fr 1fr; } .lightbox { padding: 1rem; } .lightbox-inner { padding: 3.5rem 1.25rem 1.5rem; max-height: 94vh; overflow-y: auto; } .lightbox-inner .btn { display: block; margin: 0 0 0.6rem !important; } }
   </style>
+<style>.nav-cta{white-space:nowrap;flex:none}@media(min-width:769px) and (max-width:1180px){.nav-links li:last-child{display:none}}</style>
 </head>
 <body>
 
@@ -291,13 +272,14 @@
     <a href="#hero" class="nav-logo">Vision<span>:MB</span></a>
     <ul class="nav-links">
       <li><a href="#ecosystem">Ecosystem</a></li>
+      <li><a href="#connections">Apps</a></li>
       <li><a href="#student-teacher">Education</a></li>
       <li><a href="#drop-kitchen">Culinary</a></li>
       <li><a href="#montyb">Photography</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#evaluation">Start Here</a></li>
+      <li><a href="/evaluation/?source=homepage">Start Here</a></li>
     </ul>
-    <a href="#evaluation" class="btn btn-primary nav-cta">Start Here</a>
+    <a href="/evaluation/?source=homepage" class="btn btn-primary nav-cta">Start Here</a>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour mode">
       <span class="toggle-icon">☀️</span>
       <span class="toggle-label-dark">Light</span>
@@ -324,6 +306,7 @@
   </div>
   <nav class="drawer-nav">
     <a href="#ecosystem" class="drawer-link">Ecosystem</a>
+    <a href="#connections" class="drawer-link">Apps</a>
     <a href="#student-teacher" class="drawer-link">Education</a>
     <a href="#drop-kitchen" class="drawer-link">Culinary</a>
     <a href="#montyb" class="drawer-link">Photography</a>
@@ -332,7 +315,7 @@
     <a href="#contact" class="drawer-link">Connect</a>
   </nav>
   <div class="drawer-cta">
-    <a href="#evaluation" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Start Here — Client Evaluation</a>
+    <a href="/evaluation/?source=homepage" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Start Here — Client Evaluation</a>
   </div>
 </div>
 
@@ -342,7 +325,7 @@
     <h1 class="hero-title" data-reveal="fade-up">Where Vision<br /><em>Becomes Legacy.</em></h1>
     <p class="hero-sub" data-reveal="fade-up">A multi-brand creative ecosystem fusing behavioral science, brand strategy, culinary artistry, and visual storytelling into one unified force. We don't just build brands — we architect experiences that move people.</p>
     <div class="hero-actions" data-reveal="fade-up">
-      <a href="#evaluation" class="btn btn-primary">Get Your Service Match</a>
+      <a href="/evaluation/?source=homepage" class="btn btn-primary">Get Your Service Match</a>
       <a href="#ecosystem" class="btn btn-outline">Explore the Ecosystem</a>
     </div>
     <div class="hero-stats" data-stagger>
@@ -393,6 +376,46 @@
   </div>
 </section>
 
+<!-- Vision:MB: how the apps connect. Paste this whole block where you want it on the page. -->
+<section class="vmc" id="connections" aria-labelledby="vmc-h">
+<style>
+.vmc{--bg:var(--dark);--panel:var(--mid);--ink:var(--white);--soft:#a9a9a4;--line:#4a4a45;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Inter",system-ui,sans-serif;padding:clamp(2.5rem,7vw,5.5rem) clamp(1.1rem,5vw,4rem)}
+.vmc *{box-sizing:border-box}.vmc .vin{max-width:74rem;margin:auto}
+.vmc h2,.vmc h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.02;margin:0;letter-spacing:-.01em}
+.vmc h2{font-size:clamp(2.5rem,7vw,4.4rem);max-width:13ch}.vmc .vlead{margin:1rem 0 0;max-width:38rem;color:var(--soft);font-size:1.125rem}
+.vmc .vgrid{display:grid;gap:2rem;margin-top:2rem;align-items:center}
+.vmc .vmap{position:relative;width:100%;max-width:38rem;aspect-ratio:1/1.06;margin:auto}.vmc svg.vl{position:absolute;inset:0;width:100%;height:100%}
+.vmc line{stroke:var(--line);stroke-width:.35;transition:stroke .25s,stroke-width .25s}.vmc line.on{stroke:var(--gold);stroke-width:.9}
+.vmc .vn,.vmc .vhub{position:absolute;transform:translate(-50%,-50%);font:600 clamp(.8rem,2.9vw,1rem)/1.15 "Inter",system-ui,sans-serif;text-align:center}
+.vmc .vn{min-height:3rem;width:clamp(5.1rem,23%,9rem);padding:.45rem .4rem;border-radius:1rem;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.vmc .vn:hover,.vmc .vn.near{border-color:var(--gold)}.vmc .vn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17130a}
+.vmc .vhub{left:50%;top:50%;width:clamp(6.4rem,28%,10rem);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--black);display:grid;place-content:center;font:700 clamp(1.25rem,4.6vw,1.9rem)/1 "Cormorant Garamond",Georgia,serif}
+.vmc .vpanel{background:var(--panel);border-radius:1.4rem;padding:clamp(1.3rem,4vw,2.2rem)}.vmc .vpanel h3{font-size:clamp(2rem,5vw,2.7rem)}.vmc .vpanel p{margin:.7rem 0 0}
+.vmc h4{margin:1.5rem 0 0;font-size:1rem;color:var(--gold)}.vmc ul{list-style:none;margin:.3rem 0 0;padding:0}.vmc li{padding:.7rem 0;border-top:1px solid var(--line);display:grid;gap:.1rem}.vmc li:first-child{border:0}
+.vmc li button{justify-self:start;min-height:2.75rem;padding:0;background:none;border:0;color:var(--ink);font:700 1.0625rem/1.2 "Inter",system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em;cursor:pointer}
+.vmc .vgo{display:inline-flex;align-items:center;min-height:3rem;margin-top:1.1rem;padding:0 1.3rem;border-radius:99px;background:var(--gold);color:#17130a;font-weight:700;text-decoration:none}.vmc .vsoon{font-weight:700;color:var(--gold)}
+.vmc .vhow{margin-top:clamp(2.5rem,6vw,4.5rem);display:grid;gap:1.6rem}.vmc .vhow h3{font-size:clamp(1.9rem,5vw,2.6rem)}.vmc .vhow b{display:block;font-size:1.125rem}.vmc .vhow p{margin:.3rem 0 0;color:var(--soft)}
+.vmc .vend{margin:2.4rem 0 0;font:700 clamp(1.7rem,5vw,2.4rem)/1.1 "Cormorant Garamond",Georgia,serif}
+.vmc :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(min-width:56rem){.vmc .vgrid{grid-template-columns:1.15fr .85fr;gap:4rem}.vmc .vhow{grid-template-columns:1.1fr 1fr 1fr 1fr;align-items:start}.vmc .vpanel{min-height:27rem}}
+@media(prefers-reduced-motion:reduce){.vmc line{transition:none}}
+body.light .vmc{--soft:#55554f;--line:#a9a9a2}
+.vmc{scroll-margin-top:4.5rem}
+</style>
+<div class="vin">
+<h2 id="vmc-h">See how it all connects</h2>
+<p class="vlead">Each app works on its own. Start with the one you need. If you want more, tap any name to see what goes with it.</p>
+<div class="vgrid"><div class="vmap" role="group" aria-label="Apps and businesses around Vision:MB"><svg class="vl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="vb" data-l="hw" x1="50" y1="50" x2="50" y2="9"/><line class="vb" data-l="cq" x1="50" y1="50" x2="75" y2="21"/><line class="vb" data-l="dk" x1="50" y1="50" x2="91" y2="51"/><line class="vb" data-l="bo" x1="50" y1="50" x2="75" y2="80"/><line class="vb" data-l="ec" x1="50" y1="50" x2="50" y2="92"/><line class="vb" data-l="st" x1="50" y1="50" x2="25" y2="80"/><line class="vb" data-l="ij" x1="50" y1="50" x2="9" y2="51"/><line class="vb" data-l="hc" x1="50" y1="50" x2="25" y2="21"/><line class="vp" data-p="bo cq" x1="75" y1="80" x2="75" y2="21"/><line class="vp" data-p="bo dk" x1="75" y1="80" x2="91" y2="51"/><line class="vp" data-p="cq dk" x1="75" y1="21" x2="91" y2="51"/><line class="vp" data-p="cq hw" x1="75" y1="21" x2="50" y2="9"/><line class="vp" data-p="ec st" x1="50" y1="92" x2="25" y2="80"/><line class="vp" data-p="hc ij" x1="25" y1="21" x2="9" y2="51"/><line class="vp" data-p="ij st" x1="9" y1="51" x2="25" y2="80"/></svg><div class="vhub">Vision:MB</div><button type="button" class="vn" data-id="hw" aria-pressed="false" style="left:50%;top:9%">HomeWise</button><button type="button" class="vn" data-id="cq" aria-pressed="false" style="left:75%;top:21%">Chef Quest</button><button type="button" class="vn" data-id="dk" aria-pressed="false" style="left:91%;top:51%">D.R.O.P Kitchen</button><button type="button" class="vn" data-id="bo" aria-pressed="false" style="left:75%;top:80%">Botanica</button><button type="button" class="vn" data-id="ec" aria-pressed="false" style="left:50%;top:92%">el camino</button><button type="button" class="vn" data-id="st" aria-pressed="false" style="left:25%;top:80%">The Student &amp; The Teacher</button><button type="button" class="vn" data-id="ij" aria-pressed="false" style="left:9%;top:51%">Inner Journey</button><button type="button" class="vn" data-id="hc" aria-pressed="false" style="left:25%;top:21%">Healing Companion</button></div>
+<div class="vpanel" aria-live="polite"><article id="vc-hw" hidden><h3>HomeWise</h3><p>Keeps track of food, bills, SNAP and supplies at home.</p><a class="vgo" href="https://homewise-twincities.vercel.app">Open HomeWise</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>HomeWise shows what’s in the house. Chef Quest turns it into dinner.</span></li></ul></article><article id="vc-cq" hidden><h3>Chef Quest</h3><p>High-class meals on a real budget, with the cost per plate.</p><p class="vsoon">Coming soon</p><h4>Goes well with</h4><ul><li><button type="button" data-id="hw">HomeWise</button><span>Cook with what you have, then see how it fits your month.</span></li><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>Love a dish? The kitchen behind it can cook for you.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Look up an herb, then cook with it.</span></li></ul></article><article id="vc-dk" hidden><h3>D.R.O.P Kitchen</h3><p>Diverse recipes, outstanding palate. Sauces, seasonings and private dining.</p><a class="vgo" href="https://drop-kitchen-storefront.vercel.app">Open D.R.O.P Kitchen</a><h4>Goes well with</h4><ul><li><button type="button" data-id="cq">Chef Quest</button><span>Learn to make a meal like this at home.</span></li><li><button type="button" data-id="bo">Botanica</button><span>Good seasoning starts with knowing the plant.</span></li></ul></article><article id="vc-bo" hidden><h3>Botanica</h3><p>What herbs are, and where to find them.</p><a class="vgo" href="https://botanica-apothecary-studio.vercel.app">Open Botanica</a><h4>Goes well with</h4><ul><li><button type="button" data-id="dk">D.R.O.P Kitchen</button><span>See how herbs and spices end up on the plate.</span></li><li><button type="button" data-id="cq">Chef Quest</button><span>Take what you learned into your own kitchen.</span></li></ul></article><article id="vc-ec" hidden><h3>el camino</h3><p>Everyday Spanish, a little at a time.</p><a class="vgo" href="https://el-camino-zeta.vercel.app">Open el camino</a><h4>Goes well with</h4><ul><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Keep learning on paper, with other people.</span></li></ul></article><article id="vc-st" hidden><h3>The Student &amp; The Teacher</h3><p>Workbooks, card decks and classes. Everybody has something to teach.</p><a class="vgo" href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/">Open The Student &amp; The Teacher</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ec">el camino</button><span>Practice between classes.</span></li><li><button type="button" data-id="ij">Inner Journey</button><span>Do the workbook, then write about it.</span></li></ul></article><article id="vc-ij" hidden><h3>Inner Journey</h3><p>A daily journal with mood check-ins and breathing.</p><a class="vgo" href="https://stoic-journal-rho.vercel.app">Open Inner Journey</a><h4>Goes well with</h4><ul><li><button type="button" data-id="hc">Healing Companion</button><span>Bring what you noticed to your next session.</span></li><li><button type="button" data-id="st">The Student &amp; The Teacher</button><span>Go deeper with a workbook.</span></li></ul></article><article id="vc-hc" hidden><h3>Healing Companion</h3><p>Check in, calm down and get ready for your next session.</p><a class="vgo" href="https://healing-companion-sigma.vercel.app">Open Healing Companion</a><h4>Goes well with</h4><ul><li><button type="button" data-id="ij">Inner Journey</button><span>Keep a daily page between sessions.</span></li></ul></article></div></div>
+<div class="vhow"><h3>Keep one on your phone</h3><div><b>iPhone</b><p>Open the app in Safari. Tap Share, then Add to Home Screen.</p></div><div><b>Android</b><p>Open the app in Chrome. Tap the three dots, then Add to Home screen.</p></div><div><b>Your information stays put</b><p>These apps don’t share what you write with each other.</p></div></div>
+<p class="vend">All united, we can’t be divided.</p>
+</div>
+<script>
+(()=>{const r=document.getElementById('connections');const show=(id,move)=>{r.querySelectorAll('article').forEach(a=>a.hidden=a.id!=='vc-'+id);const near=new Set;r.querySelectorAll('.vp').forEach(l=>{const p=l.dataset.p.split(' '),on=p.includes(id);l.classList.toggle('on',on);if(on)p.forEach(x=>near.add(x))});r.querySelectorAll('.vb').forEach(l=>l.classList.toggle('on',l.dataset.l===id));r.querySelectorAll('.vn').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.id===id);b.classList.toggle('near',near.has(b.dataset.id)&&b.dataset.id!==id)});if(move)r.querySelector('.vn[data-id="'+id+'"]').focus()};
+r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)show(b.dataset.id,!b.classList.contains('vn'))});show('hw')})();
+</script>
+</section>
+
 <section id="student-teacher" class="brand-section">
   <div class="container">
     <div class="brand-header">
@@ -432,7 +455,7 @@
         <div class="service-name">Behavioral Design Consulting</div>
         <p class="service-desc">1-on-1 and group consulting sessions applying neuroscience and behavioral economics to brand decisions, content strategy, UX copy, and audience psychology.</p>
         <div class="service-price">Starting at $250 — Per Session</div>
-        <a href="#evaluation" class="service-cta">Book a Session →</a>
+        <a href="/evaluation/?track=stewardship&amp;source=homepage" class="service-cta">Book a Session →</a>
       </div>
       <div class="service-card">
         <div class="service-name">Creator Handbooks &amp; Guides</div>
@@ -443,7 +466,7 @@
       <div class="service-card">
         <div class="service-name">B2B Brand Consulting Retainer</div>
         <p class="service-desc">Monthly retainer for businesses needing ongoing strategic support — content systems, brand identity maintenance, AI integration, and growth architecture.</p>
-        <div class="service-price">From $500/mo — Custom Quote</div>
+        <div class="service-price">Starting from $500 – $795/mo — Based on your needs</div>
         <a href="mailto:thestudent.theteacher@gmail.com" class="service-cta">Contact for Quote →</a>
       </div>
     </div>
@@ -504,8 +527,8 @@
       <div class="service-card">
         <div class="service-name">Private Chef Experience</div>
         <p class="service-desc">Exclusive in-home and event dining experiences. Menu designed around your preferences, dietary needs, and occasion — from intimate couples dinners to executive gatherings.</p>
-        <div class="service-price">Starting at $300 — Contact for Quote</div>
-        <a href="#evaluation" class="service-cta">Book an Experience →</a>
+        <div class="service-price">Starting from $300 – $650 — Based on your needs, location, number of people, date &amp; time</div>
+        <a href="/evaluation/?track=dining&amp;source=homepage" class="service-cta">Book an Experience →</a>
       </div>
       <div class="service-card">
         <div class="service-name">Signature Sauces &amp; Seasonings</div>
@@ -523,7 +546,7 @@
         <div class="service-name">Food Styling &amp; Photography</div>
         <p class="service-desc">In direct partnership with MontyB Photography — offering premium food styling and professional photography for brands, restaurants, and cookbooks.</p>
         <div class="service-price">Bundle Available with MontyB</div>
-        <a href="#evaluation" class="service-cta">Inquire About Bundle →</a>
+        <a href="/evaluation/?track=culinary&amp;source=homepage" class="service-cta">Inquire About Bundle →</a>
       </div>
       <div class="service-card">
         <div class="service-name">Corporate Catering &amp; Partnerships</div>
@@ -569,23 +592,75 @@
       <button class="filter-btn" data-filter="editorial">Editorial</button>
     </div>
     <div class="gallery-grid" id="galleryGrid">
-      <div class="gallery-item" data-cat="portrait" data-title="The Weight of Knowing" data-desc="A contemplative portrait study exploring the tension between composure and vulnerability. Shot in natural north light, Minneapolis studio."><div class="gallery-placeholder"></div><div class="gallery-icon">◉</div><div class="gallery-label">Portrait</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><div class="gallery-title">The Weight of Knowing</div></div></div></div>
-      <div class="gallery-item" data-cat="food" data-title="Still Life No. 7" data-desc="Culinary still life for D.R.O.P Kitchen. Spice palette composition shot for the signature seasoning line. Moody table-top natural light."><div class="gallery-placeholder"></div><div class="gallery-icon">◈</div><div class="gallery-label">Food</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Food</span><div class="gallery-title">Still Life No. 7</div></div></div></div>
-      <div class="gallery-item" data-cat="street" data-title="Third &amp; Nicollet" data-desc="Documentary street frame from downtown Minneapolis. A single moment of pause in the urban current — shot at dusk, available light only."><div class="gallery-placeholder"></div><div class="gallery-icon">⊡</div><div class="gallery-label">Street</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Street</span><div class="gallery-title">Third &amp; Nicollet</div></div></div></div>
-      <div class="gallery-item" data-cat="lifestyle" data-title="Sunday Architecture" data-desc="Lifestyle campaign frame for a Twin Cities apparel brand. Concept-to-delivery production — creative direction, styling, and photography by MontyB."><div class="gallery-placeholder"></div><div class="gallery-icon">◎</div><div class="gallery-label">Lifestyle</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><div class="gallery-title">Sunday Architecture</div></div></div></div>
-      <div class="gallery-item" data-cat="portrait" data-title="Executive Series — Vol. I" data-desc="Professional brand portrait series for a Minneapolis-based founder. Built for press kits, LinkedIn, and editorial placement."><div class="gallery-placeholder"></div><div class="gallery-icon">◉</div><div class="gallery-label">Portrait</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><div class="gallery-title">Executive Series — Vol. I</div></div></div></div>
-      <div class="gallery-item" data-cat="food" data-title="Plated" data-desc="Hero dish photography for a private chef client. Full food styling, prop sourcing, and lighting design — ready for menus, social, and press."><div class="gallery-placeholder"></div><div class="gallery-icon">◈</div><div class="gallery-label">Food</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Food</span><div class="gallery-title">Plated</div></div></div></div>
-      <div class="gallery-item" data-cat="editorial" data-title="Margins" data-desc="Editorial series documenting the peripheral spaces of Minneapolis — alleys, underpasses, and the textures of a city between its own stories."><div class="gallery-placeholder"></div><div class="gallery-icon">⊞</div><div class="gallery-label">Editorial</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><div class="gallery-title">Margins</div></div></div></div>
-      <div class="gallery-item" data-cat="street" data-title="Motion Study" data-desc="Long-exposure street frame from the North Loop. Time rendered visible — a meditation on the speed of modern life against a still city grid."><div class="gallery-placeholder"></div><div class="gallery-icon">⊡</div><div class="gallery-label">Street</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Street</span><div class="gallery-title">Motion Study</div></div></div></div>
-      <div class="gallery-item" data-cat="food" data-title="Ritual" data-desc="Coffee ritual series for a specialty roaster client. Warm, intimate, unhurried — photographed to make the viewer feel the morning."><div class="gallery-placeholder"></div><div class="gallery-icon">◈</div><div class="gallery-label">Food</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Food</span><div class="gallery-title">Ritual</div></div></div></div>
-      <div class="gallery-item" data-cat="lifestyle" data-title="The Build" data-desc="Brand lifestyle session for a creative entrepreneur — workspace, tools, energy. Designed for website hero sections and social campaign usage."><div class="gallery-placeholder"></div><div class="gallery-icon">◎</div><div class="gallery-label">Lifestyle</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><div class="gallery-title">The Build</div></div></div></div>
-      <div class="gallery-item" data-cat="editorial" data-title="Between Sets" data-desc="Live music editorial from a Minneapolis jazz venue. Shot without flash — grain and shadow preserved as texture, not corrected as error."><div class="gallery-placeholder"></div><div class="gallery-icon">⊞</div><div class="gallery-label">Editorial</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><div class="gallery-title">Between Sets</div></div></div></div>
-      <div class="gallery-item" data-cat="portrait" data-title="Unbothered" data-desc="Environmental portrait — subject photographed in their own space, on their own terms. Natural light, minimal direction, maximum truth."><div class="gallery-placeholder"></div><div class="gallery-icon">◉</div><div class="gallery-label">Portrait</div><div class="gallery-overlay"><div class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><div class="gallery-title">Unbothered</div></div></div></div>
+      <button type="button" class="gallery-item" data-cat="portrait" data-title="Under the Brim" data-desc="Low-key portrait, with a hat brim casting the eyes into shadow.">
+        <img src="/images/montyb/montyb-hat.jpg" alt="Portrait of a woman in a dark hat, her eyes hidden in shadow" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><span class="gallery-title">Under the Brim</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="The Umbrella" data-desc="A quiet figure on a downtown sidewalk, in black and white.">
+        <img src="/images/montyb/montyb-umbrella.jpg" alt="Black and white photo of a person holding a patterned umbrella on a sidewalk" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">The Umbrella</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="food" data-title="Apple Cider" data-desc="Two glasses with fresh apple, on a terracotta tablecloth.">
+        <img src="/images/montyb/drop-cider.jpg" alt="Two glasses of apple cider garnished with apple slices" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Apple Cider</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="End of the Dock" data-desc="One person, open water, and a wide sky.">
+        <img src="/images/montyb/montyb-dock-figure.jpg" alt="Black and white photo of a person sitting at the end of a lake dock" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">End of the Dock</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="editorial" data-title="Storm Over the Dome" data-desc="Stone, symmetry, and heavy clouds in black and white.">
+        <img src="/images/montyb/montyb-cathedral.jpg" alt="Black and white photo of a domed stone cathedral under heavy clouds" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Storm Over the Dome</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Sunset Wade" data-desc="Two silhouettes in the lake as the light goes pink.">
+        <img src="/images/montyb/montyb-silhouette.jpg" alt="Two people wading in a lake, silhouetted against a pink sunset" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Sunset Wade</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="Town Talk Diner" data-desc="Marquee letters on a brick storefront.">
+        <img src="/images/montyb/montyb-diner.jpg" alt="Town Talk Diner marquee letters on a brick storefront" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Town Talk Diner</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="food" data-title="Lamb Coconut Curry Bucatini" data-desc="Two bowls, plated and photographed for The D.R.O.P Kitchen.">
+        <img src="/images/montyb/drop-bucatini.jpg" alt="Two bowls of bucatini with lamb coconut curry" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Lamb Coconut Curry Bucatini</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="Loaded Down" data-desc="A cyclist and full saddlebags, in black and white.">
+        <img src="/images/montyb/montyb-cyclist.jpg" alt="Black and white photo of a cyclist riding with loaded saddlebags" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Loaded Down</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="editorial" data-title="Fog on the Water" data-desc="Sailboats at anchor, with the shoreline lost in fog.">
+        <img src="/images/montyb/montyb-sailboats.jpg" alt="Sailboats at anchor on a foggy lake" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Fog on the Water</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="editorial" data-title="Blue Beetle" data-desc="A vintage Volkswagen in evening light.">
+        <img src="/images/montyb/montyb-beetle.jpg" alt="Pale blue vintage Volkswagen Beetle in evening light" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Blue Beetle</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="portrait" data-title="On the Back Screen" data-desc="A face, framed twice.">
+        <img src="/images/montyb/montyb-camera.jpg" alt="A close-up portrait shown on the back screen of a camera" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Portrait</span><span class="gallery-title">On the Back Screen</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="street" data-title="Night Platform" data-desc="A train waiting at an almost empty station.">
+        <img src="/images/montyb/montyb-light-rail.jpg" alt="Train platform at night beside a waiting light rail train" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Street</span><span class="gallery-title">Night Platform</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="food" data-title="Lasagna" data-desc="Browned cheese and fresh parsley, for The D.R.O.P Kitchen.">
+        <img src="/images/montyb/drop-lasagna.jpg" alt="Lasagna topped with browned cheese and parsley" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Food</span><span class="gallery-title">Lasagna</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="lifestyle" data-title="Morning Pier" data-desc="Worn boards leading out to still water.">
+        <img src="/images/montyb/montyb-dock.jpg" alt="Wooden pier leading out over a calm lake" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Lifestyle</span><span class="gallery-title">Morning Pier</span></span></span>
+      </button>
+      <button type="button" class="gallery-item" data-cat="editorial" data-title="Green Roof, Gray Sky" data-desc="Clock tower and copper-green roofs downtown.">
+        <img src="/images/montyb/montyb-cityhall.jpg" alt="Stone building with a clock tower and green roofs under a cloudy sky" loading="lazy" />
+        <span class="gallery-overlay"><span class="gallery-meta"><span class="gallery-cat-tag">Editorial</span><span class="gallery-title">Green Roof, Gray Sky</span></span></span>
+      </button>
     </div>
     </div><!-- /portfolio -->
     
     <div class="gallery-cta-row" data-reveal="fade-up">
-      <a href="#evaluation" class="btn btn-primary">Book a Photography Session</a>
+      <a href="/evaluation/?track=photography&amp;source=homepage" class="btn btn-primary">Book a Photography Session</a>
       <a href="mailto:montyb.photography@gmail.com" class="btn btn-outline">License an Image</a>
     </div>
 
@@ -593,10 +668,10 @@
       <div class="lightbox-inner">
         <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
         <div class="lightbox-cat" id="lightboxCat"></div>
-        <div class="lightbox-placeholder" id="lightboxIcon"></div>
+        <img class="lightbox-image" id="lightboxImage" alt="" />
         <div class="lightbox-title" id="lightboxTitle"></div>
         <p class="lightbox-desc" id="lightboxDesc"></p>
-        <a href="#evaluation" class="btn btn-primary" style="margin-right:0.75rem;">Book This Style</a>
+        <a id="lightboxBook" href="/evaluation/?track=photography&amp;source=homepage" class="btn btn-primary" style="margin-right:0.75rem;">Book This Style</a>
         <a href="mailto:montyb.photography@gmail.com" class="btn btn-outline">License / Inquire</a>
       </div>
     </div>
@@ -606,14 +681,14 @@
       <div class="service-card">
         <div class="service-name">Brand Portraiture</div>
         <p class="service-desc">Professional editorial-style portraits for founders, creatives, and executives. Designed to communicate authority, approachability, and authenticity.</p>
-        <div class="service-price">From $450 — In Studio or On Location</div>
-        <a href="#evaluation" class="service-cta">Book a Session →</a>
+        <div class="service-price">Starting from $450 – $650 — Based on your needs, location, number of people, date &amp; time</div>
+        <a href="/evaluation/?track=photography&amp;source=homepage" class="service-cta">Book a Session →</a>
       </div>
       <div class="service-card">
         <div class="service-name">Food &amp; Culinary Styling</div>
         <p class="service-desc">High-end food photography for restaurants, CPG brands, and cookbooks. Integrated closely with D.R.O.P Kitchen for optional styling and recipe development.</p>
         <div class="service-price">Custom Quoted per Project</div>
-        <a href="#evaluation" class="service-cta">Inquire About Culinary →</a>
+        <a href="/evaluation/?track=culinary&amp;source=homepage" class="service-cta">Inquire About Culinary →</a>
       </div>
       <div class="service-card">
         <div class="service-name">Lifestyle &amp; Campaign</div>
@@ -642,73 +717,13 @@
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="container">
-    <div style="text-align: center; max-width: 600px; margin: 0 auto 3rem;" data-reveal="fade-up">
-      <span class="label">Client Proof</span>
-      <h2 class="section-title">The Impact.</h2>
-    </div>
-    <div class="testimonials-grid" data-stagger>
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"The ENFJ Prompt Pack completely changed how I communicate with my audience. It doesn't sound like AI — it sounds like the best, most articulate version of me."</p>
-        <div class="testimonial-name">Sarah J.</div>
-        <div class="testimonial-role">Executive Coach</div>
-        <div class="testimonial-product">Brand 01: The Student &amp; The Teacher</div>
-      </div>
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"D.R.O.P Kitchen hosted our private anniversary dinner. The storytelling behind every course made it more than a meal. It was an absolute masterclass in hospitality."</p>
-        <div class="testimonial-name">Marcus &amp; Elena T.</div>
-        <div class="testimonial-role">Private Clients</div>
-        <div class="testimonial-product">Brand 02: D.R.O.P Kitchen</div>
-      </div>
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"Monty has an unbelievable eye. He captured the essence of my brand in just a few hours. The portraits aren't just photos; they communicate my exact market position."</p>
-        <div class="testimonial-name">David L.</div>
-        <div class="testimonial-role">Tech Founder</div>
-        <div class="testimonial-product">Brand 03: MontyB Photography</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="evaluation" class="section section--mid">
   <div class="container">
     <div class="b2b-box" data-reveal="scale">
       <span class="label">Start The Process</span>
       <h2 class="section-title" style="margin-bottom: 1rem;">Client Evaluation</h2>
-      <p class="section-subtitle" style="margin: 0 auto 2.5rem;">To ensure alignment across any branch of the Vision:MB ecosystem, please provide details regarding your project, timeline, and objective. We operate on a limited bandwidth to guarantee quality.</p>
-      
-      <form onsubmit="event.preventDefault(); document.getElementById('formSuccess').style.display = 'block'; this.reset();" style="text-align: left;">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="eval-name">Full Name</label>
-            <input type="text" id="eval-name" required placeholder="Jane Doe" />
-          </div>
-          <div class="form-group">
-            <label for="eval-email">Email Address</label>
-            <input type="email" id="eval-email" required placeholder="jane@example.com" />
-          </div>
-          <div class="form-group full">
-            <label for="eval-brand">Primary Interest</label>
-            <select id="eval-brand" required>
-              <option value="" disabled selected>Select an area of focus...</option>
-              <option value="student-teacher">The Student &amp; The Teacher (Strategy / Education)</option>
-              <option value="drop-kitchen">D.R.O.P Kitchen (Private Chef / Culinary)</option>
-              <option value="montyb">MontyB Photography (Portrait / Editorial)</option>
-              <option value="ecosystem">Full Ecosystem B2B Consulting</option>
-            </select>
-          </div>
-          <div class="form-group full">
-            <label for="eval-details">Project Details &amp; Objectives</label>
-            <textarea id="eval-details" required placeholder="Tell us about the vision, timeline, and current roadblocks..."></textarea>
-          </div>
-        </div>
-        <button type="submit" class="btn btn-primary form-submit" style="width: 100%;">Submit Evaluation</button>
-        <p id="formSuccess" style="display: none; margin-top: 1.5rem; font-size: 0.85rem; color: var(--gold); text-align: center;">Your evaluation has been received. Our team will review and respond within 48 hours.</p>
-      </form>
+      <p class="section-subtitle" style="margin: 0 auto 2.5rem;">Tell me what you’re building and where the friction is. It takes four short pages and about 3 minutes. I review every inquiry personally and reply within 2 business days.</p>
+      <a href="/evaluation/?source=homepage" class="btn btn-primary">Start Your Evaluation</a>
     </div>
   </div>
 </section>
@@ -745,10 +760,11 @@
       <span class="label">The Dispatch</span>
       <h3 class="section-title" style="font-size: 2rem;">Join the Waitlist.</h3>
       <p class="section-subtitle">Get priority alerts for D.R.O.P Kitchen pop-ups, new Notion architecture drops, and exclusive photography print sales. No spam. Only value.</p>
-      <form class="dispatch-form" onsubmit="event.preventDefault(); this.innerHTML = '<p style=\'color:var(--gold);font-size:0.9rem;padding:0.85rem 0;\'>Welcome to the inner circle.</p>';">
+      <form class="dispatch-form" onsubmit="event.preventDefault(); const mail = this.querySelector('input').value; location.href = 'mailto:thestudent.theteacher@gmail.com?subject=' + encodeURIComponent('Add me to The Dispatch') + '&body=' + encodeURIComponent('Please add ' + mail + ' to your list.'); document.getElementById('dispatchNote').hidden = false;">
         <input type="email" placeholder="Enter your email address" required aria-label="Email address" />
         <button type="submit" class="btn btn-primary">Subscribe</button>
       </form>
+      <p id="dispatchNote" hidden style="margin-top:1rem;color:var(--gold);font-size:0.95rem;">Your email app should open. Press send and you’re on the list. If it didn’t open, write to <a href="mailto:thestudent.theteacher@gmail.com" style="color:inherit;">thestudent.theteacher@gmail.com</a>.</p>
     </div>
   </div>
 </section>
@@ -774,7 +790,7 @@
       </div>
       <div class="faq-item">
         <h4 class="faq-q">How do I book a private chef experience?</h4>
-        <p class="faq-a">Start by submitting the Client Evaluation form above, selecting "D.R.O.P Kitchen" as your primary interest. Detail your desired date, guest count, and any known dietary preferences. We will respond with availability and a baseline menu proposal.</p>
+        <p class="faq-a">Start with the <a href="/evaluation/?track=dining&amp;source=homepage" style="color: var(--gold);">Client Evaluation</a> and choose Private Dining. Detail your desired date, guest count, and any known dietary preferences. We will respond with availability and a baseline menu proposal.</p>
       </div>
     </div>
   </div>
@@ -799,7 +815,7 @@
         <div class="footer-col-title">Links</div>
         <ul class="footer-links">
           <li><a href="#portfolio">Portfolio Work</a></li>
-          <li><a href="#evaluation">Client Evaluation</a></li>
+          <li><a href="/evaluation/?source=homepage">Client Evaluation</a></li>
           <li><a href="#contact">Direct Connect</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -938,13 +954,15 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxClose = document.getElementById('lightboxClose');
     const lightboxCat = document.getElementById('lightboxCat');
-    const lightboxIcon = document.getElementById('lightboxIcon');
+    const lightboxImage = document.getElementById('lightboxImage');
+    let lastItem = null;
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxDesc = document.getElementById('lightboxDesc');
 
     const closeLightbox = () => {
       if (!lightbox) return;
       lightbox.classList.remove('open');
+      if (lastItem) lastItem.focus({ preventScroll: true });
       if (!drawer || !drawer.classList.contains('open')) {
         body.style.overflow = '';
       }
@@ -956,15 +974,26 @@
 
         lightboxCat.textContent = item.getAttribute('data-cat');
         lightboxTitle.textContent = item.getAttribute('data-title');
+        const lightboxBook = document.getElementById('lightboxBook');
+        if (lightboxBook) {
+          lightboxBook.href = '/evaluation/?' + new URLSearchParams({
+            track: 'photography',
+            style: item.getAttribute('data-title') || '',
+            source: 'homepage'
+          });
+        }
         lightboxDesc.textContent = item.getAttribute('data-desc');
 
-        const iconEl = item.querySelector('.gallery-icon');
-        if (iconEl && lightboxIcon) {
-          lightboxIcon.textContent = iconEl.textContent;
+        const photo = item.querySelector('img');
+        if (photo && lightboxImage) {
+          lightboxImage.src = photo.src;
+          lightboxImage.alt = photo.alt;
         }
+        lastItem = item;
 
         lightbox.classList.add('open');
         body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
       });
     });
 
