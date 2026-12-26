@@ -165,7 +165,7 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
   <figure><img src="img/montyb-possibilities.jpg" alt="Black and white self-portrait of Monty in a striped beanie, his camera beside him, looking out over the city" style="object-position:62% 50%"><figcaption>Always looking for unseen possibilities. Self-portrait, Monty Blaylark</figcaption></figure>
 </section>
 
-<section class="band dark" id="film"><div class="wrap">
+<section class="band dark" id="film" data-pulse-area="Photography film"><div class="wrap">
   <button type="button" class="film" data-film aria-haspopup="dialog"><img src="img/montyb-franklin.jpg" alt="" width="1096" height="731" loading="lazy"><span class="film-text"><span class="film-hook">What story are we preserving?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>Watch me to learn more</span></span></button>
 </div></section>
 
@@ -240,7 +240,7 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 
 <section class="band" id="inquire"><div class="wrap two">
   <div><h2>What story are we preserving?</h2><p class="soft" style="margin-top:16px">Share a few details about your project, timeline, or documentary idea.</p><p class="soft">Prefer email? Write to <a href="mailto:montyb.photography@gmail.com">montyb.photography@gmail.com</a>.</p></div>
-  <form id="form">
+  <form data-pulse="Photography inquiry" id="form">
     <div><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
     <div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
     <div><label for="kind">Commission type</label><select id="kind"><option>Executive Portrait Sprint</option><option>Weddings, Prom &amp; Family</option><option>Commercial Brand Narrative</option><option>D.R.O.P + MontyB. Hospitality Sprint</option><option>Minneapolis Stories / Documentary</option><option>Storytelling Workshop or Speaking</option><option>Image Licensing</option></select></div>
@@ -256,7 +256,7 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 <footer class="dark"><div class="wrap">
   <img src="img/montyb-logo.webp" alt="MontyB. Photography. Priceless moments can stand still." loading="lazy">
   <p>Vision:MB × MontyB Studio, Minneapolis, Minnesota<br><a href="mailto:montyb.photography@gmail.com">montyb.photography@gmail.com</a><br><a href="https://www.instagram.com/montybphotography">@montybphotography on Instagram</a></p>
-  <p class="soft">© 2026 Monty Blaylark. All rights reserved.</p>
+  <p class="soft">© 2026 Monty Blaylark. All rights reserved.<br>This site counts visits without cookies, names, or anything you type.</p>
 </div></footer>
 
 <dialog id="view" aria-labelledby="vt"><img id="vi" alt=""><video id="vv" muted loop playsinline controls hidden></video><div><span><h3 id="vt"></h3><p id="vd"></p></span><button class="btn dark" id="shut">Close</button></div></dialog>
@@ -456,5 +456,6 @@ $('form').onsubmit=async e=>{
   $('playerLink').addEventListener('click', () => box.close());
 })();
 </script>
+<script defer src="https://drop-kitchen-storefront.vercel.app/pulse.js" data-site="photography"></script>
 </body>
 </html>

@@ -1351,7 +1351,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <span class="label">The Dispatch</span>
       <h3 class="section-title" style="font-size: 2rem;">Join the Waitlist.</h3>
       <p class="section-subtitle">Get priority alerts for D.R.O.P Kitchen pop-ups, new workbook releases, and exclusive photography print sales. No spam. Only value.</p>
-      <form class="dispatch-form" id="dispatchForm">
+      <form class="dispatch-form" id="dispatchForm" data-pulse="Waitlist sign-up">
         <input type="email" placeholder="Enter your email address" required aria-label="Email address" />
         <button type="submit" class="btn btn-primary">Subscribe</button>
       </form>
@@ -1424,7 +1424,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     </div>
     <div class="logo-row" aria-label="The Vision:MB ecosystem"><a href="#student-teacher"><img class="logo-img " src="/images/brand/student-teacher-logo.webp" alt="The Student &amp; The Teacher logo" width="500" height="638" loading="lazy" /></a><a href="#montyb"><img class="logo-img " src="/images/brand/montyb-logo.webp" alt="MontyB. Photography logo, Priceless moments can stand still" width="575" height="577" loading="lazy" /></a><a href="#drop-kitchen"><img class="logo-img " src="/images/brand/drop-kitchen-logo.webp" alt="D.R.O.P Kitchen logo" width="375" height="618" loading="lazy" /></a></div>
     <div class="footer-bottom">
-      <div class="footer-legal">&copy; 2026 Vision:MB Ecosystem. Built in Minneapolis, MN.</div>
+      <div class="footer-legal">&copy; 2026 Vision:MB Ecosystem. Built in Minneapolis, MN. This site counts visits without cookies, names, or anything you type.</div>
       <div class="footer-legal">All rights reserved. Photography &amp; concepts protected by copyright.</div>
     </div>
   </div>
@@ -1668,5 +1668,6 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     $('playerClose').addEventListener('click', () => box.close());
   })();
 </script>
+<script defer src="https://drop-kitchen-storefront.vercel.app/pulse.js" data-site="visionmb"></script>
 </body>
 </html>
