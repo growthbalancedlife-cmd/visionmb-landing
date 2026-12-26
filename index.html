@@ -334,6 +334,17 @@
     .brand-card { padding: 0 2rem 2.25rem; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
     .brand-media { margin: 0 -2rem 1.75rem; aspect-ratio: 4 / 3; overflow: hidden; } .brand-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
         @media (max-width: 860px) { .brand-cards { grid-template-columns: 1fr; } }
+    .cw-lead { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3rem; }
+    .cw-lead img, .cw-media img { display: block; width: 100%; border-radius: 4px; }
+    .cw-lead img { height: auto; aspect-ratio: 1.86; object-fit: cover; object-position: top; border: 1px solid var(--border); }
+    .cw-text { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; margin-top: 1.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+    .cw-name { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 500; line-height: 1.2; }
+    .cw-what { color: var(--gold); font-size: 0.95rem; margin-top: 0.35rem; }
+    .cw-more p, .cw-item > p:last-child { color: var(--muted); font-size: 1rem; }
+    .cw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; margin-top: 3rem; }
+    .cw-media { aspect-ratio: 16 / 10; margin-bottom: 1.25rem; display: flex; gap: 6px; } .cw-media img { height: 100%; min-width: 0; object-fit: cover; }
+    .cw-item > p:last-child { margin-top: 0.6rem; }
+    @media (max-width: 860px) { .cw-lead, .cw-text, .cw-grid { grid-template-columns: 1fr; } }
   </style>
 <style>.nav-cta{white-space:nowrap;flex:none}.nav-links li:last-child{display:none}@media(max-width:980px){.nav-links{display:none !important}.hamburger{display:flex}}</style>
 </head>
@@ -1120,6 +1131,39 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
           <div class="service-price">Contact for archive access</div>
           <div class="svc-links"><a href="mailto:montyb.photography@gmail.com" class="service-cta">Ask about licensing →</a></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="client-work" class="section section--dark">
+  <div class="container">
+    <span class="label">Client Work</span>
+    <h2 class="section-title">Real businesses. Real neighborhoods.</h2>
+    <p class="section-subtitle">Brand strategy, training, identity, and photography made for people building something in their own community.</p>
+    <div class="cw-lead">
+      <img src="/images/clients/haircut-city-identity.jpg" alt="Haircut City brand page showing four brand voice traits, a gold, navy and white palette, and the line Where Confidence Gets Cut" width="1200" height="640" loading="lazy" />
+      <img src="/images/clients/haircut-city-loyalty.jpg" alt="Haircut City loyalty program with four levels: The Tourist, The Resident, The Commissioner and The Mayor" width="1200" height="640" loading="lazy" />
+    </div>
+    <div class="cw-text">
+      <div><h3 class="cw-name">Haircut City</h3><p class="cw-what">Brand strategy and relaunch plan</p></div>
+      <div class="cw-more"><p>A Brooklyn Center barbershop, reimagined as a community hub. The plan covers brand voice and colors, a service menu, the Keys to the City loyalty program, and a 30-day content calendar.</p></div>
+    </div>
+    <div class="cw-grid">
+      <div class="cw-item">
+        <div class="cw-media"><img src="/images/clients/tlb-training.jpg" alt="Cover of the Field Operations Technician Training deck beside a worker shoveling snow" loading="lazy" style="object-position:0 50%" /></div>
+        <h3 class="cw-name">TLB.Services</h3><p class="cw-what">Training and operations</p>
+        <p>An employee manual, technician training deck, checklists, and service packages for a landscaping and snow removal crew.</p>
+      </div>
+      <div class="cw-item">
+        <div class="cw-media"><img src="/images/clients/lenitas-garden-portrait.jpg" alt="Gardener in a dark apron standing hands on hips among tall green vines" loading="lazy" style="object-position:50% 38%" /><img src="/images/clients/lenitas-garden-poster.jpg" alt="Lenita's Neighborhood Garden poster with fresh vegetables on a wooden table" loading="lazy" style="object-position:50% 0" /></div>
+        <h3 class="cw-name">Lenita’s Neighborhood Garden</h3><p class="cw-what">Identity, portraits, and promotion</p>
+        <p>Portraits, poster design, and planting guides for a neighborhood garden in Ventura Village.</p>
+      </div>
+      <div class="cw-item">
+        <div class="cw-media"><img src="/images/clients/life-changers-logo.jpg" alt="Life Changers logo with hand-drawn lettering inside a gold ring" loading="lazy" style="object-position:50% 56%" /></div>
+        <h3 class="cw-name">Life Changers Ministry</h3><p class="cw-what">Logo and staff handbook</p>
+        <p>A warm, hand-lettered mark and an employee handbook for a ministry that supports women rebuilding their lives.</p>
       </div>
     </div>
   </div>
