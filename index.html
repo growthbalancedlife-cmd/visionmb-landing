@@ -388,6 +388,38 @@
     .services-grid--four { grid-template-columns: repeat(4, 1fr); } .svc-media--tall { aspect-ratio: 1 / 1; }
     @media (max-width: 1000px) { .services-grid--four { grid-template-columns: 1fr 1fr; } } @media (max-width: 600px) { .services-grid--four { grid-template-columns: 1fr; } }
     #coming-soon { scroll-margin-top: 110px; } .svc-chip::before { flex: none; }
+    /* Calm pass: shrinkable sections, 3D dishes, slow logo turn */
+    .brand-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2.5rem; padding: 1rem 1.5rem; border-block: 1px solid var(--border); color: var(--gold); font-family: var(--font-serif); font-size: 1.2rem; }
+    .fold { border-top: 1px solid var(--border); margin-top: 1.5rem; } .fold:last-of-type { border-bottom: 1px solid var(--border); }
+    .fold > summary { position: sticky; top: 76px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 84px; padding: 0.85rem 0; background: var(--black); list-style: none; cursor: pointer; }
+    .section--dark .fold > summary, .vmc .fold > summary { background: var(--dark); }
+    .fold > summary::-webkit-details-marker, .faq-q::-webkit-details-marker { display: none; }
+    .fold-title { display: block; font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 500; line-height: 1.15; } .fold-note { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.98rem; line-height: 1.45; }
+    .fold-word { flex: none; min-width: 5.75rem; padding: 0.55rem 1rem; border: 1px solid var(--muted); border-radius: 99px; font-size: 0.95rem; font-weight: 500; text-align: center; } .fold-word::before { content: 'Open'; } .fold[open] > summary .fold-word::before { content: 'Shrink'; }
+    .fold > summary:hover .fold-word { border-color: var(--gold); color: var(--gold); }
+    .fold > summary:focus-visible, .faq-q:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .fold-in { padding: 0.75rem 0 3rem; } .fold-in > .services-grid { margin-top: 0; } .fold-in > .cw-build { margin-top: 0; }
+    .fold#coming-soon { scroll-margin-top: 80px; } .vmc .vhow { margin-top: 0; } @media (min-width: 56rem) { .vmc .vhow { grid-template-columns: repeat(3, 1fr); } }
+    .faq-item { padding: 0; } .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 72px; margin: 0; padding: 0.75rem 0; list-style: none; cursor: pointer; font-size: 1.35rem; line-height: 1.25; } .faq-q::after { content: '+'; color: var(--gold); font-size: 1.75rem; line-height: 1; } .faq-item[open] .faq-q::after { content: '\2212'; } .faq-a { padding-bottom: 1.75rem; font-size: 1rem; }
+    .coin-wrap { flex: none; perspective: 320px; } .coin { display: grid; transform-style: preserve-3d; animation: coin 16s cubic-bezier(0.45, 0.05, 0.3, 1) 0.8s infinite; } .coin > * { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .coin > * + * { transform: rotateY(180deg); }
+    @keyframes coin { 0% { transform: rotateY(0); } 32%, 100% { transform: rotateY(360deg); } }
+    #drop-kitchen { overflow-x: clip; }
+    .plates { --size: clamp(250px, 66vw, 360px); margin: 1rem 0 3.5rem; }
+    .plates-stage { --rx: 0deg; --ry: 0deg; height: var(--size); perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .plates-turn { position: relative; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.5s ease-out; }
+    .plate { --d: 0; --a: 0; position: absolute; left: 50%; top: 0; width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2); padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--surface); cursor: pointer; transform: translateX(calc(var(--d) * 42%)) translateZ(calc(var(--a) * -170px)) rotateY(calc(var(--d) * -24deg)); transition: transform 0.75s cubic-bezier(0.2, 0.75, 0.2, 1); box-shadow: 0 22px 44px -20px rgba(0,0,0,0.6); }
+    .plate img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } .plate::after { content: ''; position: absolute; inset: 0; background: #14120f; opacity: calc(var(--a) * 0.26); transition: opacity 0.75s; }
+    .plates-bar { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; } .plates-bar p { flex: 1; max-width: 22rem; text-align: center; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.2; }
+    .plates-arrow { flex: none; width: 48px; height: 48px; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--white); font-size: 1.15rem; cursor: pointer; } .plates-arrow:hover { border-color: var(--accent); color: var(--accent); } .plates :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 700px) {
+      .section { padding: 4rem 0; } .brand-section { padding: 4.5rem 0; } .brand-header { margin-bottom: 2.5rem; } .brand-tags { display: none; } .container { padding: 0 1.25rem; } .ecosystem-intro { margin-bottom: 2.5rem; } .hero-stats { margin-top: 2.5rem; }
+      .hero-stats { flex-wrap: nowrap; justify-content: space-between; gap: 1rem; } .stat-label { letter-spacing: 0.03em; }
+      .brand-media { aspect-ratio: 16 / 9; margin-bottom: 1.25rem; } .brand-card .brand-logo { height: 84px; margin-bottom: 0.75rem; } .brand-card { padding-bottom: 1.5rem; } .brand-card br { display: none; } .section-logo, #montyb .section-logo { height: 130px; }
+      .fold > summary { top: 72px; } .services-grid { gap: 1rem; }
+      .service-card, .brand-section--mid .service-card { display: grid; grid-template-columns: 104px 1fr; } .service-card .svc-media, .services-grid--three .svc-media { aspect-ratio: auto; height: 100%; max-height: 190px; } .service-card .svc-media--cover { padding: 0.6rem; align-content: start; } .service-card .svc-media--cover img { height: auto; max-height: 150px; } .svc-body { padding: 1.1rem 1.1rem 1rem; } .svc-body .service-name { font-size: 1.35rem; margin-bottom: 0.5rem; } .svc-body .service-desc { margin-bottom: 0.8rem; }
+      .gallery-grid--short .gallery-item:nth-child(n+7) { display: none; } #portfolio { padding: 3rem 0; } #dispatch { margin-top: 3.5rem !important; padding-top: 3rem !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { .coin { animation: none; } .plate, .plate::after, .plates-turn { transition: none; } }
   </style>
 <style>.nav-cta{white-space:nowrap;flex:none}.nav-links a{display:block;padding:.6rem 0}.footer-links a{display:inline-block;padding:.2rem 0}.brand-card .service-cta{padding:.4rem 0;font-size:.8rem}.nav-inner .nav-links{gap:1rem}.nav-inner .nav-links a{letter-spacing:.06em}.nav-links li:last-child{display:none}@media(max-width:980px){.nav-links{display:none !important}.hamburger{display:flex}}</style>
 </head>
@@ -397,7 +429,7 @@
 
 <nav>
   <div class="container nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="Vision:MB home"><svg class="nav-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg><img class="logo-img nav-wordmark" src="/images/brand/visionmb-wordmark.webp" alt="Vision:MB" width="613" height="126" /></a>
+    <a href="#hero" class="nav-logo" aria-label="Vision:MB home"><span class="coin-wrap"><span class="coin"><svg class="nav-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg><svg class="nav-icon" viewBox="160 235 705 555" aria-hidden="true"><use href="#vmb-icon" /></svg></span></span><img class="logo-img nav-wordmark" src="/images/brand/visionmb-wordmark.webp" alt="Vision:MB" width="613" height="126" /></a>
     <ul class="nav-links">
       <li><a href="#ecosystem">Ecosystem</a></li>
       <li><a href="#connections">Apps</a></li>
@@ -472,12 +504,8 @@
   </div>
 </section>
 
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker-inner">
-    <span>Vision:MB Agency</span><span>·</span><span>D.R.O.P Kitchen</span><span>·</span><span>MontyB Photography</span><span>·</span><span>The Student &amp; The Teacher</span><span>·</span><span>AI Prompt Systems</span><span>·</span><span>Brand Strategy</span><span>·</span><span>Culinary Excellence</span><span>·</span><span>Visual Storytelling</span><span>·</span><span>Guided Workbooks</span><span>·</span><span>Behavioral Design</span><span>·</span><span>Vision Makes Believers</span><span>·</span>
-    <span>Vision:MB Agency</span><span>·</span><span>D.R.O.P Kitchen</span><span>·</span><span>MontyB Photography</span><span>·</span><span>The Student &amp; The Teacher</span><span>·</span><span>AI Prompt Systems</span><span>·</span><span>Brand Strategy</span><span>·</span><span>Culinary Excellence</span><span>·</span><span>Visual Storytelling</span><span>·</span><span>Guided Workbooks</span><span>·</span><span>Behavioral Design</span><span>·</span><span>Vision Makes Believers</span><span>·</span>
-  </div>
-</div>
+<div class="brand-strip" aria-hidden="true"><span>The Student &amp; The Teacher</span><span>D.R.O.P Kitchen</span><span>MontyB Photography</span></div>
+
 
 <section id="ecosystem" class="section section--dark">
   <div class="container">
@@ -557,7 +585,12 @@ body.light .vmc{--soft:#55554f;--line:#a9a9a2}
     <span class="film-text"><span class="film-name">Inner Journey · 1 min 41 sec</span><span class="film-hook">What could three calm minutes change?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>See what’s inside</span></span>
   </button>
 </div>
-<div class="vhow"><h3>Keep one on your phone</h3><div><b>iPhone</b><p>Open the app in Safari. Tap Share, then Add to Home Screen.</p></div><div><b>Android</b><p>Open the app in Chrome. Tap the three dots, then Add to Home screen.</p></div><div><b>Your information stays put</b><p>These apps don’t share what you write with each other.</p></div></div>
+<details class="fold">
+      <summary><span><span class="fold-title">Keep one on your phone</span><span class="fold-note">How to add an app to your home screen.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="vhow"><div><b>iPhone</b><p>Open the app in Safari. Tap Share, then Add to Home Screen.</p></div><div><b>Android</b><p>Open the app in Chrome. Tap the three dots, then Add to Home screen.</p></div><div><b>Your information stays put</b><p>These apps don’t share what you write with each other.</p></div></div>
+      </div>
+    </details>
 <p class="vend">All united, we can’t be divided.</p>
 </div>
 <script>
@@ -580,10 +613,10 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       </div>
       <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" target="_blank" rel="noopener" class="btn btn-outline" style="margin-bottom:1rem;">Visit Brand Page →</a>
     </div>
-    <span class="label" data-reveal="fade-up">Services Offered</span>
-    <h3 class="svc-group">Workbooks &amp; digital tools</h3>
-    <p class="svc-group-note">Buy once and download right away.</p>
-    <div class="services-grid" data-stagger>
+    <details class="fold" open>
+      <summary><span><span class="fold-title">Workbooks &amp; digital tools</span><span class="fold-note">Buy once and download right away.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="services-grid" data-stagger>
       <div class="service-card">
         <div class="svc-media svc-media--cover"><img src="/images/services/boundary-blueprint-cover.jpg" alt="Cover of The Boundary Blueprint workbook" loading="lazy" /></div>
         <div class="svc-body">
@@ -615,9 +648,12 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
     </div>
-    <h3 class="svc-group" id="coming-soon">Coming soon</h3>
-    <p class="svc-group-note">Four new titles on the way. Join the list and you’ll hear first.</p>
-    <div class="services-grid services-grid--four" data-stagger>
+      </div>
+    </details>
+    <details class="fold" id="coming-soon">
+      <summary><span><span class="fold-title">Coming soon</span><span class="fold-note">Four new titles on the way. Join the list and you’ll hear first.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="services-grid services-grid--four" data-stagger>
       <div class="service-card">
         <div class="svc-media svc-media--cover svc-media--tall"><img src="/images/services/polymaths-master-cover.jpg" alt="Cover of Polymaths Who Refused to Become Smaller, with a great tree growing books, stars and instruments" loading="lazy" /></div>
         <div class="svc-body">
@@ -659,9 +695,12 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
     </div>
-    <h3 class="svc-group">Work with me</h3>
-    <p class="svc-group-note">New here? The audit is the best first step.</p>
-    <div class="services-grid services-grid--three" data-stagger>
+      </div>
+    </details>
+    <details class="fold" open>
+      <summary><span><span class="fold-title">Work with me</span><span class="fold-note">New here? The audit is the best first step.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="services-grid services-grid--three" data-stagger>
       <div class="service-card" id="audit">
         <div class="svc-media"><img src="/images/montyb/montyb-atrium.jpg" alt="Looking up through the steel and glass frame of a tall downtown atrium" loading="lazy" style="object-position:50% 40%" /></div>
         <div class="svc-body">
@@ -693,15 +732,15 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
     </div>
+      </div>
+    </details>
 
     <!-- ENFJ Featured -->
-    <div style="margin-top:5rem;">
-      <div class="featured-banner" data-reveal="fade-up"><div class="dot"></div><span>Featured Collection — Now Live on Gumroad</span></div>
-      <div class="brand-header">
-        <h3 class="brand-headline" style="font-size:clamp(1.8rem,3.5vw,2.8rem);" data-reveal="fade-up">The ENFJ Voice System</h3>
-        <p class="section-subtitle" data-reveal="fade-up">Three tools for the ENFJ communicator, the visionary who leads with empathy and inspires through language. Buy one, or save with the bundle.</p>
-      </div>
-      <img class="enfj-banner" src="/images/services/enfj-banner.jpg" alt="ENFJ Inspirational Leader AI prompt pack, compatible with Claude, ChatGPT and Gemini" loading="lazy" />
+    <details class="fold">
+      <summary><span><span class="fold-title">The ENFJ Voice System</span><span class="fold-note">Three AI prompt tools, live on Gumroad now.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div>
+      <p class="section-subtitle" style="margin-bottom:1.5rem;">Three tools for the ENFJ communicator, the visionary who leads with empathy and inspires through language. Buy one, or save with the bundle.</p><img class="enfj-banner" src="/images/services/enfj-banner.jpg" alt="ENFJ Inspirational Leader AI prompt pack, compatible with Claude, ChatGPT and Gemini" loading="lazy" />
       <div class="products-grid" data-stagger>
         <div class="product-card">
           <div class="product-num">01</div>
@@ -730,6 +769,8 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       </div>
       <p class="enfj-save">Want all three? <a href="https://learnerguide.gumroad.com/l/enfjleadershipbundle" target="_blank" rel="noopener">Get the ENFJ Leadership Bundle for $57</a> and save $44.</p>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -748,8 +789,14 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       </div>
       <a href="https://drop-kitchen-storefront.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline" style="margin-bottom:1rem;">Visit Brand Page →</a>
     </div>
-    <span class="label" data-reveal="fade-up">Services &amp; Offerings</span>
-    <div class="services-grid" data-stagger>
+    <div class="plates" role="group" aria-label="Dishes cooked and photographed by Chef Monty">
+      <div class="plates-stage"><div class="plates-turn"><button type="button" class="plate" data-name="Orange Chicken &amp; Fried Rice" data-alt="Orange chicken over fried rice in a white bowl"><img src="/images/montyb/drop-orange-chicken.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="Lasagna" data-alt="Lasagna topped with browned cheese and parsley"><img src="/images/montyb/drop-lasagna.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="A Good Burger" data-alt="Cheeseburger with melted cheese on a toasted bun"><img src="/images/montyb/drop-burger.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="Banana Chocolate Chip Muffin" data-alt="Banana chocolate chip muffin on a dark stand"><img src="/images/montyb/drop-muffin.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="Pound Cake &amp; Raspberries" data-alt="Glazed pound cake muffins with raspberries and vanilla ice cream"><img src="/images/montyb/drop-pound-cake.jpg" alt="" loading="lazy" draggable="false" /></button></div></div>
+      <div class="plates-bar"><button type="button" class="plates-arrow" data-by="-1" aria-label="Previous dish">←</button><p aria-live="polite">Orange Chicken &amp; Fried Rice</p><button type="button" class="plates-arrow" data-by="1" aria-label="Next dish">→</button></div>
+    </div>
+    <details class="fold" open data-phone="closed">
+      <summary><span><span class="fold-title">Dining, catering &amp; pantry</span><span class="fold-note">Six ways to eat with us.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="services-grid" data-stagger>
       <div class="service-card">
         <div class="svc-media"><img src="/images/montyb/drop-ribs.jpg" alt="Honey, soy and ginger glazed ribs with sesame seeds and scallions" loading="lazy" style="object-position:50% 55%" /></div>
         <div class="svc-body">
@@ -811,6 +858,8 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -831,8 +880,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
 
     <div id="portfolio">
     <div data-reveal="fade-up" style="margin-top:4rem; margin-bottom:0.5rem;">
-      <span class="label">Portfolio</span>
-      <h3 class="brand-headline" style="font-size:clamp(1.8rem,3.5vw,2.5rem);" data-reveal="fade-up">Selected Work</h3>
+            <h3 class="brand-headline" style="font-size:clamp(1.8rem,3.5vw,2.5rem);" data-reveal="fade-up">Selected Work</h3>
       <p class="section-subtitle" data-reveal="fade-up">A cross-section of work spanning portraiture, food, street, lifestyle, and editorial. Select an image to view details and narrative context.</p>
     </div>
     <div class="gallery-filters" data-reveal="fade-up">
@@ -1185,8 +1233,10 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       </div>
     </div>
 
-    <span class="label" data-reveal="fade-up" style="margin-top: 5rem;">Photography Services</span>
-    <div class="services-grid" data-stagger>
+    <details class="fold" open data-phone="closed">
+      <summary><span><span class="fold-title">Photography services</span><span class="fold-note">Portraits, food, weddings, events and licensing.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="services-grid" data-stagger>
       <div class="service-card">
         <div class="svc-media"><img src="/images/montyb/montyb-band.jpg" alt="Four band members around a diner table below the words Pretty Ugly" loading="lazy" style="object-position:50% 50%" /></div>
         <div class="svc-body">
@@ -1248,6 +1298,8 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1264,7 +1316,10 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <div><h3 class="cw-name">Haircut City</h3><p class="cw-what">Brand strategy and relaunch plan</p></div>
       <div class="cw-more"><p>A Brooklyn Center barbershop, reimagined as a community hub. The plan covers brand voice and colors, a service menu, the Keys to the City loyalty program, and a 30-day content calendar.</p></div>
     </div>
-    <div class="cw-build">
+    <details class="fold">
+      <summary><span><span class="fold-title">More client work</span><span class="fold-note">Botanica, TLB.Services, Lenita’s Neighborhood Garden and Life Changers Ministry.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+<div class="cw-build">
       <img src="/images/clients/botanica-home.jpg" alt="Botanica home page in cream and green with the headline From Root to Remedy" width="1360" height="736" loading="lazy" />
       <div>
         <h3 class="cw-name">Botanica</h3><p class="cw-what">Brand identity and web app</p>
@@ -1289,6 +1344,8 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         <p>A warm, hand-lettered mark and an employee handbook for a ministry that supports women rebuilding their lives.</p>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1368,22 +1425,10 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <h2 class="section-title">Frequently Asked Questions</h2>
     </div>
     <div class="faq-list" data-stagger>
-      <div class="faq-item">
-        <h4 class="faq-q">Do the three brands operate independently or together?</h4>
-        <p class="faq-a">Both. While you can hire D.R.O.P Kitchen purely for a private dinner or MontyB purely for a portrait, they are designed to integrate. For example, a restaurant client might use The Student & The Teacher for brand strategy, D.R.O.P Kitchen for menu consulting, and MontyB for food photography. It is one unified architecture.</p>
-      </div>
-      <div class="faq-item">
-        <h4 class="faq-q">Are the digital products suitable for absolute beginners?</h4>
-        <p class="faq-a">Yes. The Student & The Teacher designs systems (like the ENFJ prompt packs or The Boundary Blueprint) specifically to reduce the learning curve. They bridge the gap between complex behavioral science and practical, everyday application.</p>
-      </div>
-      <div class="faq-item">
-        <h4 class="faq-q">Does MontyB Photography travel outside of Minneapolis?</h4>
-        <p class="faq-a">Yes. While based in the Twin Cities, MontyB is available for national and international travel for editorial, lifestyle, and documentary assignments. Travel fees are factored into custom quotes.</p>
-      </div>
-      <div class="faq-item">
-        <h4 class="faq-q">How do I book a private chef experience?</h4>
-        <p class="faq-a">Start with the <a href="/evaluation/?track=dining&amp;source=homepage" style="color: var(--gold);">Client Evaluation</a> and choose Private Dining. Detail your desired date, guest count, and any known dietary preferences. We will respond with availability and a baseline menu proposal.</p>
-      </div>
+      <details class="faq-item"><summary class="faq-q">Do the three brands operate independently or together?</summary><p class="faq-a">Both. While you can hire D.R.O.P Kitchen purely for a private dinner or MontyB purely for a portrait, they are designed to integrate. For example, a restaurant client might use The Student & The Teacher for brand strategy, D.R.O.P Kitchen for menu consulting, and MontyB for food photography. It is one unified architecture.</p></details>
+      <details class="faq-item"><summary class="faq-q">Are the digital products suitable for absolute beginners?</summary><p class="faq-a">Yes. The Student & The Teacher designs systems (like the ENFJ prompt packs or The Boundary Blueprint) specifically to reduce the learning curve. They bridge the gap between complex behavioral science and practical, everyday application.</p></details>
+      <details class="faq-item"><summary class="faq-q">Does MontyB Photography travel outside of Minneapolis?</summary><p class="faq-a">Yes. While based in the Twin Cities, MontyB is available for national and international travel for editorial, lifestyle, and documentary assignments. Travel fees are factored into custom quotes.</p></details>
+      <details class="faq-item"><summary class="faq-q">How do I book a private chef experience?</summary><p class="faq-a">Start with the <a href="/evaluation/?track=dining&amp;source=homepage" style="color: var(--gold);">Client Evaluation</a> and choose Private Dining. Detail your desired date, guest count, and any known dietary preferences. We will respond with availability and a baseline menu proposal.</p></details>
     </div>
   </div>
 </section>
@@ -1528,7 +1573,7 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     const galleryItems = document.querySelectorAll('.gallery-item');
     const galleryMore = document.getElementById('galleryMore');
     const showAllPhotos = () => { document.getElementById('galleryGrid').classList.remove('gallery-grid--short'); galleryMore.parentElement.remove(); };
-    galleryMore.addEventListener('click', () => { showAllPhotos(); galleryItems[16].focus(); });
+    galleryMore.addEventListener('click', () => { const next = [...galleryItems].find((i) => !i.offsetParent); showAllPhotos(); next && next.focus(); });
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1667,6 +1712,30 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
     $('playerClose').addEventListener('click', () => box.close());
   })();
+</script>
+<script>
+    // Shrinkable sections: fold the long ones on phones, open one when a link points inside it
+    (() => {
+      const phone = matchMedia('(max-width: 700px)').matches;
+      if (phone) document.querySelectorAll('.fold[data-phone]').forEach((f) => { f.open = false; });
+      const reach = () => { let t; try { t = document.querySelector(location.hash || '#none'); } catch { return; } const f = t && t.closest('.fold'); if (f && !f.open) { f.open = true; t.scrollIntoView(); } };
+      addEventListener('hashchange', reach); reach();
+      document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) reach(); });
+      // Shrinking from the bar while deep in a section: bring its title back into view
+      document.querySelectorAll('.fold').forEach((f) => f.addEventListener('toggle', () => { if (!f.open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'center' }); }));
+    })();
+    // Dishes in 3D
+    document.querySelectorAll('.plates').forEach((box) => {
+      const plates = [...box.querySelectorAll('.plate')], n = plates.length, stage = box.querySelector('.plates-stage'), name = box.querySelector('p');
+      const still = matchMedia('(prefers-reduced-motion: reduce)'); let on = 0, x = null, swiped = false;
+      const set = (i) => { on = (i + n) % n; plates.forEach((p, k) => { let d = (k - on + n) % n; if (d > n / 2) d -= n; p.style.setProperty('--d', d); p.style.setProperty('--a', Math.abs(d)); p.style.zIndex = 9 - Math.abs(d); p.tabIndex = d ? 0 : -1; p.setAttribute('aria-label', d ? 'Show ' + p.dataset.name : p.dataset.alt); }); name.textContent = plates[on].dataset.name; };
+      box.addEventListener('click', (e) => { const a = e.target.closest('[data-by]'), p = e.target.closest('.plate'); if (a) set(on + +a.dataset.by); else if (p && !swiped) set(plates.indexOf(p)); });
+      stage.addEventListener('pointerdown', (e) => { x = e.clientX; swiped = false; });
+      stage.addEventListener('pointerup', (e) => { if (x === null) return; const dx = e.clientX - x; x = null; if (Math.abs(dx) > 36) { swiped = true; set(on + (dx < 0 ? 1 : -1)); } });
+      stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || still.matches) return; const r = stage.getBoundingClientRect(); stage.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 8 + 'deg'); stage.style.setProperty('--rx', ((e.clientY - r.top) / r.height - 0.5) * -5 + 'deg'); });
+      stage.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
+      set(0);
+    });
 </script>
 <script defer src="https://drop-kitchen-storefront.vercel.app/pulse.js" data-site="visionmb"></script>
 </body>

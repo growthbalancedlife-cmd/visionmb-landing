@@ -143,13 +143,15 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 .film{aspect-ratio:16/8}.film-hook{font-size:clamp(2.1rem,4.6vw,3.8rem);max-width:14ch}.film-text{padding:clamp(20px,4vw,48px)}
 .player div{padding:10px 12px 10px 20px;align-items:center}.player h2{margin:0}.player video{max-height:none}
 @media(max-width:560px){.film{aspect-ratio:4/5}}
+
+.coin-wrap{flex:none;perspective:320px}.coin{display:grid;transform-style:preserve-3d;animation:coin 16s cubic-bezier(.45,.05,.3,1) .8s infinite}.coin>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}.coin>*+*{transform:rotateY(180deg)}@keyframes coin{0%{transform:rotateY(0)}32%,100%{transform:rotateY(360deg)}}@media(prefers-reduced-motion:reduce){.coin{animation:none}}
 </style>
 </head>
 <body>
 <div class="top"><span>Part of the Vision:MB ecosystem. Vision Makes Believers.</span>
   <div><a href="https://visionmb612.com">Vision:MB</a><a href="https://drop-kitchen-storefront.vercel.app/">The D.R.O.P Kitchen</a><a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/">The Student &amp; The Teacher</a></div></div>
 <header>
-  <a class="brand" href="#top" id="top"><img src="img/montyb-logo.webp" alt="" width="58" height="58">MontyB. Photography</a>
+  <a class="brand" href="#top" id="top"><span class="coin-wrap"><span class="coin"><img src="img/montyb-logo.webp" alt="" width="58" height="58"><img src="img/montyb-logo.webp" alt="" width="58" height="58"></span></span>MontyB. Photography</a>
   <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><a href="#philosophy">Philosophy</a><a href="#portfolio">Portfolio</a><a href="#minneapolis-stories">Minneapolis Stories</a><a href="#commissions">Commissions</a><a class="btn solid" href="#inquire">Commission a story</a></nav>
 </header>
