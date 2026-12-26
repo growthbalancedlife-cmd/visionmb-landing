@@ -4,18 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MontyB. Photography</title>
-<meta name="claude:search" content="Landing page for MontyB. Photography in Minneapolis. Visitors look through a seven-section photo portfolio, read about Minneapolis Stories, compare four commission types with starting prices, and send an inquiry. Warm cream pages with charcoal, umber and gold, serif headlines and large photographs.">
+<meta name="claude:search" content="Landing page for MontyB. Photography in Minneapolis. Visitors look through a five-section photo portfolio plus a wedding, prom and family gallery, read about Minneapolis Stories, compare four commission types with starting prices, and send an inquiry. Warm cream pages with charcoal, umber and gold, serif headlines and large photographs.">
 <meta name="description" content="Portraits, documentary work and brand photography in Minneapolis by Monty Blaylark. Priceless moments. Timeless stories.">
 <link rel="canonical" href="https://visionmb612.com/photography/">
 <meta property="og:image" content="https://visionmb612.com/photography/img/montyb-possibilities.jpg">
 <meta property="og:title" content="MontyB. Photography">
 <meta property="og:description" content="Priceless moments. Timeless stories. Portraits, documentary work and brand photography in Minneapolis.">
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="MontyB Photo">
+<meta name="theme-color" content="#2E3336">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#F7F5F2;--cream:#F4EEE3;--clay:#D9C9B8;--umber:#4A3F35;--ink:#1F1B18;--stone:#5F574F;--gold:#C9962B;--goldtext:#815B0E;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+:root{color-scheme:light;--paper:#F7F5F2;--cream:#F4EEE3;--clay:#D9C9B8;--umber:#4A3F35;--ink:#1F1B18;--stone:#5F574F;--gold:#C9962B;--slate:#2E3336;--terra:#A2553A;--terralight:#E0A48A;--goldtext:#815B0E;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
@@ -24,21 +29,21 @@ h1{font-size:clamp(2.5rem,4.7vw,4.1rem)}h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
 p{text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(56px,7vw,96px) max(5vw,18px)}
-.cream{background:var(--cream)}.dark{background:var(--ink);color:var(--paper)}
+.cream{background:var(--cream)}.dark{background:var(--slate);color:var(--paper)}
 .soft{color:var(--stone)}.dark .soft{color:#CFC5BA}
 .lead{font-size:1.12rem;max-width:60ch}
-.kick{color:var(--goldtext);font-weight:600;margin-bottom:12px}.dark .kick{color:#E3B65A}
+.kick{color:var(--terra);font-weight:600;margin-bottom:12px}.dark .kick{color:#E3B65A}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border:1px solid var(--umber);border-radius:2px;font:500 1rem var(--sans);text-decoration:none;cursor:pointer;background:none;color:var(--ink);transition:background .2s,color .2s}
 .btn:hover{background:var(--umber);color:var(--paper)}
-.btn.solid{background:var(--umber);color:var(--paper)}.btn.solid:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.solid{background:var(--terra);border-color:var(--terra);color:var(--paper)}.btn.solid:hover{background:var(--slate);border-color:var(--slate);color:var(--paper)}
 .dark .btn,dialog .btn{border-color:#CFC5BA;color:var(--paper)}.dark .btn:hover,dialog .btn:hover{background:var(--paper);color:var(--ink)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-.top{background:var(--ink);color:#E9E1D7;font-size:.88rem;padding:4px max(5vw,18px);display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center}
+.top{background:var(--slate);color:#E9E1D7;font-size:.88rem;padding:4px max(5vw,18px);display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center}
 .top div{display:flex;flex-wrap:wrap;gap:0 20px}.top a{padding:7px 0;text-decoration:none}.top a:hover{text-decoration:underline}
 header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--clay);padding:8px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 1.5rem/1 var(--serif)}
-.brand img{width:58px;height:58px;background:var(--ink);border-radius:50%;padding:3px}
+.brand img{width:58px;height:58px;background:var(--slate);border-radius:50%;padding:3px}
 nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;font-size:.97rem}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}nav .btn{min-height:44px;padding:8px 20px}
 #menu{display:none}
 
@@ -47,7 +52,7 @@ nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;font-siz
 .hero h1{margin-bottom:22px}.hero .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .hero figure{background:#000;position:relative;display:flex;justify-content:center;overflow:hidden}
 .hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;position:absolute;inset:0}
-.hero figcaption{position:absolute;left:0;bottom:0;background:var(--ink);padding:9px 16px;color:#EFE7DC;font-size:.92rem}
+.hero figcaption{position:absolute;left:0;bottom:0;background:var(--slate);padding:9px 16px;color:#EFE7DC;font-size:.92rem}
 
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
 .two p+p{margin-top:18px}
@@ -77,7 +82,7 @@ dialog h3{margin-bottom:4px}dialog p{color:#CFC5BA;font-size:1rem}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .story h2{margin-bottom:18px}.story p+p{margin-top:16px}.story .btn{margin-top:28px}
 .trio{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.trio img{width:100%;height:100%;object-fit:cover}.trio img:first-child{grid-row:span 2;aspect-ratio:3/4}.trio img+img{aspect-ratio:1}.trio .wide{grid-column:1/-1;aspect-ratio:1096/410!important}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(36px,5vw,60px);padding-top:32px;border-top:1px solid #4d443b}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(36px,5vw,60px);padding-top:32px;border-top:1px solid var(--clay)}
 .four h3{font-size:1.4rem;margin-bottom:8px}.four p{font-size:1rem}
 
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:38px}
@@ -85,12 +90,12 @@ dialog h3{margin-bottom:4px}dialog p{color:#CFC5BA;font-size:1rem}
 .tier>img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .tier>div{padding:26px 24px 28px;display:flex;flex-direction:column;flex:1}
 .tier .kick{margin-bottom:6px;font-size:1rem}.tier h3{margin-bottom:12px}.tier p{color:var(--stone)}
-.tier ul{padding:18px 0 0 18px;margin:18px 0;border-top:1px solid var(--clay)}.tier li{margin-bottom:8px;padding-left:4px}.tier li::marker{color:var(--gold)}
+.tier ul{padding:18px 0 0 18px;margin:18px 0;border-top:1px solid var(--clay)}.tier li{margin-bottom:8px;padding-left:4px}.tier li::marker{color:var(--terra)}
 .price{margin-top:auto;padding-bottom:20px;color:var(--umber)!important}.price strong{display:block;font:600 1.45rem/1.2 var(--serif);color:var(--ink)}
 
 .eco{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
 .eco a,.eco div{text-decoration:none;display:block}
-.eco span{height:190px;background:var(--ink);display:grid;place-items:center;padding:20px;margin-bottom:16px}
+.eco span{height:190px;background:var(--slate);display:grid;place-items:center;padding:20px;margin-bottom:16px}
 .eco img{max-height:150px;max-width:86%;object-fit:contain}
 .eco h3{font-size:1.45rem;margin-bottom:6px}.eco a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .eco p{color:var(--stone);font-size:1rem}
@@ -110,6 +115,11 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 @media(max-width:600px){.tier{display:flex}.tier>img{height:auto;aspect-ratio:4/3}.brand{font-size:1.25rem}.brand img{width:48px;height:48px}}
 @media(max-width:480px){.four{grid-template-columns:1fr;gap:22px}.eco{gap:16px}.eco span{height:150px}.eco img{max-height:115px}.eco p{font-size:.95rem}.hero .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#portfolio .tabs button{color:var(--paper);border-color:#7D8488}#portfolio .tabs button:hover{border-color:var(--paper)}
+#portfolio .tabs [aria-pressed=true]{background:var(--terra);border-color:var(--terra)}
+#portfolio .set{border-color:#51585C}#portfolio .set .about p,#portfolio .credit{color:#CFC5BA}#portfolio .set small{color:#E3B65A}#portfolio .kick{color:var(--terralight);margin-bottom:6px}
+.pics{grid-auto-flow:dense}
+.eco .role{color:var(--terra);font-weight:600;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -142,14 +152,14 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
   </div>
 </div></section>
 
-<section class="band" id="portfolio"><div class="wrap">
-  <h2>The seven-section portfolio</h2>
-  <p class="lead soft" style="margin-top:14px">Organized around human narrative rather than rigid industry categories, bridging signature portraiture, photojournalism, brand identity, and long-term documentary series.</p>
+<section class="band dark" id="portfolio"><div class="wrap">
+  <h2>The portfolio</h2>
+  <p class="lead soft" style="margin-top:14px">Five sections, organized around people and their stories: signature work, portraits, documentary, brand identity, and long-term projects.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Choose a section"></div>
   <div id="sets"></div>
 </div></section>
 
-<section class="band dark" id="minneapolis-stories"><div class="wrap">
+<section class="band cream" id="minneapolis-stories"><div class="wrap">
   <div class="story">
     <div>
       <p class="kick">Ongoing documentary initiative</p>
@@ -194,10 +204,10 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 <section class="band cream"><div class="wrap">
   <h2>One vision. Four expressions.</h2>
   <div class="eco">
-    <a href="https://visionmb612.com"><span><img src="img/visionmb-logo.webp" alt="Vision:MB logo" loading="lazy"></span><h3>Vision:MB</h3><p>Brand strategy, creative systems, and digital architecture helping people see possibility and build legacy.</p></a>
-    <div><span><img src="img/montyb-logo.webp" alt="MontyB. Photography logo" loading="lazy"></span><h3>MontyB. Photography</h3><p>Portraiture, documentary projects, and visual narratives preserving the moments that shape who we become.</p></div>
-    <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/"><span><img src="img/student-teacher-logo.webp" alt="The Student &amp; The Teacher logo" loading="lazy"></span><h3>The Student &amp; The Teacher</h3><p>Workbooks, reflective practice, and visual storytelling curricula rooted in lifelong learning.</p></a>
-    <a href="https://drop-kitchen-storefront.vercel.app/"><span><img src="img/drop-kitchen-logo.webp" alt="The D.R.O.P Kitchen logo" loading="lazy"></span><h3>The D.R.O.P Kitchen</h3><p>Diverse Recipes, Outstanding Palate. Celebrating culture, food, and human connection around the table.</p></a>
+    <a href="https://visionmb612.com"><span><img src="img/visionmb-logo.webp" alt="Vision:MB logo" loading="lazy"></span><h3>Vision:MB</h3><p class="role">The Philosophy</p><p>The home for creative philosophy, thought leadership, brand identity, and community dialogue.</p></a>
+    <div><span><img src="img/montyb-logo.webp" alt="MontyB. Photography logo" loading="lazy"></span><h3>MontyB. Photography</h3><p class="role">The Visual Anchor</p><p>Documenting the stories, identities, and transformations that shape people’s lives.</p></div>
+    <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/"><span><img src="img/student-teacher-logo.webp" alt="The Student &amp; The Teacher logo" loading="lazy"></span><h3>The Student &amp; The Teacher</h3><p class="role">The Application</p><p>Learning, somatic growth, curriculum, workshops, and reflection tools.</p></a>
+    <a href="https://drop-kitchen-storefront.vercel.app/"><span><img src="img/drop-kitchen-logo.webp" alt="The D.R.O.P Kitchen logo" loading="lazy"></span><h3>The D.R.O.P Kitchen</h3><p class="role">The Community Element</p><p>Food as culture, community, and the place where people gather.</p></a>
   </div>
 </div></section>
 
@@ -229,33 +239,22 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 // To add a photo: put the file in the img folder and add a line to one of these sections.
 // [file, title, caption, description for screen readers, left-right focus, "wide", "whole" or "loop"]
 const SETS=[
- ['Signature Work','The clearest expression of the MontyB. visual voice, selected across genres for emotional weight, Warm Minimalism framing, and lasting resonance.','Identity, stillness, legacy',[
+ ['Signature Work','The clearest expression of the MontyB. visual voice, chosen across genres for feeling, stillness, and staying power.','Identity, stillness, legacy',[
   ['montyb-umbrella','The Umbrella','A quiet figure on a downtown sidewalk.','Black and white photo of a person holding a patterned umbrella on a sidewalk'],
   ['montyb-dock-figure','End of the Dock','One person, open water, and a wide sky.','Black and white photo of a person sitting at the end of a lake dock'],
   ['montyb-sailboats','Fog on the Water','Sailboats at anchor, with the shoreline lost in fog.','Sailboats at anchor on a foggy lake'],
   ['montyb-silhouette','Sunset Wade','Two silhouettes in the lake as the light goes pink.','Two people wading in a lake, silhouetted against a pink sunset'],
   ['montyb-golden','Golden Moments','Two people, one bench, and the last light on the lake.','Two people on a bench watching the sun set over a lake','50%','wide'],
   ['montyb-skylight','Searching for Different Views','Looking up at downtown through a skylight.','Black and white view of tall buildings through a skylight'],
-  ['montyb-atrium','Downtown Gold','Glass, steel, and late light.','Tall glass atrium downtown glowing gold and blue'],
   ['montyb-swing','In the Swing of Things','A beach swing and hammock on Lake Superior.','Wooden swing on a sandy Lake Superior beach at sunset','50%','wide'],
   ['montyb-hiawatha','Right Place, Right Time','Lake Hiawatha in the morning fog.','Foggy lake at dawn with a small boat, a dock and a heron','50%','wide'],
-  ['montyb-reeds','Moments Between','Stillness between the commotion of life.','Sunset over a lake seen through tall reeds','55%'],
-  ['montyb-leaf','Rainy Days','Raindrops on a fallen leaf.','Pink maple leaf covered in raindrops on wet pebbles'],
-  ['montyb-early','Early Mornings','A quiet path along the lake, in the fog.','Bare tree beside a path on a foggy lakeshore','32%'],
-  ['montyb-frozen-lake','Moments of Peace','Sunset over a frozen lake.','Sunset over a frozen lake with snow on the shore','0%'],
-  ['montyb-butterfly-yellow','Spring Is Here','A quick stop for nectar.','Yellow butterfly on a red and orange flower against a blue background','30%'],
   ['montyb-butterfly-orange','Spring Is Here II','Thought he’d share another one.','Orange and black butterfly on an orange flower','55%'],
   ['montyb-friends','Sunsets with Friends','Bikes, a bench, and the lake.','Three friends on a picnic table with their bikes, watching the sun set over a lake','50%','wide'],
-  ['montyb-truth','Truth','Life is all about what you focus on.','Letter tiles spelling the word truth on a rack, with other words scattered behind','50%'],
-  ['montyb-fountain','Green Days','Something beautiful to find, every day.','Stone fountain overgrown with green vines'],
-  ['montyb-driftwood','Needed This View','A sunset you can’t duplicate.','Driftwood frame on a lakeshore at sunset','18%'],
   ['montyb-path','Lighting the Path','Through this concrete jungle.','Black and white view down a covered downtown sidewalk with strips of light'],
   ['montyb-discipline','Discipline','For the days no one rides with you.','Lone rower on a still lake under heavy clouds'],
-  ['montyb-dock','Morning Pier','Worn boards leading out to still water.','Wooden pier leading out over a calm lake'],
-  ['montyb-dock-sunset','Take In the Moments','Sunset over the sailboats and the dock.','Dock and sailboats on a lake under a pink and orange sunset','37%','wide'],
   ['montyb-rowers','Taking In Moments','Rowers and ducks sharing an early morning.','Rowers and ducks on a lake at sunrise','100%','wide'],
-  ['montyb-lake','Lake Nokomis Gold','A quiet swim in golden light.','Person standing in a golden lake beside bare trees','30%','wide']]],
- ['Portraits','Intimate, sculptural portraiture using directional light and negative fill to honor character, vulnerability, and pivotal life transitions.','Character, emotion, connection',[
+  ['montyb-lake','Lake Nokomis Gold','A quiet swim in golden light.','Person standing in a golden lake beside bare trees','30%','wide']],'',''],
+ ['Portraits','Character, emotion, and connection. Directional light and deep shadow, used to honor the person and the season of life they’re in.','Character, emotion, connection',[
   ['montyb-life','Life in Moments','Monty’s mom, at the foot of the escalator.','Black and white portrait of Monty’s mom in glasses, a scarf and a leather coat beside an escalator'],
   ['montyb-mom','The Reason I’m on This Earth','Monty’s mom, in his own words.','Portrait of Monty’s mom in glasses and a thick knit scarf against a blue background','50%','wide'],
   ['montyb-wisdom','Wisdom Comes with Age','Monty’s mom, in a downtown hallway.','Warm-toned portrait of Monty’s mom in a leather coat and scarf in a long hallway','62%'],
@@ -266,44 +265,14 @@ const SETS=[
   ['montyb-pointing','Hey, You','He picked you.','Smiling little boy in a teal striped shirt pointing at the camera'],
   ['montyb-not-alone','You Are Not Alone','A self-portrait for everyone who has struggled to be heard.','Self-portrait of Monty with his eyes closed and a cloth over his mouth that reads PTSD','50%','wide'],
   ['montyb-late-walk','City Life, Late Nights','A quiet stretch of sidewalk.','Man in a white shirt sitting on a sidewalk against a textured wall at night','50%','wide'],
-  ['montyb-red-jacket','Cool Vibes','Direct, unposed, and sure of himself.','Portrait of a man in a red jacket and a backwards white cap'],
-  ['montyb-upside','Upside Down','A face, seen from the other side.','Black and white upside-down close-up of a face'],
   ['montyb-splash','Soak Up Every Moment','Carefree in the summer spray.','Little girl in a red top standing in fountain spray'],
-  ['montyb-serious','Serious Business','No smiles today.','Two serious children standing together on a brick path'],
   ['montyb-lookout','The Lookout','Good company, great view.','Man in a backwards cap in profile, looking out of a large window','50%','wide'],
-  ['montyb-hood','Against the Brick','A quiet moment on a brick wall.','Man in a white hooded jacket leaning on a brick wall'],
   ['montyb-hat','Under the Brim','A hat brim casts the eyes into shadow.','Portrait of a woman in a dark hat, her eyes hidden in shadow'],
-  ['montyb-moments','Living in Moments','Two characters, downtown Minneapolis.','Woman beside a man in a top hat, skull mask and blue patterned jacket'],
-  ['montyb-road','Middle of the Road','Standing still where everything else moves.','Man in a white cap and shirt standing in an empty road'],
   ['montyb-looking','Looking at the World','Monty’s mom, from a different view.','Monty’s mom in glasses and a red scarf in profile against a blue window','50%','wide'],
   ['montyb-focus','Focus Your Mind','Self-portrait: the longest relationship is the one with yourself.','Black and white close-up of a man with his eyes closed and fingers at his temples'],
   ['montyb-parka','Minnesota Living','Self-portrait in the snow.','Black and white portrait of a man in a fur-lined hood as snow falls','50%','loop'],
-  ['montyb-fence','Golden Hour Glam','City backdrop, soft light.','Portrait of a woman in gold eye makeup and a beaded collar by a chain-link fence','50%','wide'],
-  ['montyb-working','Live Out Your Passions','Monty at work, camera in hand.','Monty sitting on a picnic table in the park with his camera','37%'],
-  ['montyb-mask','Behind the Mask','When the mask breaks, what is left to show?','Close-up of a torn white mask on a black background','62%']]],
- ['Weddings, Prom & Family','Wedding days, prom nights, first kisses, and the people who show up for each other, held onto for good.','Love, laughter, family',[
-  ['montyb-kiss','Priceless','Two amazing people on their special day.','Bride and groom kissing under tall trees, her veil sweeping across the grass','50%','wide'],
-  ['montyb-fathers-love','A Father’s Love','The kind of moment that makes Monty love this work.','A father with his arms around his daughters, facing the lit-up Minneapolis riverfront at dusk','50%','wide'],
-  ['montyb-toss','Celebrate Life','Bouquets in the air.','Bride and bridesmaids in royal blue tossing their bouquets','50%','wide'],
-  ['montyb-stillwater','Amazing Moments','Amazing people, too. Stillwater, Minnesota.','Bride and groom kissing while the wedding party poses behind them','50%','wide'],
-  ['montyb-forever','Then, Now, and Forever','Real, and just flat out good people. Stillwater, Minnesota.','Bride and groom embracing below the words Then, Now, and Forever','50%','whole'],
-  ['montyb-prom','Leave with a Smile','Prom day, by the car.','Prom couple smiling beside a blue car'],
-  ['montyb-dreamer','Young Dreamer','Monty’s son.','Black and white silhouette of Monty’s son in profile by a window','50%','wide'],
-  ['montyb-united','United','Two hands, one grip.','Sepia photo of two hands of different skin tones locked together'],
-  ['montyb-nephew','In Good Hands','Monty’s nephew.','Black and white close-up of Monty’s baby nephew resting his chin on a hand'],
-  ['montyb-watching','Watching the Light','Side by side.','Older couple in profile looking out of a large window','50%','wide'],
-  ['montyb-bridesmaids','All the Attitude','A bride and her crew, not holding back.','Bride and bridesmaids in royal blue striking playful poses','50%','wide'],
-  ['montyb-family','A Parent’s Love','It goes beyond words.','A father in white with three daughters in yellow in front of a deep blue building','50%','wide'],
-  ['montyb-bride','The Ride There','A bride on her way.','Black and white photo of a smiling bride in a tiara and veil in the back of a car','50%','wide'],
-  ['montyb-prom-mirror','Prom Night','Capturing moments.','Smiling young man in a patterned jacket and gold bow tie, his date reflected in the wall behind him','50%','wide']]],
- ['Beauty in the Darkness','An ongoing series. Flowers pulled out of the shadows, one light at a time.','Light, shadow, detail',[
-  ['montyb-flower','After the Rain','Minnehaha Falls.','Orange flower covered in raindrops on a black background','50%','wide'],
-  ['montyb-magenta','Full Bloom','There’s beauty to be found in the darkness.','Deep pink zinnia with layered petals on a black background'],
-  ['montyb-zinnia','Golden Crown','Pink petals and a ring of gold.','Pale pink zinnia with a bright yellow center on a black background','50%'],
-  ['montyb-red-petals','Red Petals','Color that doesn’t need much light.','Red flower with a golden center on a black background','47%'],
-  ['montyb-hydrangea','Green Hydrangea','From a series on light and shadow.','Green hydrangea on a black background'],
-  ['montyb-lily','Life in Black & White','The heart of a lily.','Black and white close-up of the center of a lily','50%','wide']]],
- ['Documentary','Unscripted street photography, community gatherings, and cultural moments capturing the lived humanity of the Twin Cities.','Photojournalism, street, community',[
+  ['montyb-fence','Golden Hour Glam','City backdrop, soft light.','Portrait of a woman in gold eye makeup and a beaded collar by a chain-link fence','50%','wide']],'',''],
+ ['Documentary','Unscripted street photography, community stories, and everyday life across the Twin Cities.','Photojournalism, street, community',[
   ['montyb-cyclist','Loaded Down','A cyclist and full saddlebags.','Black and white photo of a cyclist riding with loaded saddlebags'],
   ['montyb-light-rail','Night Platform','A train waiting at an almost empty station.','Train platform at night beside a waiting light rail train'],
   ['montyb-cathedral','Storm Over the Dome','A place of refuge in the midst of the storm. Cathedral of St. Paul.','Domed stone cathedral on a green hill under heavy storm clouds'],
@@ -323,29 +292,24 @@ const SETS=[
   ['montyb-laundry','Laundry Day','The dryer broke, so he brought a camera.','Row of open washing machine doors in a laundromat','80%'],
   ['montyb-snow-walk','Footprints','City life in the snow.','Person with a backpack walking down a snowy train platform'],
   ['montyb-platform','Six Minutes Out','City life on the Blue Line.','Light rail platform with a yellow edge and a train sign'],
-  ['montyb-blue-room','Blue Room','It felt like an old jazz spot. He had to take the shot.','Silhouette of a person at a round table in deep blue light']]],
- ['Branding & Identity','Visual storytelling for founders, practitioners, educators, and culinary artisans, translating personal mission into cohesive brand imagery.','Founders, culinary, leadership',[
+  ['montyb-blue-room','Blue Room','It felt like an old jazz spot. He had to take the shot.','Silhouette of a person at a round table in deep blue light']],'',''],
+ ['Branding & Identity','Visual storytelling for entrepreneurs, creatives, and leaders, turning a life’s pursuit into images a brand can stand on.','Entrepreneurs, creatives, leaders',[
   ['montyb-band','Pretty Ugly','Band portrait, with the name on the wall.','Four band members around a diner table below the words Pretty Ugly','50%','wide'],
+  ['montyb-working','Live Out Your Passions','Monty at work, camera in hand.','Monty sitting on a picnic table in the park with his camera','37%'],
   ['drop-pho','Homemade Pho','The stock took three days, and it was worth it.','Bowl of pho with rice noodles, beef, snow peas and cilantro','50%','wide'],
   ['drop-wings','Dry Rub Wings','Home cooking, grilled and seasoned.','White bowl piled with dry-rubbed chicken','50%','wide'],
   ['drop-bucatini','Lamb Coconut Curry Bucatini','Plated and photographed for The D.R.O.P Kitchen.','Two bowls of bucatini with lamb coconut curry'],
   ['drop-shrimp','Caribbean Shrimp & Sausage','Spiced shrimp and smoked turkey sausage, by The D.R.O.P Kitchen.','Bowl of spiced shrimp and charred turkey sausage on a wooden table'],
   ['drop-ciabatta','Chorizo Breakfast Ciabatta','Eggs, red onion and avocado-lime sauce, by The D.R.O.P Kitchen.','Open breakfast sandwich on toasted ciabatta beside a bowl of strawberries'],
   ['drop-etouffee','Shrimp Étouffée','Rice, scallions and a slow-cooked sauce, by The D.R.O.P Kitchen.','White bowl of shrimp étouffée around a mound of rice'],
-  ['drop-tortellini','Sausage & Kale Tortellini','Spicy Italian sausage, three-cheese tortellini, kale and Parmesan, by The D.R.O.P Kitchen.','Bowl of tortellini with Italian sausage, tomato and kale'],
-  ['drop-grain-bowl','Chicken Grain Bowl','Broccoli, cucumber, pickled onion and a green herb sauce, by The D.R.O.P Kitchen.','Rice bowl with sliced chicken, broccoli, cucumber ribbons and pickled onion'],
-  ['drop-oatmeal','Berry Pecan Oatmeal','Berries, nuts and a honey drizzle, by The D.R.O.P Kitchen.','Bowl of oatmeal with raspberries, blueberries, pecans and honey'],
   ['drop-ribs','Honey, Soy & Ginger Ribs','Glazed ribs with sesame, scallions and pickled ginger.','Glazed ribs with sesame seeds, scallions and pickled ginger'],
   ['drop-orange-chicken','Orange Chicken & Fried Rice','Crisp glazed chicken over fried rice with scallions.','Orange chicken over fried rice in a white bowl','50%','wide'],
   ['drop-pound-cake','Pound Cake & Raspberries','Vanilla glaze, fresh raspberries and vanilla bean ice cream.','Glazed pound cake muffins with raspberries and vanilla ice cream'],
   ['drop-cinnamon-cake','Cinnamon Mini Cakes','Cinnamon-infused mini cakes with a glaze.','Sliced glazed cinnamon loaf cake on a white plate'],
   ['drop-bbq-chicken','BBQ Chicken Plate','BBQ chicken sandwich, southern sweet corn and a loaded baked potato.','BBQ chicken sandwich with sweet corn and a loaded baked potato','72%','wide'],
-  ['drop-pasta','Creamy Pasta','Basil, shaved cheese and toasted bread. Treat yourself.','Creamy pasta with basil and shaved cheese beside toasted bread'],
   ['drop-burger','Delicious & Simple','A cheeseburger on a toasted bun.','Cheeseburger on a glossy toasted bun'],
-  ['drop-muffin','Banana Chocolate Chip Muffin','Fresh from the oven, on deep blue.','Banana chocolate chip muffin on a dark stand against a blue background','0%'],
-  ['drop-mac','Mac & Cheese','Shells, cheese and crisp bacon.','Bowls of shell macaroni and cheese topped with bacon']],
-  'Dishes cooked, styled and photographed by Monty Blaylark.'],
- ['Signature Projects','Sustained visual archives, including Minneapolis Stories, The Student & The Teacher visual narratives, and The Creative Journey. These frames are from around the city.','Exhibitions, books, archives',[
+  ['drop-muffin','Banana Chocolate Chip Muffin','Fresh from the oven, on deep blue.','Banana chocolate chip muffin on a dark stand against a blue background','0%']],'Dishes cooked, styled and photographed by Monty Blaylark.',''],
+ ['Minneapolis Stories','A growing visual archive of the city. These frames are the places its people move through.','Long-term series',[
   ['montyb-winter-skyline','Winter Downtown','City views from across the river.','Downtown Minneapolis skyline above bare trees and a snowy riverbank','50%','wide'],
   ['montyb-diner','Town Talk Diner','Marquee letters on a brick storefront.','Town Talk Diner marquee letters on a brick storefront'],
   ['montyb-riverview','Riverview Theater','A childhood spot, now shared with his son.','Riverview Theater sign and marquee in Minneapolis','71%'],
@@ -358,11 +322,60 @@ const SETS=[
   ['montyb-bridge','City Views','A Minneapolis bridge in full fall color.','Arched bridge over blue water with fall trees behind it','45%'],
   ['montyb-edina','A Different View','Winter from a rooftop in Edina.','Winter view over rooftops, a helipad and a tall apartment building'],
   ['montyb-hallway','Hallways of Time','Walking through a historic downtown building.','Long wood-paneled hallway with a writing table in front'],
-  ['montyb-franklin','Franklin Avenue','City life on the Blue Line.','Black and white photo of a man walking past a Blue Line sign and a glass booth','48%']]]];
+  ['montyb-franklin','Franklin Avenue','City life on the Blue Line.','Black and white photo of a man walking past a Blue Line sign and a glass booth','48%']],'','Projects'],
+ ['Beauty in the Darkness','Flowers pulled out of the shadows, one light at a time.','Long-term series',[
+  ['montyb-flower','After the Rain','Minnehaha Falls.','Orange flower covered in raindrops on a black background','50%','wide'],
+  ['montyb-magenta','Full Bloom','There’s beauty to be found in the darkness.','Deep pink zinnia with layered petals on a black background'],
+  ['montyb-zinnia','Golden Crown','Pink petals and a ring of gold.','Pale pink zinnia with a bright yellow center on a black background','50%'],
+  ['montyb-red-petals','Red Petals','Color that doesn’t need much light.','Red flower with a golden center on a black background','47%'],
+  ['montyb-hydrangea','Green Hydrangea','From a series on light and shadow.','Green hydrangea on a black background'],
+  ['montyb-lily','Life in Black & White','The heart of a lily.','Black and white close-up of the center of a lily','50%','wide']],'','Projects'],
+ ['Weddings, Prom & Family','Wedding days, prom nights, first kisses, and the people who show up for each other, held onto for good.','Client gallery',[
+  ['montyb-kiss','Priceless','Two amazing people on their special day.','Bride and groom kissing under tall trees, her veil sweeping across the grass','50%','wide'],
+  ['montyb-fathers-love','A Father’s Love','The kind of moment that makes Monty love this work.','A father with his arms around his daughters, facing the lit-up Minneapolis riverfront at dusk','50%','wide'],
+  ['montyb-toss','Celebrate Life','Bouquets in the air.','Bride and bridesmaids in royal blue tossing their bouquets','50%','wide'],
+  ['montyb-stillwater','Amazing Moments','Amazing people, too. Stillwater, Minnesota.','Bride and groom kissing while the wedding party poses behind them','50%','wide'],
+  ['montyb-forever','Then, Now, and Forever','Real, and just flat out good people. Stillwater, Minnesota.','Bride and groom embracing below the words Then, Now, and Forever','50%','whole'],
+  ['montyb-prom','Leave with a Smile','Prom day, by the car.','Prom couple smiling beside a blue car'],
+  ['montyb-dreamer','Young Dreamer','Monty’s son.','Black and white silhouette of Monty’s son in profile by a window','50%','wide'],
+  ['montyb-united','United','Two hands, one grip.','Sepia photo of two hands of different skin tones locked together'],
+  ['montyb-nephew','In Good Hands','Monty’s nephew.','Black and white close-up of Monty’s baby nephew resting his chin on a hand'],
+  ['montyb-watching','Watching the Light','Side by side.','Older couple in profile looking out of a large window','50%','wide'],
+  ['montyb-bridesmaids','All the Attitude','A bride and her crew, not holding back.','Bride and bridesmaids in royal blue striking playful poses','50%','wide'],
+  ['montyb-family','A Parent’s Love','It goes beyond words.','A father in white with three daughters in yellow in front of a deep blue building','50%','wide'],
+  ['montyb-bride','The Ride There','A bride on her way.','Black and white photo of a smiling bride in a tiara and veil in the back of a car','50%','wide'],
+  ['montyb-prom-mirror','Prom Night','Capturing moments.','Smiling young man in a patterned jacket and gold bow tie, his date reflected in the wall behind him','50%','wide']],'','']];
+// Archived photos. To bring one back, move its line into a section above.
+/*
+  ['montyb-atrium','Downtown Gold','Glass, steel, and late light.','Tall glass atrium downtown glowing gold and blue']
+  ['montyb-reeds','Moments Between','Stillness between the commotion of life.','Sunset over a lake seen through tall reeds','55%']
+  ['montyb-leaf','Rainy Days','Raindrops on a fallen leaf.','Pink maple leaf covered in raindrops on wet pebbles']
+  ['montyb-early','Early Mornings','A quiet path along the lake, in the fog.','Bare tree beside a path on a foggy lakeshore','32%']
+  ['montyb-frozen-lake','Moments of Peace','Sunset over a frozen lake.','Sunset over a frozen lake with snow on the shore','0%']
+  ['montyb-butterfly-yellow','Spring Is Here','A quick stop for nectar.','Yellow butterfly on a red and orange flower against a blue background','30%']
+  ['montyb-truth','Truth','Life is all about what you focus on.','Letter tiles spelling the word truth on a rack, with other words scattered behind','50%']
+  ['montyb-fountain','Green Days','Something beautiful to find, every day.','Stone fountain overgrown with green vines']
+  ['montyb-driftwood','Needed This View','A sunset you can’t duplicate.','Driftwood frame on a lakeshore at sunset','18%']
+  ['montyb-dock','Morning Pier','Worn boards leading out to still water.','Wooden pier leading out over a calm lake']
+  ['montyb-dock-sunset','Take In the Moments','Sunset over the sailboats and the dock.','Dock and sailboats on a lake under a pink and orange sunset','37%','wide']
+  ['montyb-red-jacket','Cool Vibes','Direct, unposed, and sure of himself.','Portrait of a man in a red jacket and a backwards white cap']
+  ['montyb-upside','Upside Down','A face, seen from the other side.','Black and white upside-down close-up of a face']
+  ['montyb-serious','Serious Business','No smiles today.','Two serious children standing together on a brick path']
+  ['montyb-hood','Against the Brick','A quiet moment on a brick wall.','Man in a white hooded jacket leaning on a brick wall']
+  ['montyb-moments','Living in Moments','Two characters, downtown Minneapolis.','Woman beside a man in a top hat, skull mask and blue patterned jacket']
+  ['montyb-road','Middle of the Road','Standing still where everything else moves.','Man in a white cap and shirt standing in an empty road']
+  ['montyb-mask','Behind the Mask','When the mask breaks, what is left to show?','Close-up of a torn white mask on a black background','62%']
+  ['drop-tortellini','Sausage & Kale Tortellini','Spicy Italian sausage, three-cheese tortellini, kale and Parmesan, by The D.R.O.P Kitchen.','Bowl of tortellini with Italian sausage, tomato and kale']
+  ['drop-grain-bowl','Chicken Grain Bowl','Broccoli, cucumber, pickled onion and a green herb sauce, by The D.R.O.P Kitchen.','Rice bowl with sliced chicken, broccoli, cucumber ribbons and pickled onion']
+  ['drop-oatmeal','Berry Pecan Oatmeal','Berries, nuts and a honey drizzle, by The D.R.O.P Kitchen.','Bowl of oatmeal with raspberries, blueberries, pecans and honey']
+  ['drop-pasta','Creamy Pasta','Basil, shaved cheese and toasted bread. Treat yourself.','Creamy pasta with basil and shaved cheese beside toasted bread']
+  ['drop-mac','Mac & Cheese','Shells, cheese and crisp bacon.','Bowls of shell macaroni and cheese topped with bacon']
+*/
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;');
-$('tabs').innerHTML=['All sections',...SETS.map(s=>s[0])].map((n,i)=>`<button aria-pressed="${!i}">${esc(n)}</button>`).join('');
-$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics${s[3].length===10?' five':''}">${s[3].map((p,j)=>`<button data-p="${i},${j}"${p[5]==='wide'?' class="wide2"':p[5]==='whole'?' class="whole"':''}><span>${p[5]==='loop'?`<video src="img/${p[0]}.mp4" poster="img/${p[0]}.jpg" aria-label="${p[3]}" muted loop playsinline preload="none"></video>`:`<img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"${p[4]?` style="object-position:${p[4]} 50%"`:''}>`}</span><b>${esc(p[1])}</b></button>`).join('')}${s[4]?`<p class="credit">${s[4]}</p>`:''}</div></section>`).join('');
-$('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;const all=[...$('tabs').children],n=all.indexOf(t);all.forEach(b=>b.setAttribute('aria-pressed',b===t));[...$('sets').children].forEach((s,i)=>s.hidden=n>0&&i!==n-1)};
+const tabOf=s=>s[5]||s[0],TABS=[...new Set(SETS.map(tabOf))];
+$('tabs').innerHTML=['All sections',...TABS].map((n,i)=>`<button aria-pressed="${!i}">${esc(n)}</button>`).join('');
+$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about">${s[5]?`<p class="kick">Signature project</p>`:''}<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics${s[3].length===10?' five':''}">${s[3].map((p,j)=>`<button data-p="${i},${j}"${p[5]==='wide'?' class="wide2"':p[5]==='whole'?' class="whole"':''}><span>${p[5]==='loop'?`<video src="img/${p[0]}.mp4" poster="img/${p[0]}.jpg" aria-label="${p[3]}" muted loop playsinline preload="none"></video>`:`<img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"${p[4]?` style="object-position:${p[4]} 50%"`:''}>`}</span><b>${esc(p[1])}</b></button>`).join('')}${s[4]?`<p class="credit">${s[4]}</p>`:''}</div></section>`).join('');
+$('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;const all=[...$('tabs').children],n=all.indexOf(t);all.forEach(b=>b.setAttribute('aria-pressed',b===t));[...$('sets').children].forEach((s,i)=>s.hidden=n>0&&tabOf(SETS[i])!==TABS[n-1])};
 $('sets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[i,j]=b.dataset.p.split(','),p=SETS[i][3][j];const v=p[5]==='loop';$('vi').hidden=v;$('vv').hidden=!v;if(v){$('vv').poster=`img/${p[0]}.jpg`;$('vv').src=`img/${p[0]}.mp4`;$('vv').setAttribute('aria-label',p[3]);if(!still.matches)$('vv').play().catch(()=>{})}$('vi').src=`img/${p[0]}.jpg`;$('vi').alt=p[3];$('vt').textContent=p[1];$('vd').textContent=p[2];$('view').showModal()};
 // Moving photos play only while they are on screen, and stay still for people who ask for less motion.
 const still=matchMedia('(prefers-reduced-motion:reduce)');
