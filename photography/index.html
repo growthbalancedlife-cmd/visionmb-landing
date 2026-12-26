@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MontyB. Photography</title>
-<meta name="claude:search" content="Landing page for MontyB. Photography in Minneapolis. Visitors look through a five-section photo portfolio, read about Minneapolis Stories, compare three commission types with starting prices, and send an inquiry. Warm cream pages with charcoal, umber and gold, serif headlines and large photographs.">
+<meta name="claude:search" content="Landing page for MontyB. Photography in Minneapolis. Visitors look through a six-section photo portfolio, read about Minneapolis Stories, compare three commission types with starting prices, and send an inquiry. Warm cream pages with charcoal, umber and gold, serif headlines and large photographs.">
 <meta name="description" content="Portraits, documentary work and brand photography in Minneapolis by Monty Blaylark. Priceless moments. Timeless stories.">
 <link rel="canonical" href="https://visionmb612.com/photography/">
 <meta property="og:image" content="https://visionmb612.com/photography/img/montyb-possibilities.jpg">
@@ -31,7 +31,7 @@ p{text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border:1px solid var(--umber);border-radius:2px;font:500 1rem var(--sans);text-decoration:none;cursor:pointer;background:none;color:var(--ink);transition:background .2s,color .2s}
 .btn:hover{background:var(--umber);color:var(--paper)}
 .btn.solid{background:var(--umber);color:var(--paper)}.btn.solid:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.dark .btn{border-color:#CFC5BA;color:var(--paper)}.dark .btn:hover{background:var(--paper);color:var(--ink)}
+.dark .btn,dialog .btn{border-color:#CFC5BA;color:var(--paper)}.dark .btn:hover,dialog .btn:hover{background:var(--paper);color:var(--ink)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 .top{background:var(--ink);color:#E9E1D7;font-size:.88rem;padding:4px max(5vw,18px);display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center}
@@ -64,13 +64,13 @@ nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;font-siz
 .pics{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
 .pics button{display:block;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:zoom-in}
 .pics span{display:block;overflow:hidden;background:var(--clay)}
-.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}.pics button:hover img{transform:scale(1.03)}
+.pics img,.pics video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}.pics button:hover img{transform:scale(1.03)}
 .credit{grid-column:1/-1;margin-top:6px;color:var(--stone)}
 .pics .wide2{grid-column:span 2}.pics .wide2 img{aspect-ratio:1.56}
 .pics b{display:block;margin-top:9px;font:500 1.15rem/1.2 var(--serif)}
 dialog{margin:auto;border:0;padding:0;background:var(--ink);color:var(--paper);max-width:min(94vw,560px);max-height:94vh}
 dialog::backdrop{background:rgba(15,12,10,.86)}
-dialog img{width:100%;max-height:72vh;object-fit:contain;background:#000}
+dialog [hidden]{display:none}dialog img,dialog video{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000}
 dialog div{padding:18px 22px 22px;display:flex;justify-content:space-between;gap:20px;align-items:end}
 dialog h3{margin-bottom:4px}dialog p{color:#CFC5BA;font-size:1rem}
 
@@ -143,7 +143,7 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 </div></section>
 
 <section class="band" id="portfolio"><div class="wrap">
-  <h2>The five-section portfolio</h2>
+  <h2>The six-section portfolio</h2>
   <p class="lead soft" style="margin-top:14px">Organized around human narrative rather than rigid industry categories, bridging signature portraiture, photojournalism, brand identity, and long-term documentary series.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Choose a section"></div>
   <div id="sets"></div>
@@ -218,12 +218,12 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
   <p class="soft">© 2026 Monty Blaylark. All rights reserved.</p>
 </div></footer>
 
-<dialog id="view" aria-labelledby="vt"><img id="vi" alt=""><div><span><h3 id="vt"></h3><p id="vd"></p></span><button class="btn dark" id="shut">Close</button></div></dialog>
+<dialog id="view" aria-labelledby="vt"><img id="vi" alt=""><video id="vv" muted loop playsinline controls hidden></video><div><span><h3 id="vt"></h3><p id="vd"></p></span><button class="btn dark" id="shut">Close</button></div></dialog>
 
 <script>
 {
 // To add a photo: put the file in the img folder and add a line to one of these sections.
-// [file, title, caption, description for screen readers]
+// [file, title, caption, description for screen readers, left-right focus, "wide" or "loop"]
 const SETS=[
  ['Signature Work','The clearest expression of the MontyB. visual voice, selected across genres for emotional weight, Warm Minimalism framing, and lasting resonance.','Identity, stillness, legacy',[
   ['montyb-umbrella','The Umbrella','A quiet figure on a downtown sidewalk.','Black and white photo of a person holding a patterned umbrella on a sidewalk'],
@@ -245,11 +245,15 @@ const SETS=[
   ['montyb-discipline','Discipline','For the days no one rides with you.','Lone rower on a still lake under heavy clouds'],
   ['montyb-dock-sunset','Take In the Moments','Sunset over the sailboats and the dock.','Dock and sailboats on a lake under a pink and orange sunset','37%'],
   ['montyb-hydrangea','Beauty in the Darkness','From a series on light and shadow.','Green hydrangea on a black background'],
-  ['montyb-dock','Morning Pier','Worn boards leading out to still water.','Wooden pier leading out over a calm lake']]],
+  ['montyb-dock','Morning Pier','Worn boards leading out to still water.','Wooden pier leading out over a calm lake'],
+  ['montyb-path','Lighting the Path','Through this concrete jungle.','Black and white view down a covered downtown sidewalk with strips of light'],
+  ['montyb-flower','Beauty in the Darkness II','From the same series, at Minnehaha Falls.','Orange flower covered in raindrops on a black background','42%'],
+  ['montyb-lake','Lake Nokomis Gold','A quiet swim in golden light.','Person standing in a golden lake beside bare trees','30%','wide']]],
  ['Portraits','Intimate, sculptural portraiture using directional light and negative fill to honor character, vulnerability, and pivotal life transitions.','Character, emotion, connection',[
-  ['montyb-life','Life in Moments','A pause at the foot of the escalator.','Black and white portrait of a woman in glasses, a scarf and a leather coat beside an escalator'],
-  ['montyb-my-reason','My Reason','Pure joy, hands up.','Black and white portrait of a boy with a huge smile, hands framing his face'],
-  ['montyb-family','A Parent’s Love','It goes beyond words.','A father in white with three daughters in yellow in front of a deep blue building','50%',1],
+  ['montyb-life','Life in Moments','Monty’s mom, at the foot of the escalator.','Black and white portrait of Monty’s mom in glasses, a scarf and a leather coat beside an escalator'],
+  ['montyb-my-reason','My Reason','Monty’s son, all joy.','Black and white portrait of Monty’s son with a huge smile, hands framing his face'],
+  ['montyb-mom','The Reason I’m on This Earth','Monty’s mom, in his own words.','Portrait of Monty’s mom in glasses and a thick knit scarf against a blue background','37%'],
+  ['montyb-wisdom','Wisdom Comes with Age','Monty’s mom, in a downtown hallway.','Warm-toned portrait of Monty’s mom in a leather coat and scarf in a long hallway','62%'],
   ['montyb-possibilities','Unseen Possibilities','Self-portrait, camera close by.','Black and white self-portrait of Monty with his camera, looking out over the city'],
   ['montyb-splash','Soak Up Every Moment','Carefree in the summer spray.','Little girl in a red top standing in fountain spray'],
   ['montyb-red-jacket','Cool Vibes','Direct, unposed, and sure of himself.','Portrait of a man in a red jacket and a backwards white cap'],
@@ -258,10 +262,17 @@ const SETS=[
   ['montyb-hat','Under the Brim','A hat brim casts the eyes into shadow.','Portrait of a woman in a dark hat, her eyes hidden in shadow'],
   ['montyb-moments','Living in Moments','Two characters, downtown Minneapolis.','Woman beside a man in a top hat, skull mask and blue patterned jacket'],
   ['montyb-road','Middle of the Road','Standing still where everything else moves.','Man in a white cap and shirt standing in an empty road'],
-  ['montyb-looking','Looking at the World','From a different view.','Woman in glasses and a red scarf in profile against a blue window','86%'],
+  ['montyb-looking','Looking at the World','Monty’s mom, from a different view.','Monty’s mom in glasses and a red scarf in profile against a blue window','86%'],
   ['montyb-focus','Focus Your Mind','Self-portrait: the longest relationship is the one with yourself.','Black and white close-up of a man with his eyes closed and fingers at his temples'],
-  ['montyb-parka','Minnesota Living','Self-portrait in the snow.','Black and white portrait of a man in a snowy fur-lined hood'],
+  ['montyb-parka','Minnesota Living','Self-portrait in the snow.','Black and white portrait of a man in a fur-lined hood as snow falls','50%','loop'],
   ['montyb-mask','Behind the Mask','When the mask breaks, what is left to show?','Close-up of a torn white mask on a black background','62%']]],
+ ['Weddings & Family','Wedding days, first kisses, and the people who show up for each other, held onto for good.','Love, laughter, family',[
+  ['montyb-kiss','Priceless','Two amazing people on their special day.','Bride and groom kissing under tall trees, her veil sweeping across the grass','50%','wide'],
+  ['montyb-fathers-love','A Father’s Love','The kind of moment that makes Monty love this work.','A father with his arms around his daughters, facing the lit-up Minneapolis riverfront at dusk','50%','wide'],
+  ['montyb-toss','Celebrate Life','Bouquets in the air.','Bride and bridesmaids in royal blue tossing their bouquets','50%','wide'],
+  ['montyb-stillwater','Amazing Moments','Amazing people, too. Stillwater, Minnesota.','Bride and groom kissing while the wedding party poses behind them','50%','wide'],
+  ['montyb-bridesmaids','All the Attitude','A bride and her crew, not holding back.','Bride and bridesmaids in royal blue striking playful poses','50%','wide'],
+  ['montyb-family','A Parent’s Love','It goes beyond words.','A father in white with three daughters in yellow in front of a deep blue building','50%','wide']]],
  ['Documentary','Unscripted street photography, community gatherings, and cultural moments capturing the lived humanity of the Twin Cities.','Photojournalism, street, community',[
   ['montyb-cyclist','Loaded Down','A cyclist and full saddlebags.','Black and white photo of a cyclist riding with loaded saddlebags'],
   ['montyb-light-rail','Night Platform','A train waiting at an almost empty station.','Train platform at night beside a waiting light rail train'],
@@ -307,12 +318,18 @@ const SETS=[
   ['montyb-piano','Mpls Sound','A painted piano honoring Minneapolis musicians.','Black and white photo of an upright piano painted with the names of musicians'],
   ['montyb-bridge','City Views','A Minneapolis bridge in full fall color.','Arched bridge over blue water with fall trees behind it','45%'],
   ['montyb-stadium','City Reflections','Downtown, mirrored in U.S. Bank Stadium.','Cyclist riding past U.S. Bank Stadium with the skyline reflected in its glass','26%'],
-  ['montyb-edina','A Different View','Winter from a rooftop in Edina.','Winter view over rooftops, a helipad and a tall apartment building']]]];
+  ['montyb-edina','A Different View','Winter from a rooftop in Edina.','Winter view over rooftops, a helipad and a tall apartment building'],
+  ['montyb-hallway','Hallways of Time','Walking through a historic downtown building.','Long wood-paneled hallway with a writing table in front'],
+  ['montyb-franklin','Franklin Avenue','City life on the Blue Line.','Black and white photo of a man walking past a Blue Line sign and a glass booth','48%']]]];
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;');
 $('tabs').innerHTML=['All sections',...SETS.map(s=>s[0])].map((n,i)=>`<button aria-pressed="${!i}">${esc(n)}</button>`).join('');
-$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics${s[3].length===10?' five':''}">${s[3].map((p,j)=>`<button data-p="${i},${j}"${p[5]?' class="wide2"':''}><span><img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"${p[4]?` style="object-position:${p[4]} 50%"`:''}></span><b>${esc(p[1])}</b></button>`).join('')}${s[4]?`<p class="credit">${s[4]}</p>`:''}</div></section>`).join('');
+$('sets').innerHTML=SETS.map((s,i)=>`<section class="set"><div class="about"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${s[2]}</small></div><div class="pics${s[3].length===10?' five':''}">${s[3].map((p,j)=>`<button data-p="${i},${j}"${p[5]==='wide'?' class="wide2"':''}><span>${p[5]==='loop'?`<video src="img/${p[0]}.mp4" poster="img/${p[0]}.jpg" aria-label="${p[3]}" muted loop playsinline preload="none"></video>`:`<img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"${p[4]?` style="object-position:${p[4]} 50%"`:''}>`}</span><b>${esc(p[1])}</b></button>`).join('')}${s[4]?`<p class="credit">${s[4]}</p>`:''}</div></section>`).join('');
 $('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;const all=[...$('tabs').children],n=all.indexOf(t);all.forEach(b=>b.setAttribute('aria-pressed',b===t));[...$('sets').children].forEach((s,i)=>s.hidden=n>0&&i!==n-1)};
-$('sets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[i,j]=b.dataset.p.split(','),p=SETS[i][3][j];$('vi').src=`img/${p[0]}.jpg`;$('vi').alt=p[3];$('vt').textContent=p[1];$('vd').textContent=p[2];$('view').showModal()};
+$('sets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[i,j]=b.dataset.p.split(','),p=SETS[i][3][j];const v=p[5]==='loop';$('vi').hidden=v;$('vv').hidden=!v;if(v){$('vv').poster=`img/${p[0]}.jpg`;$('vv').src=`img/${p[0]}.mp4`;$('vv').setAttribute('aria-label',p[3]);if(!still.matches)$('vv').play().catch(()=>{})}$('vi').src=`img/${p[0]}.jpg`;$('vi').alt=p[3];$('vt').textContent=p[1];$('vd').textContent=p[2];$('view').showModal()};
+// Moving photos play only while they are on screen, and stay still for people who ask for less motion.
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+if(!still.matches)new IntersectionObserver((es)=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause())).observe(document.querySelector('#sets video'));
+$('view').addEventListener('close',()=>$('vv').pause());
 $('shut').onclick=()=>$('view').close();$('view').onclick=e=>{if(e.target===$('view'))$('view').close()};
 const open=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
 $('menu').onclick=()=>open(!$('nav').classList.contains('open'));$('nav').onclick=e=>{if(e.target.closest('a'))open(false)};
