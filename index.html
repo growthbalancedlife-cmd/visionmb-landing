@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vision:MB is a multi-brand creative ecosystem based in Minneapolis, MN — fusing brand strategy, culinary artistry, and visual storytelling into one unified force." />
+  <meta name="description" content="Brand strategy, creative systems, and photography in Minneapolis for wellness, lifestyle, and community-rooted businesses. Start with a Phase 1 Architecture Audit." />
   <meta property="og:title" content="Vision:MB — Where Vision Becomes Legacy" />
-  <meta property="og:description" content="Three brands. One architecture. The Student & The Teacher, D.R.O.P Kitchen, and MontyB Photography — built on behavioral science and creative mastery." />
-  <meta property="og:url" content="https://visionmb612.com" />
+  <meta property="og:description" content="Brand strategy, creative systems, and photography in Minneapolis for wellness, lifestyle, and community-rooted businesses. Start with a Phase 1 Architecture Audit." />
+  <link rel="canonical" href="https://visionmb612.com/" />
+  <meta property="og:url" content="https://visionmb612.com/" />
   <meta property="og:site_name" content="Vision:MB" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://visionmb612.com/images/brand/visionmb-ecosystem.jpg" />
@@ -345,6 +346,10 @@
     .cw-media { aspect-ratio: 16 / 10; margin-bottom: 1.25rem; display: flex; gap: 6px; } .cw-media img { height: 100%; min-width: 0; object-fit: cover; }
     .cw-item > p:last-child { margin-top: 0.6rem; }
     @media (max-width: 860px) { .cw-lead, .cw-text, .cw-grid { grid-template-columns: 1fr; } }
+    #audit { scroll-margin-top: 110px; }     .cw-build .service-cta { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }     .services-grid--three { grid-template-columns: repeat(3, 1fr); } @media (max-width: 1000px) { .services-grid--three { grid-template-columns: 1fr; } .services-grid--three .svc-media { aspect-ratio: 16 / 7; } }
+    .cw-build { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem 2.5rem; align-items: center; margin-top: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+    .cw-build img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--border); } .cw-build p:not(.cw-what) { color: var(--muted); margin: 0.75rem 0 1.25rem; }
+    @media (max-width: 860px) { .cw-build { grid-template-columns: 1fr; } }
     .services-grid--four { grid-template-columns: repeat(4, 1fr); } .svc-media--tall { aspect-ratio: 1 / 1; }
     @media (max-width: 1000px) { .services-grid--four { grid-template-columns: 1fr 1fr; } } @media (max-width: 600px) { .services-grid--four { grid-template-columns: 1fr; } }
     #coming-soon { scroll-margin-top: 110px; } .svc-chip::before { flex: none; }
@@ -413,9 +418,9 @@
   <div class="container">
     <p class="hero-eyebrow" data-reveal="fade-up">Vision:MB Ecosystem — Minneapolis, MN</p>
     <h1 class="hero-title" data-reveal="fade-up">Where Vision<br /><em>Becomes Legacy.</em></h1>
-    <p class="hero-sub" data-reveal="fade-up">Human transformation through visual storytelling. Vision:MB brings photography, learning, and food together to document identity, growth, purpose, and community.</p>
+    <p class="hero-sub" data-reveal="fade-up">Brand strategy, creative systems, and photography for wellness, lifestyle, and community-rooted businesses. Start with a Phase 1 Architecture Audit, or explore the studio below.</p>
     <div class="hero-actions" data-reveal="fade-up">
-      <a href="/evaluation/?source=homepage" class="btn btn-primary">Get Your Service Match</a>
+      <a href="/evaluation/?track=stewardship&amp;source=homepage" class="btn btn-primary">Start with an Audit</a>
       <a href="#ecosystem" class="btn btn-outline">Explore the Ecosystem</a>
     </div>
     <div class="hero-stats" data-stagger>
@@ -604,8 +609,18 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       </div>
     </div>
     <h3 class="svc-group">Work with me</h3>
-    <p class="svc-group-note">Start with a three-minute evaluation.</p>
-    <div class="services-grid services-grid--two" data-stagger>
+    <p class="svc-group-note">New here? The audit is the best first step.</p>
+    <div class="services-grid services-grid--three" data-stagger>
+      <div class="service-card" id="audit">
+        <div class="svc-media"><img src="/images/montyb/montyb-atrium.jpg" alt="Looking up through the steel and glass frame of a tall downtown atrium" loading="lazy" style="object-position:50% 40%" /></div>
+        <div class="svc-body">
+          <span class="svc-chip svc-chip--book">Start here · One time</span>
+          <div class="service-name">Phase 1 Architecture Audit</div>
+          <p class="service-desc">A one-time review that maps the scattered pieces of your brand and shows you what to fix first.</p>
+          <div class="service-price">$650 – $1,500</div>
+          <div class="svc-links"><a href="/evaluation/?track=stewardship&amp;source=homepage" class="service-cta">Start with an audit →</a></div>
+        </div>
+      </div>
       <div class="service-card">
         <div class="svc-media"><img src="/images/montyb/montyb-focus.jpg" alt="Black and white close-up of Monty with his eyes closed and fingers at his temples" loading="lazy" style="object-position:50% 36%" /></div>
         <div class="svc-body">
@@ -1197,6 +1212,14 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     <div class="cw-text">
       <div><h3 class="cw-name">Haircut City</h3><p class="cw-what">Brand strategy and relaunch plan</p></div>
       <div class="cw-more"><p>A Brooklyn Center barbershop, reimagined as a community hub. The plan covers brand voice and colors, a service menu, the Keys to the City loyalty program, and a 30-day content calendar.</p></div>
+    </div>
+    <div class="cw-build">
+      <img src="/images/clients/botanica-home.jpg" alt="Botanica home page in cream and green with the headline From Root to Remedy" width="1360" height="736" loading="lazy" />
+      <div>
+        <h3 class="cw-name">Botanica</h3><p class="cw-what">Brand identity and web app</p>
+        <p>An herb apothecary studio site built with a Minneapolis community gardener. It has a library of 104 herbs, a product studio, a local growing guide, and a sourcing list.</p>
+        <a href="https://botanica-apothecary-studio.vercel.app/" target="_blank" rel="noopener" class="service-cta">Visit Botanica →</a>
+      </div>
     </div>
     <div class="cw-grid">
       <div class="cw-item">
