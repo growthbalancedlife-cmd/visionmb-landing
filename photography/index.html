@@ -120,6 +120,29 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
 #portfolio .set{border-color:#51585C}#portfolio .set .about p,#portfolio .credit{color:#CFC5BA}#portfolio .set small{color:#E3B65A}#portfolio .kick{color:var(--terralight);margin-bottom:6px}
 .pics{grid-auto-flow:dense}
 .eco .role{color:var(--terra);font-weight:600;margin-bottom:2px}
+    .film { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #171512; color: #f8f6f1; font: inherit; text-align: left; cursor: pointer; }
+    .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,16,13,0.95) 0%, rgba(18,16,13,0.8) 38%, rgba(18,16,13,0.08) 78%); }
+    .film-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.5rem; display: grid; gap: 0.6rem; justify-items: start; }
+    .film-hook { font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.08; text-wrap: balance; }
+    .film-cta { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; padding: 0.4rem 1.2rem 0.4rem 0.4rem; border-radius: 99px; background: var(--terralight); color: #171512; font-size: 1rem; font-weight: 600; transition: background 0.2s; }
+    .film-play { width: 38px; height: 38px; border-radius: 50%; background: #171512; display: grid; place-items: center; } .film-play svg { width: 20px; height: 20px; fill: #EDBFAA; }
+    .film:hover img { transform: scale(1.04); } .film:hover .film-cta { background: #EDBFAA; }
+    .film:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .player { margin: auto; padding: 0; border: 0; border-radius: 8px; width: min(94vw, 1120px, calc((100dvh - 9.5rem) * 16 / 9)); max-width: none; max-height: none; background: var(--slate); color: #f8f6f1; overflow: hidden; }
+    .player.tall { width: min(94vw, calc((100dvh - 9.5rem) * 9 / 16)); }
+    .player::backdrop { background: rgba(12,11,9,0.88); }
+    .player-top, .player-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.75rem 0.6rem 1.25rem; }
+    .player-top h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.15; }
+    .player-close { flex: none; min-height: 44px; padding: 0 1rem; border: 1px solid #6b6252; border-radius: 4px; background: none; color: inherit; font: 500 1rem var(--sans); cursor: pointer; } .player-close:hover { border-color: var(--terralight); }
+    .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; } .player.tall video { aspect-ratio: 9 / 16; }
+    .player-end { justify-content: flex-start; } .player-end a { display: inline-flex; align-items: center; min-height: 44px; color: var(--terralight); font-size: 1rem; font-weight: 600; text-underline-offset: 4px; }
+    .player :focus-visible { outline: 3px solid #EDBFAA; outline-offset: 2px; }
+    .film-row .film { aspect-ratio: auto; display: flex; flex-direction: column; } .film-row .film::after { display: none; }
+    .film-row .film img { position: static; height: auto; aspect-ratio: 16 / 9; } .film-row .film-text { position: static; flex: 1; align-content: start; background: #302c26; position: relative; }
+.film{aspect-ratio:16/8}.film-hook{font-size:clamp(2.1rem,4.6vw,3.8rem);max-width:14ch}.film-text{padding:clamp(20px,4vw,48px)}
+.player div{padding:10px 12px 10px 20px;align-items:center}.player h2{margin:0}.player video{max-height:none}
+@media(max-width:560px){.film{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -141,6 +164,10 @@ footer img{width:96px}footer a{padding:6px 0;display:inline-block}
   </div>
   <figure><img src="img/montyb-possibilities.jpg" alt="Black and white self-portrait of Monty in a striped beanie, his camera beside him, looking out over the city" style="object-position:62% 50%"><figcaption>Always looking for unseen possibilities. Self-portrait, Monty Blaylark</figcaption></figure>
 </section>
+
+<section class="band dark" id="film"><div class="wrap">
+  <button type="button" class="film" data-film aria-haspopup="dialog"><img src="img/montyb-franklin.jpg" alt="" width="1096" height="731" loading="lazy"><span class="film-text"><span class="film-hook">What story are we preserving?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>Watch me to learn more</span></span></button>
+</div></section>
 
 <section class="band cream" id="philosophy"><div class="wrap two">
   <div><h2>People and stories before subjects and gear.</h2>
@@ -406,6 +433,28 @@ $('form').onsubmit=async e=>{
   $('send').disabled=false;
 };
 }
+</script>
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-top"><h2 id="playerTitle">Priceless moments. Timeless stories.</h2><button type="button" class="player-close" id="playerClose">Close</button></div>
+  <video id="playerVideo" controls playsinline preload="none"></video>
+  <div class="player-end"><a id="playerLink" href="#inquire">Commission a story</a></div>
+</dialog>
+<script>
+// Site film. It only downloads when someone presses play.
+(() => {
+  const $ = (id) => document.getElementById(id), box = $('player'), video = $('playerVideo');
+  document.querySelector('[data-film]').addEventListener('click', () => {
+    const tall = innerWidth < 700 && innerHeight > innerWidth;
+    box.classList.toggle('tall', tall);
+    video.src = '/videos/montyb-film' + (tall ? '-phone' : '') + '.mp4';
+    box.showModal(); document.documentElement.style.overflow = 'hidden';
+    video.play().catch(() => {});
+  });
+  box.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); document.documentElement.style.overflow = ''; });
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  $('playerClose').addEventListener('click', () => box.close());
+  $('playerLink').addEventListener('click', () => box.close());
+})();
 </script>
 </body>
 </html>

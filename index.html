@@ -300,6 +300,8 @@
     .film-row .film { aspect-ratio: auto; display: flex; flex-direction: column; } .film-row .film::after { display: none; }
     .film-row .film img { position: static; height: auto; aspect-ratio: 16 / 9; } .film-row .film-text { position: static; flex: 1; align-content: start; background: #302c26; position: relative; }
     @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .film--hero { margin-top: 2.5rem; aspect-ratio: 16 / 10; } .film--hero img { object-position: 50% 32%; } }
+    .island-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem 3.5rem; align-items: center; } .island-grid .btn { margin-top: 2rem; } .island-note { margin-top: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 900px) { .island-grid { grid-template-columns: 1fr; } }
     @media (max-width: 760px) { .film-row { grid-template-columns: 1fr; } }
     @media (max-width: 560px) { .film--hero { aspect-ratio: 1 / 1; } .film-text { padding: 1.25rem; } }
     @media (prefers-reduced-motion: reduce) { .film img { transition: none; } .film:hover img { transform: none; } }
@@ -1290,6 +1292,22 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
   </div>
 </section>
 
+<section id="alexandrias-island" class="section">
+  <div class="container island-grid">
+    <div>
+      <span class="label">The Ultimate Vision</span>
+      <h2 class="section-title">Alexandria’s Island</h2>
+      <p class="section-subtitle">A place where anyone could come to learn, be safe, be fed, and leave something behind for the next person. It isn’t built yet. That’s where you come in.</p>
+      <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/#island" class="btn btn-primary">Become a part of the legacy</a>
+      <p class="island-note">A proposed project. The concept pictures were made with AI tools.</p>
+    </div>
+    <button type="button" class="film" data-film="island" aria-haspopup="dialog">
+      <img src="/images/video/alexandrias-island-cover.jpg" alt="" width="1200" height="628" loading="lazy" />
+      <span class="film-text"><span class="film-hook">What if no one arrived empty?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>See the vision</span></span>
+    </button>
+  </div>
+</section>
+
 <section id="evaluation" class="section section--mid">
   <div class="container">
     <div class="b2b-box" data-reveal="scale">
@@ -1630,7 +1648,8 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
     const FILMS = {
       'visionmb': { title: 'Where Vision Becomes Legacy', src: 'visionmb-film', phone: 'visionmb-film-phone', link: ['Start with an audit', '/evaluation/?track=stewardship&source=film'] },
       'healing-companion': { title: 'Inside Healing Companion', src: 'healing-companion', link: ['Open Healing Companion', 'https://healing-companion-sigma.vercel.app'] },
-      'inner-journey': { title: 'Inside Inner Journey', src: 'inner-journey', link: ['Open Inner Journey', 'https://stoic-journal-rho.vercel.app'] }
+      'inner-journey': { title: 'Inside Inner Journey', src: 'inner-journey', link: ['Open Inner Journey', 'https://stoic-journal-rho.vercel.app'] },
+      'island': { title: 'Alexandria’s Island: The Ultimate Vision', src: 'alexandrias-island', phone: 'alexandrias-island-phone', link: ['Become a part of the legacy', 'https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/#island'] }
     };
     const $ = (id) => document.getElementById(id), box = $('player'), video = $('playerVideo');
     document.addEventListener('click', (e) => {
