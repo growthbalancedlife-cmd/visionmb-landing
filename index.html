@@ -345,6 +345,9 @@
     .service-card:hover { background: var(--mid); border-color: var(--accent); }
     .svc-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); }
     .svc-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kitchen-new { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 2.5rem; align-items: center; padding: 2rem; background: var(--mid); border: 1px solid var(--border); border-radius: 4px; }
+    .kitchen-new img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
+    @media (max-width: 640px) { .kitchen-new { grid-template-columns: 112px 1fr; gap: 1.1rem; padding: 1.1rem; align-items: start; } }
     .svc-media--cover { display: grid; place-items: center; padding: 1.25rem; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
     .svc-media--cover img { width: auto; height: 100%; max-width: 100%; min-height: 0; object-fit: contain; border-radius: 2px; box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
     .svc-media--icon { display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
@@ -802,6 +805,21 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
       <div class="plates-stage"><div class="plates-turn"><button type="button" class="plate" data-name="Orange Chicken &amp; Fried Rice" data-alt="Orange chicken over fried rice in a white bowl"><img src="/images/montyb/drop-orange-chicken.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="Lasagna" data-alt="Lasagna topped with browned cheese and parsley"><img src="/images/montyb/drop-lasagna.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="A Good Burger" data-alt="Cheeseburger with melted cheese on a toasted bun"><img src="/images/montyb/drop-burger.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="Banana Chocolate Chip Muffin" data-alt="Banana chocolate chip muffin on a dark stand"><img src="/images/montyb/drop-muffin.jpg" alt="" loading="lazy" draggable="false" /></button><button type="button" class="plate" data-name="Pound Cake &amp; Raspberries" data-alt="Glazed pound cake muffins with raspberries and vanilla ice cream"><img src="/images/montyb/drop-pound-cake.jpg" alt="" loading="lazy" draggable="false" /></button></div></div>
       <div class="plates-bar"><button type="button" class="plates-arrow" data-by="-1" aria-label="Previous dish">←</button><p aria-live="polite">Orange Chicken &amp; Fried Rice</p><button type="button" class="plates-arrow" data-by="1" aria-label="Next dish">→</button></div>
     </div>
+    <details class="fold" id="kitchen-new" open>
+      <summary><span><span class="fold-title">Now available</span><span class="fold-note">New from the kitchen: Chef Monty’s cookbook.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
+      <div class="fold-in">
+        <div class="kitchen-new">
+          <a href="https://drop-kitchen-storefront.vercel.app/cookbook" target="_blank" rel="noopener"><img src="/images/services/community-table-2026-cover.jpg" alt="Green and gold cover of The Community Table cookbook by Chef Monty Blaylark" width="750" height="1000" loading="lazy" /></a>
+          <div>
+            <span class="svc-chip svc-chip--now">Cookbook · PDF</span>
+            <div class="service-name">The Community Table</div>
+            <p class="service-desc">Everyday comfort food with bold, global flavor. 127 pages, 53 full recipes, and Low Spoon Tips for the days you’re running on empty.</p>
+            <div class="service-price">$15 PDF · Printed book coming soon</div>
+            <div class="svc-links"><a href="https://learnerguide.gumroad.com/l/community-table" target="_blank" rel="noopener" class="service-cta">Buy on Gumroad →</a><a href="https://drop-kitchen-storefront.vercel.app/cookbook" target="_blank" rel="noopener" class="service-cta">Look inside →</a></div>
+          </div>
+        </div>
+      </div>
+    </details>
     <details class="fold" open data-phone="closed">
       <summary><span><span class="fold-title">Dining, catering &amp; pantry</span><span class="fold-note">Six ways to eat with us.</span></span><span class="fold-word" aria-hidden="true"></span></summary>
       <div class="fold-in">
@@ -857,13 +875,13 @@ r.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)
         </div>
       </div>
       <div class="service-card">
-        <div class="svc-media svc-media--cover"><img src="/images/services/community-table-cover.jpg" alt="Cover of The Community Table Recipes cookbook" loading="lazy" /></div>
+        <div class="svc-media svc-media--cover"><img src="/images/services/community-table-2026-cover.jpg" alt="Green and gold cover of The Community Table cookbook by Chef Monty Blaylark" loading="lazy" /></div>
         <div class="svc-body">
-          <span class="svc-chip svc-chip--soon">Books</span>
+          <span class="svc-chip svc-chip--now">Books</span>
           <div class="service-name">Cookbooks &amp; Recipe Collections</div>
-          <p class="service-desc">The Community Table and Essential Recipes: budget-friendly cooking, leftover makeovers and culture-forward flavor.</p>
-          <div class="service-price">Coming soon</div>
-          <div class="svc-links"><a href="#dispatch" class="service-cta">Pre-register →</a><a href="https://drop-kitchen-storefront.vercel.app/shop?category=books-classes" target="_blank" rel="noopener" class="service-cta">See the books →</a></div>
+          <p class="service-desc">The Community Table is out now as a PDF. The printed book and Essential Recipes are coming soon.</p>
+          <div class="service-price">PDF $15</div>
+          <div class="svc-links"><a href="https://drop-kitchen-storefront.vercel.app/shop?category=books-classes" target="_blank" rel="noopener" class="service-cta">See the books →</a></div>
         </div>
       </div>
     </div>
